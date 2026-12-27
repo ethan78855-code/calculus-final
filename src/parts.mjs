@@ -77,4 +77,4 @@ export const exam = (ctx, order) => {
   return `<div class="head"><div><p class="where" lang="en">Mock exam</p><h1>抽七題，試一次</h1><p class="lead">題目只有英文，跟考卷一樣。拿一張紙，把書和這個網站的講解都關上，寫完一題再對一題。</p></div>${plaque('抽七題')}</div>${book([['main', '抽題']], inner + turn('exam', order))}`;
 };
 
-export const lost = () => `<main id="main" class="head" style="min-height:52vh"><div><h1>這扇門後面沒有東西</h1><p class="lead">網址可能打錯了。回到首頁，從九扇門重新選一扇。</p><p><a class="btn" href="/calculus-final/index.html">回首頁</a></p></div>${plaque('微積大典')}</main>`;
+export const lost = () => `<main id="main" class="head" style="min-height:52vh"><div><h1><span class="nb">這扇門後面</span><span class="nb">沒有東西</span></h1><p class="lead">網址可能打錯了。回到首頁，從九扇門重新選一扇。</p><p><a class="btn" href="/calculus-final/index.html">回首頁</a></p></div>${plaque('微積大典')}</main>`;

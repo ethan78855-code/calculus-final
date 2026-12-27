@@ -18,7 +18,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--beam) + 62px); }
+html { background: #221410; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--beam) + 62px); }
 /* 標題字型只有一種粗細，缺的字改用 700 的宋體補上，所以關掉瀏覽器自己加粗。 */
 body { font-synthesis: none; margin: 0; color: var(--ink); font: 400 17px/1.95 var(--song); background: var(--wall) url(ornament/cloud.svg) center top / 168px; overflow-x: hidden; }
 a { color: inherit; }
