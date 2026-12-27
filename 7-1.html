@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 分部積分法｜微積大典</title>
+<meta name="description" content="分部積分法從頭講起，詳解課本 7.1 第 26 題，附考卷寫法。">
+<meta name="theme-color" content="#651712">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=%E5%BE%AE%E7%A9%8D%E5%A4%A7%E5%85%B8%E5%BE%9E%E9%A0%AD%E8%AC%9B%E8%B5%B7%E4%BB%A3%E6%8F%9B%E5%88%86%E5%AE%9A%E5%85%A9%E7%B7%9A%E4%B9%8B%E9%96%93%E7%B6%93%E6%BF%9F%E6%87%89%E7%94%A8%E9%83%A8%E7%91%95%E6%A5%B5%E5%B0%8F%E6%8B%89%E6%B0%8F%E4%B9%98%E6%95%B8%E4%BA%8C%E9%87%8D%E8%80%83%E5%89%8D%E4%B8%80%E9%A0%81%E6%8A%BD%E4%B8%83%E9%A1%8C">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body class="pillars p-7-1">
+<a class="skip" href="#main">跳到內容</a>
+<div class="eave" aria-hidden="true"></div>
+<header class="beam"><div class="beam-in">
+<a class="home-link" href="index.html">微積大典</a>
+<nav aria-label="章節"><a class="zh" href="basics.html">從頭講起</a><span class="gap"></span><a href="6-2.html" title="代換積分法">6.2</a><a href="6-5.html" title="定積分的代換">6.5</a><a href="6-6.html" title="兩條曲線之間的面積">6.6</a><a href="6-7.html" title="積分在經濟上的應用">6.7</a><span class="gap"></span><a href="7-1.html" aria-current="page" title="分部積分法">7.1</a><a href="7-4.html" title="瑕積分">7.4</a><span class="gap"></span><a href="8-3.html" title="兩個變數的極大與極小">8.3</a><a href="8-5.html" title="拉格朗日乘數法">8.5</a><a href="8-6.html" title="二重積分">8.6</a><span class="gap"></span><a class="zh" href="sheet.html">考前一頁</a><a class="zh" href="exam.html">抽七題</a></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">目錄</button>
+</div></header>
+<div class="toc-panel" id="toc"><div class="toc-sheet" role="dialog" aria-label="目錄"><div class="toc-top"><span>微積大典</span><button type="button">關上</button></div><div class="toc-cols"><a href="index.html">首頁</a><a href="basics.html">從頭講起</a><a href="6-2.html"><b>6.2</b>代換積分</a><a href="6-5.html"><b>6.5</b>定積分</a><a href="6-6.html"><b>6.6</b>兩線之間</a><a href="6-7.html"><b>6.7</b>經濟應用</a><a href="7-1.html" aria-current="page"><b>7.1</b>分部積分</a><a href="7-4.html"><b>7.4</b>瑕積分</a><a href="8-3.html"><b>8.3</b>極大極小</a><a href="8-5.html"><b>8.5</b>拉氏乘數</a><a href="8-6.html"><b>8.6</b>二重積分</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></div></div></div>
+<div class="head"><div><p class="where" lang="en">Section 7.1</p><h1>分部積分法</h1><p class="en" lang="en">Integration by Parts</p><p class="lead">兩個不相干的函數乘在一起，代換積分拿它沒辦法，就用分部積分。考試範圍只有一題，但它要先代換、再分部，兩招都會用到。</p></div><div class="plaque" aria-hidden="true"><span>分部積分</span></div><ul class="head-links"><li><a href="#p26"><b>#26</b>先代換，再分部</a></li></ul></div>
+<main class="book" id="main"><nav class="heart" aria-label="本頁段落"><span class="cap" aria-hidden="true"></span><a href="#idea">觀念</a><a href="#p26">26 題</a><a href="#quiz">小考</a><span class="cap end" aria-hidden="true"></span></nav><article class="leaf"><div class="frame"><div class="frame-in"><section class="sec" id="idea"><h2>把一個難的積分，換成一個簡單的</h2><h3>它是乘法的微分公式倒過來</h3>
+<p>兩個函數相乘，微分是「前微後不微，加上前不微後微」：</p>
+\[(uv)'=u'v+uv'\]
+<p>兩邊都積分，左邊就變回 \(uv\)：</p>
+\[uv=\int v\,du+\int u\,dv\]
+<p>把其中一塊搬到另一邊，就是分部積分的公式：</p>
+\[\int u\,dv=uv-\int v\,du\]
+<figure class="fig" data-fig="parts"></figure>
+<p>它不會直接給你答案，而是<span class="dot">把左邊的積分換成右邊的積分</span>。只要右邊那個比較好算，就賺到了。</p><h3>誰當 u，誰當 dv</h3>
+<p>題目裡相乘的兩個東西，一個拿來微分（當 \(u\)），一個拿來積分（當 \(dv\)）。挑法只有兩句話：</p>
+<ul><li><strong>微分之後會變簡單的，當 u。</strong>像 \(x\) 微分變成 1，\(\ln x\) 微分變成 \(\frac1x\)。</li><li><strong>一看就會積分的，當 dv。</strong>像 \(e^x\,dx\)。</li></ul>
+<div class="eg"><b>照著做一次：\(\displaystyle\int xe^x\,dx\)</b>
+<p>\(x\) 微分變簡單，所以 \(u=x\)；\(e^x\) 很好積，所以 \(dv=e^x\,dx\)。</p>
+\[\begin{aligned}u&=x&\qquad dv&=e^x\,dx\\ du&=dx&\qquad v&=e^x\end{aligned}\]
+\[\int xe^x\,dx=xe^x-\int e^x\,dx=xe^x-e^x+C\]
+<p class="zhu">如果反過來選 u = eˣ、dv = x dx，右邊會變成 ∫½x²eˣ dx，比原來還難。算到一半發現變難了，就換過來選。</p></div><h3>e 的負次方，積分多一個負號</h3>
+<p>這題會用到 \(\int e^{-u}\,du\)。\(-e^{-u}\) 微分的時候，次方 \(-u\) 的微分是 \(-1\)，負負得正，剛好回到 \(e^{-u}\)。所以</p>
+\[\int e^{-u}\,du=-e^{-u}+C\]<h3>代換還是分部？</h3>
+<div class="tbl"><table><tr><th>題目長這樣</th><th>用哪一招</th></tr>
+<tr><td>\(\int xe^{x^2}dx\)：次方是 \(x^2\)，旁邊剛好有它的微分（差一個常數）</td><td>代換，設 \(u=x^2\)</td></tr>
+<tr><td>\(\int xe^{x}dx\)：\(x\) 和 \(e^x\) 沒有關係，只是乘在一起</td><td>分部</td></tr>
+<tr><td>\(\int e^{-\sqrt x}dx\)：次方有根號，旁邊什麼都沒有</td><td>先代換把根號換掉，再分部</td></tr></table></div></section><section class="prob" id="p26">
+<div class="prob-h lit"><h2><small><span class="nb">Section 7.1, Exercise 26</span><span class="nb">（課本 507 頁）</span></small><span class="nb">第九題　</span><span class="nb">先代換，再分部</span></h2><button class="lamp" type="button" data-lamp="7.1-26" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>點燈</span></button></div>
+<div class="stmt"><div class="en" lang="en"><p>Find the indefinite integral.</p>\[\int e^{-\sqrt x}\,dx\]<p><i>Hint:</i> First, make the substitution \(u=\sqrt x\); then integrate by parts.</p></div><div class="zh">求這個不定積分。提示：先設 \(u=\sqrt x\) 做代換，再用分部積分。</div></div>
+<dl class="terms"><dt lang="en">substitution</dt><dd>代換</dd><dt lang="en">integrate by parts</dt><dd>用分部積分</dd></dl>
+<span class="tag">先看懂題目</span><p>只有一個 \(e^{-\sqrt x}\)，看不到兩個東西相乘，好像不能分部。但是把 \(\sqrt x\) 換成 \(u\) 的時候，\(dx\) 會變成 \(2u\,du\)，多出一個 \(u\)，就變成「\(u\) 乘 \(e^{-u}\)」，可以分部了。</p>
+<span class="tag">一步一步來</span>
+<ol class="steps"><li><h4>代換，dx 也要換</h4>\[u=\sqrt x\;\Rightarrow\;x=u^2\;\Rightarrow\;dx=2u\,du\]<p class="zhu">先把 x 解出來再微分，不會有分數，比直接微分 √x 好算。</p></li><li><h4>整題換成 u</h4>\[\int e^{-\sqrt x}\,dx=\int e^{-u}\cdot2u\,du=2\int ue^{-u}\,du\]</li><li><h4>決定誰微分、誰積分</h4><p>\(u\) 微分之後變成 1，最簡單，所以拿它當公式裡的 \(u\)。剩下的 \(e^{-u}\,du\) 當 \(dv\)：</p>\[u=u,\quad dv=e^{-u}\,du\qquad\Rightarrow\qquad du=du,\quad v=-e^{-u}\]</li><li><h4>代公式</h4>\[2\int ue^{-u}\,du=2\Bigl[u\cdot(-e^{-u})-\int(-e^{-u})\,du\Bigr]=2\Bigl[-ue^{-u}+\int e^{-u}\,du\Bigr]\]</li><li><h4>把剩下的積分算完</h4>\[=2\bigl[-ue^{-u}-e^{-u}\bigr]+C=-2(u+1)e^{-u}+C\]<p>兩項都有 \(-e^{-u}\)，提出來就變成 \((u+1)\)。</p></li><li><h4>換回 x</h4>\[-2(\sqrt x+1)e^{-\sqrt x}+C\]</li></ol>
+<figure class="fig" data-fig="root26"></figure>
+<span class="tag red">容易錯的地方</span>
+<ul class="traps"><li>把 \(dx\) 直接換成 \(du\)，漏掉 \(2u\)。這樣連分部都不用做，答案一定錯。</li><li>\(v\) 寫成 \(e^{-u}\)，少了負號。</li><li>減掉負的沒有變成加：\(-\int(-e^{-u})du=+\int e^{-u}du\)。</li><li>前面的 2 只乘到第一項。用中括號把整串包起來就不會漏。</li></ul>
+<div class="juan"><div class="juan-in"><header><b>考卷上這樣寫</b><button type="button" data-clean>藏起紅字，只看要寫的</button></header><ol><li><div class="wr" lang="en">Let \(u=\sqrt x\). Then \(x=u^2\) and \(dx=2u\,du\).</div><div class="pi">第一招：代換。</div></li><li><div class="wr" lang="en">\[\int e^{-\sqrt x}\,dx=2\int ue^{-u}\,du\]</div></li><li><div class="wr" lang="en">Integrate by parts with \(u=u,\;dv=e^{-u}\,du\); \(du=du,\;v=-e^{-u}\).</div><div class="pi">第二招：分部。四樣都寫出來。</div></li><li><div class="wr" lang="en">\[2\int ue^{-u}\,du=2\Bigl[-ue^{-u}+\int e^{-u}\,du\Bigr]\]</div><div class="pi">負負得正，所以中間是加。</div></li><li><div class="wr" lang="en">\[=2\bigl[-ue^{-u}-e^{-u}\bigr]+C=-2(u+1)e^{-u}+C\]</div></li><li class="ans"><div class="wr" lang="en">\[\int e^{-\sqrt x}\,dx=-2(\sqrt x+1)e^{-\sqrt x}+C\]</div><div class="pi">換回 x，加 C。</div></li></ol></div></div>
+<div class="check"><p><strong>怎麼確定自己對了：</strong>微分回去。用乘法的微分公式，\(-2(\sqrt x+1)e^{-\sqrt x}\) 會出現 \(-\dfrac{1}{\sqrt x}e^{-\sqrt x}\) 和 \(+\dfrac{\sqrt x+1}{\sqrt x}e^{-\sqrt x}\)，相加剩下 \(\dfrac{\sqrt x}{\sqrt x}e^{-\sqrt x}=e^{-\sqrt x}\)，回到題目。</p></div>
+<button class="lamp lamp-big" type="button" data-lamp="7.1-26" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>這題我會寫了，點燈</span></button>
+</section><section class="prob" id="quiz"><div class="prob-h"><h2>觀念小考</h2></div><p>點一個答案，馬上知道對不對。</p><div class="quiz" data-ok="0"><p class="q">\(\displaystyle\int x\ln x\,dx\) 要用分部積分，誰當 \(u\)？</p><div class="ops"><button type="button" data-i="0">\(\ln x\)</button><button type="button" data-i="1">\(x\)</button><button type="button" data-i="2">都可以</button></div><p class="fb">\(\ln x\) 微分之後變成 \(\frac1x\)，變簡單了；而且 \(x\,dx\) 很好積。</p></div><div class="quiz" data-ok="2"><p class="q">\(\displaystyle\int e^{-u}\,du\) 等於？</p><div class="ops"><button type="button" data-i="0">\(e^{-u}+C\)</button><button type="button" data-i="1">\(-ue^{-u}+C\)</button><button type="button" data-i="2">\(-e^{-u}+C\)</button></div><p class="fb">把 \(-e^{-u}\) 微分，負負得正，剛好是 \(e^{-u}\)。</p></div></section><nav class="turn" aria-label="上一頁與下一頁"><a href="6-7.html"><small>上一頁</small><span>6.7 積分在經濟上的應用</span></a><a href="7-4.html"><small>下一頁</small><span>7.4 瑕積分</span></a></nav></div></div></article></main>
+<footer class="terrace"><div class="rail" aria-hidden="true"></div><div class="xumi" aria-hidden="true"></div>
+<div class="soil">題目出自 Tan, <span class="en"><i>Applied Calculus</i></span> 第 10 版，題幹為重新改寫，數字與問法相同。<br>數學式與字型需要連網才會正常顯示。</div></footer>
+</body>
+</html>

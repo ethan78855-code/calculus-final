@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.6 二重積分｜微積大典</title>
+<meta name="description" content="二重積分、積分順序與平均值從頭講起，詳解課本 8.6 第 45 題，附考卷寫法。">
+<meta name="theme-color" content="#651712">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=%E5%BE%AE%E7%A9%8D%E5%A4%A7%E5%85%B8%E5%BE%9E%E9%A0%AD%E8%AC%9B%E8%B5%B7%E4%BB%A3%E6%8F%9B%E5%88%86%E5%AE%9A%E5%85%A9%E7%B7%9A%E4%B9%8B%E9%96%93%E7%B6%93%E6%BF%9F%E6%87%89%E7%94%A8%E9%83%A8%E7%91%95%E6%A5%B5%E5%B0%8F%E6%8B%89%E6%B0%8F%E4%B9%98%E6%95%B8%E4%BA%8C%E9%87%8D%E8%80%83%E5%89%8D%E4%B8%80%E9%A0%81%E6%8A%BD%E4%B8%83%E9%A1%8C">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body class="pillars p-8-6">
+<a class="skip" href="#main">跳到內容</a>
+<div class="eave" aria-hidden="true"></div>
+<header class="beam"><div class="beam-in">
+<a class="home-link" href="index.html">微積大典</a>
+<nav aria-label="章節"><a class="zh" href="basics.html">從頭講起</a><span class="gap"></span><a href="6-2.html" title="代換積分法">6.2</a><a href="6-5.html" title="定積分的代換">6.5</a><a href="6-6.html" title="兩條曲線之間的面積">6.6</a><a href="6-7.html" title="積分在經濟上的應用">6.7</a><span class="gap"></span><a href="7-1.html" title="分部積分法">7.1</a><a href="7-4.html" title="瑕積分">7.4</a><span class="gap"></span><a href="8-3.html" title="兩個變數的極大與極小">8.3</a><a href="8-5.html" title="拉格朗日乘數法">8.5</a><a href="8-6.html" aria-current="page" title="二重積分">8.6</a><span class="gap"></span><a class="zh" href="sheet.html">考前一頁</a><a class="zh" href="exam.html">抽七題</a></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">目錄</button>
+</div></header>
+<div class="toc-panel" id="toc"><div class="toc-sheet" role="dialog" aria-label="目錄"><div class="toc-top"><span>微積大典</span><button type="button">關上</button></div><div class="toc-cols"><a href="index.html">首頁</a><a href="basics.html">從頭講起</a><a href="6-2.html"><b>6.2</b>代換積分</a><a href="6-5.html"><b>6.5</b>定積分</a><a href="6-6.html"><b>6.6</b>兩線之間</a><a href="6-7.html"><b>6.7</b>經濟應用</a><a href="7-1.html"><b>7.1</b>分部積分</a><a href="7-4.html"><b>7.4</b>瑕積分</a><a href="8-3.html"><b>8.3</b>極大極小</a><a href="8-5.html"><b>8.5</b>拉氏乘數</a><a href="8-6.html" aria-current="page"><b>8.6</b>二重積分</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></div></div></div>
+<div class="head"><div><p class="where" lang="en">Section 8.6</p><h1>二重積分</h1><p class="en" lang="en">Double Integrals</p><p class="lead">單變數的積分是把長條加成面積，二重積分是把切片加成體積。考試那題問平均值：把體積除以底面積就好，但是切的方向選錯會完全算不出來。</p></div><div class="plaque" aria-hidden="true"><span>二重積分</span></div><ul class="head-links"><li><a href="#p45"><b>#45</b>三角形上的平均值</a></li></ul></div>
+<main class="book" id="main"><nav class="heart" aria-label="本頁段落"><span class="cap" aria-hidden="true"></span><a href="#idea">觀念</a><a href="#p45">45 題</a><a href="#quiz">小考</a><span class="cap end" aria-hidden="true"></span></nav><article class="leaf"><div class="frame"><div class="frame-in"><section class="sec" id="idea"><h2>切成一片一片，加起來就是體積</h2><h3>二重積分算的是體積</h3>
+<p>\(\displaystyle\iint_Rf(x,y)\,dA\)：\(R\) 是地板上的一塊區域，\(f(x,y)\) 是屋頂的高度，\(dA\) 是地板上一小塊的面積。高度乘上一小塊面積，全部加起來，就是屋頂底下的體積。</p><h3>算法：先算一刀的斷面，再把斷面加起來</h3>
+<p>像切吐司。先算<strong>一片的斷面積</strong>（裡面那層積分），再把<strong>每一片加起來</strong>（外面那層積分）。算裡面的時候，另一個變數當成常數。</p>
+<div class="eg"><b>例子：\(\displaystyle\int_0^1\int_0^2(x+2y)\,dy\,dx\)</b>
+<p>裡面寫 \(dy\)，所以先對 \(y\) 積分，\(x\) 當成常數：</p>
+\[\int_0^2(x+2y)\,dy=\Bigl[xy+y^2\Bigr]_{y=0}^{y=2}=2x+4\]
+<p>再對 \(x\) 積分：</p>
+\[\int_0^1(2x+4)\,dx=\Bigl[x^2+4x\Bigr]_0^1=5\]</div><h3>地板不是長方形的時候</h3>
+<p>如果 \(R\) 是三角形，每一刀的長度就不一樣，所以<strong>裡面那層的上下限會有變數</strong>，外面那層的上下限一定是數字。</p>
+<p>找上下限的方法：先決定刀的方向，畫一條代表的刀，看它<span class="dot">從哪條邊進去、從哪條邊出來</span>，這兩條邊就是裡面的上下限；再看刀從哪裡掃到哪裡，就是外面的上下限。</p>
+<p>先 \(dy\) 是直著切，先 \(dx\) 是橫著切。兩種算出來的體積一樣，但是難度可能差很多。</p><h3>平均值：把山剷平</h3>
+<p>把整塊體積剷平，變成一塊高度一樣的，那個高度就是平均值。體積等於底面積乘高度，所以</p>
+\[\text{average value}=\frac{1}{\text{area of }R}\iint_Rf(x,y)\,dA\]
+<figure class="fig" data-fig="avg"></figure>
+<p>上面的例子裡，\(R\) 是 \(1\times2\) 的長方形，體積 5，平均值就是 \(\frac52\)。</p></section><section class="prob" id="p45">
+<div class="prob-h lit"><h2><small><span class="nb">Section 8.6, Exercise 45</span><span class="nb">（課本 632 頁）</span></small><span class="nb">第十五題　</span><span class="nb">三角形上的平均值</span></h2><button class="lamp" type="button" data-lamp="8.6-45" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>點燈</span></button></div>
+<div class="stmt"><div class="en" lang="en"><p>Find the average value of the function \(f(x,y)\) over the plane region \(R\).</p>\[f(x,y)=e^{-x^2}\]<p>\(R\) is the triangle with vertices \((0,0)\), \((1,0)\), and \((1,1)\).</p></div><div class="zh">求 \(f(x,y)=e^{-x^2}\) 在三角形區域 R 上的平均值，三個頂點是 (0, 0)、(1, 0)、(1, 1)。</div></div>
+<dl class="terms"><dt lang="en">average value … over R</dt><dd>在區域 R 上的平均值</dd><dt lang="en">plane region</dt><dd>平面區域</dd><dt lang="en">vertices</dt><dd>頂點</dd></dl>
+<span class="tag">先看懂題目</span><p>先畫三角形：底邊在 \(x\) 軸上從 0 到 1，右邊是直線 \(x=1\)，斜邊從 \((0,0)\) 到 \((1,1)\)，也就是 \(y=x\)。</p><p>再決定刀的方向。函數是 \(e^{-x^2}\)，對 \(x\) 積分寫不出答案（它沒有用一般函數寫得出來的反導數），所以<strong>一定要先對 \(y\) 積分</strong>。對 \(y\) 來說 \(e^{-x^2}\) 只是常數，很好積。</p>
+<span class="tag">一步一步來</span>
+<ol class="steps"><li><h4>決定上下限</h4><p>直著切一刀：從 \(x\) 軸（\(y=0\)）進去，從斜邊（\(y=x\)）出來。刀從 \(x=0\) 掃到 \(x=1\)：</p>\[\iint_Re^{-x^2}\,dA=\int_0^1\int_0^xe^{-x^2}\,dy\,dx\]</li><li><h4>先算裡面</h4><p>\(e^{-x^2}\) 裡沒有 \(y\)，當成常數：</p>\[\int_0^xe^{-x^2}\,dy=\Bigl[y\,e^{-x^2}\Bigr]_{y=0}^{y=x}=xe^{-x^2}\]<p class="zhu">這一步多出來的 x，剛好就是下一步代換需要的東西。</p></li><li><h4>再算外面</h4><p>設 \(u=-x^2\)，\(du=-2x\,dx\)，所以 \(x\,dx=-\tfrac12du\)：</p>\[\int_0^1xe^{-x^2}\,dx=\Bigl[-\tfrac12e^{-x^2}\Bigr]_0^1=-\tfrac12e^{-1}+\tfrac12=\tfrac12\bigl(1-e^{-1}\bigr)\]</li><li><h4>除以三角形的面積</h4><p>底 1、高 1，面積 \(\tfrac12\)。除以 \(\tfrac12\) 就是乘以 2：</p>\[\frac{\tfrac12(1-e^{-1})}{\tfrac12}=1-\frac1e\approx0.632\]</li></ol>
+<figure class="fig" data-fig="tri45"></figure>
+<span class="tag red">容易錯的地方</span>
+<ul class="traps"><li>先對 \(x\) 積分。會卡在 \(\int e^{-x^2}\,dx\)，寫不下去。</li><li>算完體積就停了，忘了除以面積。</li><li>裡面的上限寫成 1。\(y\) 只走到斜邊 \(y=x\)，不是走到 1。</li><li>\(e^0=1\) 不是 0，所以代 0 的那一項是 \(-\tfrac12\)，不能省略。</li></ul>
+<div class="juan"><div class="juan-in"><header><b>考卷上這樣寫</b><button type="button" data-clean>藏起紅字，只看要寫的</button></header><ol><li><div class="wr" lang="en"><em>(Sketch \(R\): bounded by \(y=0\), \(y=x\), and \(x=1\).)</em> \(\;\)Area of \(R=\tfrac12(1)(1)=\tfrac12\).</div><div class="pi">畫三角形，標出 y = x 和 x = 1。</div></li><li><div class="wr" lang="en">\[\iint_Re^{-x^2}\,dA=\int_0^1\int_0^xe^{-x^2}\,dy\,dx\]</div><div class="pi">先 dy。上下限從圖上看。</div></li><li><div class="wr" lang="en">\[=\int_0^1\Bigl[y\,e^{-x^2}\Bigr]_{y=0}^{y=x}dx=\int_0^1xe^{-x^2}\,dx\]</div></li><li><div class="wr" lang="en">\[=\Bigl[-\tfrac12e^{-x^2}\Bigr]_0^1=\tfrac12\bigl(1-e^{-1}\bigr)\]</div></li><li class="ans"><div class="wr" lang="en">\[\text{Average value}=\frac{1}{1/2}\cdot\tfrac12\bigl(1-e^{-1}\bigr)=1-\frac1e\approx0.632\]</div><div class="pi">最後除以面積。</div></li></ol></div></div>
+<div class="check"><p><strong>怎麼確定自己對了：</strong>平均值一定在最低和最高之間。在三角形裡 \(x\) 從 0 到 1，\(e^{-x^2}\) 最高是 1，最低是 \(e^{-1}\approx0.368\)。0.632 在中間，合理。</p></div>
+<button class="lamp lamp-big" type="button" data-lamp="8.6-45" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>這題我會寫了，點燈</span></button>
+</section><section class="prob" id="quiz"><div class="prob-h"><h2>觀念小考</h2></div><p>點一個答案，馬上知道對不對。</p><div class="quiz" data-ok="0"><p class="q">\(\displaystyle\int_0^1\int_0^{x}f\,dy\,dx\)，先對誰積分？</p><div class="ops"><button type="button" data-i="0">\(y\)</button><button type="button" data-i="1">\(x\)</button><button type="button" data-i="2">哪個先都可以</button></div><p class="fb">從裡面往外算。裡面寫的是 \(dy\)，所以先對 \(y\)。</p></div><div class="quiz" data-ok="2"><p class="q">體積是 6，底面積是 3，平均值是？</p><div class="ops"><button type="button" data-i="0">18</button><button type="button" data-i="1">½</button><button type="button" data-i="2">2</button></div><p class="fb">平均高度等於體積除以底面積，6 ÷ 3 = 2。</p></div></section><nav class="turn" aria-label="上一頁與下一頁"><a href="8-5.html"><small>上一頁</small><span>8.5 拉格朗日乘數法</span></a><a href="sheet.html"><small>下一頁</small><span>考前一頁</span></a></nav></div></div></article></main>
+<footer class="terrace"><div class="rail" aria-hidden="true"></div><div class="xumi" aria-hidden="true"></div>
+<div class="soil">題目出自 Tan, <span class="en"><i>Applied Calculus</i></span> 第 10 版，題幹為重新改寫，數字與問法相同。<br>數學式與字型需要連網才會正常顯示。</div></footer>
+</body>
+</html>
