@@ -37,11 +37,24 @@ const turn = (slug, ctx) => {
 /* 疊在考卷右邊的描圖紙 */
 const film = h => h.replace(/<\/div>$/, '<i class="film"></i></div>');
 const links = list => list.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
-/* 圖或表格（沒有才輪到例子）出現在這一課的前三段，寬螢幕上就排到右邊，跟旁邊的說明對齊；比較後面才出現的留在正文裡，不然右邊上半截會是空的 */
-const beside = h => {
-  const t = h.split('<details')[0], early = re => { const i = t.search(re); return i >= 0 && (t.slice(0, i).match(/<\/(p|ul|ol)>/g) || []).length <= 2; };
-  return early(/<[a-z]+ class="(fig|tbl)/) ? ' has-pic' : !/class="(fig|tbl)/.test(t) && early(/<[a-z]+ class="eg/) ? ' has-eg' : '';
+/* 一段講解裡有兩種東西：字（.say），和拿來看的東西（.see：圖、表格、例子）。順序完全不動，手機就照這個順序往下排；
+   寬螢幕上字靠左、看的東西靠右，各排各的，所以兩邊都從同一行開始。相鄰的同一種包在一起。
+   例子只有放在最後、又沒有圖的時候才到右邊；第二張圖或表格、接在例子後面的圖也留在字這一邊，兩邊才差不多長，也不會跟提到它的那句話離太遠 */
+const PIC = /class="(?:tbl|fig)[ "]/, FIG = /^<figure class="fig[ "]/, TBL = /^<div class="tbl[ "]/, EG = /^<div class="eg[ "]/;
+const runs = h => {
+  const out = [], re = /\\\(.*?\\\)|\\\[[^]*?\\\]|<(\/?)([a-z][a-z0-9]*)\b[^>]*>/g; let d = 0, from = 0, at = -1, m;
+  const pic = PIC.test(h), some = () => out.some(b => b.see), aside = (t, i) => FIG.test(t) && !some() && !/class="eg[ "]/.test(h.slice(0, i)) || TBL.test(t) && !some() || EG.test(t) && !pic && /<\/div>\s*$/.test(h);
+  const push = (see, t) => { const last = out[out.length - 1]; if (!t.trim()) return; if (last && last.see === see) last.html += t; else out.push({ see, html: t }); };
+  while ((m = re.exec(h))) {
+    if (!m[2] || /^(?:br|wbr|img|hr|input|source)$/.test(m[2])) continue;
+    if (!m[1]) { if (!d && aside(m[0], m.index)) { push(false, h.slice(from, m.index)); at = m.index; } d++; }
+    else if (!--d && at >= 0) { push(true, h.slice(at, re.lastIndex)); from = re.lastIndex; at = -1; }
+  }
+  if (d) throw new Error('標籤沒有成對：' + h.slice(0, 60));
+  push(false, h.slice(from)); return out;
 };
+/* 「…是這個樣子：」後面的圖排到右邊去了，句尾補一個「看右邊」（.to，只有寬螢幕看得到） */
+const cols = r => r.map((b, i) => `<div class="${b.see ? 'see' : 'say'}${!b.see && r[i + 1] && /：\s*<\/p>\s*$/.test(b.html) ? ' to-r' : ''}">${b.html.trim()}</div>`).join('\n');
 const jump = list => `<nav class="jump" aria-label="這一頁">${links(list)}</nav>`;
 
 /* 右緣的半座山。電腦上一直看得到；手機收成螢幕邊的一排紙籤，按一下展開成整張目錄。 */
@@ -66,8 +79,11 @@ const where = p => `<a class="where" href="index.html" aria-label="回首頁"><s
 
 /* 文字裡說「第 4 課」，按了就回到那一課 */
 const link = (h, id, n) => h.replace(/第[ \u00a0](\d+)[ \u00a0]課/g, (t, k) => +k <= n ? `<a class="nb" href="#${id}${k}">${t}</a>` : t);
-/* 一串小課：每一課前面貼一張紙籤，寫第幾課 */
-const lessons = (list, id, tag) => `<ol class="lessons">${P.base(list, (t, h, i) => `<li class="les" id="${id}${i + 1}"><${tag} class="les-t"><span class="i">第 ${i + 1} 課</span><span>${soft(t)}</span></${tag}><div class="les-b${beside(h)}${/<details/.test(h) ? '' : ' solo'}">${link(h, id, list.length)}</div></li>`)}</ol>`;
+/* 一串小課：一課一張白紙板，左邊講，右邊那張色紙放要看的東西和「先自己想一下」 */
+const lessons = (list, id, tag) => `<ol class="lessons">${P.base(list, (t, _, i, l) => {
+  const r = runs(P.put(l.html)), see = r.some(b => b.see), one = !l.think && (!see || r[0].see);      // 沒有想一想、一開頭就是大表格的那一課：整張紙只有一欄
+  return `<li class="les slab" id="${id}${i + 1}"><${tag} class="les-t"><span class="i">第 ${i + 1} 課</span><span>${soft(t)}</span></${tag}><div class="les-b${l.think ? '' : ' solo'}${one ? ' one' : ''}">${link(`<div class="les-p">${cols(r)}</div>${l.think ? P.think(l.think) : ''}`, id, list.length)}</div></li>`;
+})}</ol>`;
 
 /* 換數字練習：同一種題目換了數字，自己寫完再打開考卷寫法。只有會考的 8 題有 */
 const again = p => `<section id="again" class="ans"><h2>換數字練習</h2>
@@ -137,12 +153,12 @@ ${jump(inside)}</div>
 <section id="ask"><h2 class="sr">題目</h2><div class="ask">${P.stmt(p)}<p class="src">課本第 ${p.page} 頁</p></div>${P.zh(p).replace(/\(\d+, \d+\)/g, m => `<span class="nb">${m}</span>`)}</section>
 </div>
 <div class="s">${where(p)}</div></div>
-<div class="duo mind">
+<div class="duo mind slab">
 <aside class="s vocab" aria-label="題目裡的英文">${P.terms(p)}</aside>
-<section id="look" class="t"><h2>先看懂題目</h2>${P.look(p)}</section></div>
+<section id="look" class="t"><h2>先看懂題目</h2><div class="look">${cols(runs(P.put(p.look)))}</div></section></div>
 <section id="base"><h2>從最基本開始</h2><p class="hint-line">${P.tidy(`分成 ${n} 課，一課只講一件事。看懂了再往下，卡住就先停在那一課。`)}</p>
 ${lessons(p.base, 'l', 'h3')}</section>
-<section id="steps"><div class="duo">
+<section id="steps"><div class="duo slab">
 <div class="t"><div class="h-row"><h2>一步一步做</h2><button type="button" class="btn small" data-walk-one hidden>${P.ic('steps')}改成一次一步</button></div>
 <p class="hint-line">${P.tidy(`一共 ${m} 步。看下一步之前，先自己想想要做什麼。`)}</p>
 <ol class="steps" data-walk>${P.steps(p, (t, h, i) => `<li class="step" id="s${i + 1}"><h3><span class="i">${i + 1}</span><span>${soft(t)}</span></h3><div class="step-b">${link(h, 'l', n)}</div></li>`)}</ol></div>

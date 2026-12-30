@@ -70,7 +70,7 @@
       var w = $('.write', l), n = $('.note', l), g = document.createRange(), R = 0, walk, c;
       if (!w || !n || n.closest('.hide-notes')) return;
       /* 細線畫在說明的第一行，所以只看那個高度上寫到哪裡 */
-      var b = n.getBoundingClientRect(), y = b.top + 7 + parseFloat(getComputedStyle(n).fontSize) * .85, see = function (q) { if (q.width && q.top < y + 5 && q.bottom > y - 5) R = Math.max(R, q.right); };
+      var b = n.getBoundingClientRect(), y = b.top + 7 + parseFloat(getComputedStyle(n).fontSize) * .85, see = function (q) { if (q.width && q.top < y + 16 && q.bottom > y - 16) R = Math.max(R, q.right); };
       $$('.katex-html .base', w).forEach(function (e) { see(e.getBoundingClientRect()); });
       walk = document.createTreeWalker(w, NodeFilter.SHOW_TEXT);
       while ((c = walk.nextNode())) { if (!c.data.trim() || c.parentElement.closest('.katex')) continue; g.selectNode(c); Array.prototype.forEach.call(g.getClientRects(), see); }
@@ -80,6 +80,16 @@
   }
   var later = function () { requestAnimationFrame(lines); }, ready = document.fonts && document.fonts.ready;
   addEventListener('load', later); addEventListener('resize', later); if (ready) ready.then(later); later();
+
+  /* ---------- 字比圖短的紙板：量左下角空多高，交給 style.css 畫等高線 ---------- */
+  var wide = matchMedia('(min-width: 1500px)'), slabs = $$('.les, .mind');
+  function air() {
+    if (!wide.matches) return;
+    slabs.map(function (l) { var t = $$('.say', l).pop(); return t ? l.getBoundingClientRect().bottom - t.getBoundingClientRect().bottom : 0; })
+      .forEach(function (h, i) { slabs[i].classList.toggle('airy', h > 190); slabs[i].style.setProperty('--hole', Math.round(h) + 'px'); });
+  }
+  if (window.ResizeObserver) { var eye = new ResizeObserver(function () { requestAnimationFrame(air); }); slabs.forEach(function (l) { eye.observe(l); }); }
+  addEventListener('load', air); if (ready) ready.then(air); air();
 
   /* ---------- 模擬考：七條紙從山裡滑出來 ---------- */
   if (!nav.classList.contains('pile')) return;

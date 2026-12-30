@@ -40,8 +40,12 @@
       var rest = Math.max(0, Math.min(N - n - 1, 6));
       at = n; li.forEach(function (x, i) { if (i < n) x.removeAttribute('hidden'); else x.setAttribute('hidden', 'until-found'); });
       box.hidden = n >= N; box.style.setProperty('--rest', rest); $$('i', next).forEach(function (e) { e.hidden = +e.style.getPropertyValue('--k') > rest; });
-      $('b', next).textContent = '懂了，看第 ' + (n + 1) + ' 步'; if (one) one.hidden = !opened();
+      $('b', next).textContent = '懂了，看第 ' + (n + 1) + ' 步'; if (one) one.hidden = !opened(); if (side) note();
     };
+    /* 右邊那張色紙：容易錯的地方下面，列出已經看過的步驟，按了跳回去。還沒看的不寫出來 */
+    var side = document.querySelector('#steps .trap'), log = document.createElement('nav'); log.className = 'log'; log.setAttribute('aria-label', '看過的步驟'); log.dataset.spy = '';
+    var note = function () { log.innerHTML = '<b>看過的步驟</b>'; li.slice(0, at).forEach(function (x, i) { var a = document.createElement('a'); a.href = '#' + x.id; a.innerHTML = '<span class="i">' + (i + 1) + '</span><span>' + $('h3 span:last-child', x).innerHTML + '</span>'; log.appendChild(a); }); spy(); };
+    if (side) side.appendChild(log);
     /* 新的一步就從剛剛那顆按鈕的位置開始，畫面不動 */
     var land = function (x, y) {
       x.tabIndex = -1; x.focus({ preventScroll: true });
@@ -62,6 +66,8 @@
       var as = $$('a[href^="#"]', nav), k = 0;
       as.forEach(function (a, i) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s && s.getBoundingClientRect().top <= innerHeight * 0.34) k = i; });
       as.forEach(function (a, i) { a.classList.toggle('on', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (nav.scrollHeight > nav.clientHeight + 2 && as[k] && nav.dataset.k !== as[k].hash) nav.scrollTop = as[k].offsetTop - nav.clientHeight / 2;      // 清單比視窗長的時候，換到下一步才捲，不會跟使用者自己捲的打架
+      nav.dataset.k = as[k] ? as[k].hash : '';
     });
   };
   addEventListener('scroll', spy, { passive: true });

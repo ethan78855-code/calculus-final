@@ -102,21 +102,65 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 .page ul:not(.traps) > li::before { content: ""; position: absolute; left: 1px; top: .56em; width: 0; height: 0; border: .31em solid transparent; border-top-color: var(--ch); border-left-color: var(--ch); filter: drop-shadow(-1px 1px .7px rgba(58, 70, 82, .42)); }
 .look ol, .les-b ol, .step-b ol { padding-left: 1.5em; list-style: decimal; }
 
+/* 平板、手機、列印不放看過的步驟 */
+.log { display: none; }
+/* 視窗太矮，放完容易錯的地方就沒位置了 */
+@media (max-height: 720px) { .slab .log { display: none; } }
 /* 從最基本開始：一課一課往上疊。每一課左邊貼一張小紙籤，寫第幾課 */
 .page .lessons { margin-top: 44px; } .les + .les { margin-top: 76px; }
 .les-t { display: flex; align-items: flex-start; gap: 14px; font: 400 24px/1.4 var(--label); } .page .les-t + .les-b { margin-top: 14px; }
+/* 每一課輪流用三種水粉：--tint 是淡淡刷過的色紙，--line 是色紙上的細線，--ch 是同一種顏料比較深的字 */
+.les, .slab { --tint: #E0E8EC; --line: #C2CFD7; }
+.les { --ch: #33566E; }
+.les:nth-child(3n+2) { --tint: #F3EBCF; --line: #DCCFA3; --ch: #6F560A; }
+.les:nth-child(3n) { --tint: #F6E3DB; --line: #E4C4B8; --ch: #8E3A26; }
+.p-basics .les:last-child { --tint: #D9E3E9; --line: #B9C9D2; --ch: #33566E; }      /* 考題英文那一課固定用藍紙，和題目旁邊的單字同一種 */
 /* 標籤是平的，沒有厚度，才不會看成按鈕 */
-.les-t .i { flex: none; margin-top: 2px; padding: 0 10px; font: 500 15px/30px var(--label); color: var(--ch); background: color-mix(in srgb, var(--ch) 13%, var(--paper)); border-radius: 5px; white-space: nowrap; }
-/* 一課兩欄：左邊講，右邊是「先自己想一下」 */
-@media (min-width: 1180px) {
-  .les-b { display: grid; grid-template-columns: var(--text) var(--side); column-gap: var(--gap); align-items: start; } .les-b.solo { grid-template-columns: 1fr; } .les-b > .think, .mind > .vocab { margin-top: 0; position: sticky; top: calc(var(--bar) + 18px); }
-  .les-b.solo .tbl { max-width: none; }
+.les-t .i { flex: none; margin-top: 2px; padding: 0 10px; font: 500 15px/30px var(--label); color: var(--ch); background: var(--tint); border-radius: 5px; white-space: nowrap; }
+
+/* ---------- 電腦版的紙板（.slab）----------
+   一課、「先看懂題目」、「一步一步做」各是一張白紙板，左右兩欄都在同一張上面：左邊講，右邊貼一張色紙。
+   色紙從第一行字的高度開始，一路到紙板的底；上面放要看的東西（圖、表格、例子、單字），最後一定是「先自己想一下」。
+   色紙是平的，沒有厚度，只有白色的想一想卡片上那顆按鈕可以按。右下角的等高線是印在色紙上的，同一座山。 */
+@media screen and (min-width: 1180px) {
+  :root { --pad: 36px; --rim: 10px; --in: 18px; --h2l: 42px; --pan: clamp(270px, var(--room) * .3, 330px); --col: calc(var(--room) - var(--pad) - var(--gap) - var(--pan) - var(--rim));
+    --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 190' fill='none'%3E%3Cdefs%3E%3Cpath id='a' d='M222 190C222 189 224 187 224 185C225 183 225 182 225 180C226 179 226 177 227 175C227 173 228 172 229 170C231 168 232 167 234 166C235 164 237 163 240 162C242 161 244 161 246 160C248 159 250 159 253 158C255 158 259 157 260 157M195 190C194 188 193 184 193 181C193 178 193 174 193 171C194 168 195 165 197 162C199 159 201 156 204 153C206 151 210 148 213 146C216 144 219 142 223 140C227 138 230 136 234 135C238 133 242 132 247 131C251 131 258 131 260 131M159 190C159 188 157 181 157 176C157 171 159 166 160 162C162 157 165 153 168 149C171 145 175 141 179 137C182 133 186 129 191 125C195 122 200 118 205 116C210 113 216 111 222 109C228 108 235 108 242 108C248 109 257 111 260 112M122 190C122 187 122 177 124 171C125 165 127 159 130 153C132 147 135 141 139 135C142 130 146 124 150 118C155 113 161 108 167 104C174 100 181 97 189 95C197 93 206 92 214 92C222 92 231 93 238 94C246 94 256 95 260 96M89 190C89 186 89 174 90 167C91 159 92 151 95 143C98 136 101 127 106 121C111 114 117 107 125 102C132 96 142 92 151 89C161 86 171 85 181 83C190 82 200 81 209 80C217 78 225 77 234 75C242 72 256 68 260 66M53 190C52 185 50 171 52 161C53 152 56 142 61 134C66 125 74 117 83 110C91 104 102 98 112 93C123 89 134 86 143 82C153 78 162 74 171 70C180 65 188 60 197 55C206 50 215 43 226 38C236 33 254 28 260 26'/%3E%3C/defs%3E%3Cuse href='%23a' stroke='%233A4652' stroke-opacity='.13' stroke-width='1.2' transform='translate(-1 1.2)'/%3E%3Cuse href='%23a' stroke='%23fff' stroke-opacity='.85' stroke-width='1.6'/%3E%3C/svg%3E"); }
+  .slab { position: relative; isolation: isolate; padding: 24px var(--rim) 14px var(--pad); --halo: #FDFDFB; }
+  .slab::before { content: ""; position: absolute; z-index: -2; inset: 0; background: #FDFDFB; border-image: url(img/board.webp) var(--cut); }
+  .les-b::before, .mind::after, #steps > .slab::after { content: ""; position: absolute; z-index: -1; right: 0; top: 6px; bottom: 0; width: var(--pan); border-radius: 5px 7px 6px 5px; background: var(--hills) right -8px bottom -6px / 250px no-repeat, var(--tint); box-shadow: -1px 1px 1px rgba(78, 88, 98, .2); }
+  .mind::after, #steps > .slab::after { right: var(--rim); top: calc(var(--h2l) + 46px); bottom: 14px; }
+  .slab > .t { max-width: none; }
+  .slab .fig text[stroke], .slab .fig circle[stroke] { stroke: var(--halo); }
+  /* 夾在字中間的表格、例子：一小張平的色紙 */
+  .slab .tbl, .slab .eg, .p-basics .les:last-child .tbl { background: var(--tint); border-image: none; border-radius: 5px 7px 6px 5px; --hair: var(--line); }
+  .slab .terms { padding: 0; background: none; border-image: none; }
+
+  .les + .les { margin-top: 44px; } .page .les-t + .les-b { margin-top: 12px; }
+  .les-b { position: relative; display: grid; grid-template-columns: var(--col) var(--pan); column-gap: var(--gap); align-items: start; padding-bottom: 22px; }
+  .les-b.solo { display: block; padding-bottom: 14px; } .les-b.solo::before { display: none; } .les-b.solo .say { max-width: var(--text); }
+  .les-b > .think { margin: 26px var(--in) 0; position: sticky; top: calc(var(--bar) + 18px); }
+  .duo.slab { grid-template-columns: var(--col) var(--pan); padding-bottom: 36px; }
+  .mind > .s { margin: calc(var(--h2l) + 40px) var(--in) 0; position: sticky; top: calc(var(--bar) + 18px); }
+  .slab > .trap { margin: calc(var(--h2l) + 34px) var(--in) 0; }
+  /* 看過的步驟：一行一步，跟著捲動標出現在讀到哪一步 */
+  .slab > .trap { display: flex; flex-direction: column; max-height: calc(100vh - var(--bar) - 36px); } .trap .leaf { flex: none; }
+  .log { display: block; position: relative; flex: 0 1 auto; min-height: 0; margin-top: 28px; overflow-y: auto; scroll-padding: 40px 0 8px; font-size: 16px; line-height: 1.5; } .log b { display: block; position: sticky; top: 0; padding-bottom: 6px; background: var(--tint); padding-left: 12px; font: 400 15px/1.6 var(--label); color: #4A5257; }
+  .log a { display: flex; gap: 12px; padding: 5px 12px; border-radius: 7px; color: var(--ink); text-decoration: none; } .log a:hover { background: rgba(255, 255, 255, .6); } .log a.on { background: #FDFDFB; font-weight: 500; } .log .i { flex: none; min-width: 1.2em; text-align: right; color: #33566E; font-variant-numeric: tabular-nums lining-nums; }
+  /* 紙板上，步驟的數字收進來，站在那一步的左邊 */
+  .slab .step { padding-left: 46px; } .slab .step > h3 .i { right: auto; left: 0; margin: 0; }
 }
-/* 夠寬的時候，圖和表格也排到右邊，跟旁邊的說明對齊；想一想就接在左邊的說明下面 */
-@media (min-width: 1500px) {
-  .les-b.has-pic:not(.solo), .les-b.has-eg { display: flow-root; padding-right: calc(var(--side) + var(--gap)); }
-  .has-pic:not(.solo) .fig, .has-pic:not(.solo) .les-p > .tbl, .has-eg .eg { float: right; clear: right; width: var(--side); margin: 0 calc(-1 * (var(--side) + var(--gap))) 30px 0; }
-  .has-pic:not(.solo) > .think, .has-eg > .think { margin: 34px 0 8px; position: relative; top: 0; } .has-pic:not(.solo) .fig + p, .has-pic:not(.solo) .les-p > .tbl + p, .has-eg .eg + p { margin-top: .85em; } .think .fig { float: none; width: auto; margin: 14px 0 4px; }
+/* 夠寬的時候，圖、表格、例子也搬到右邊的色紙上。字和看的東西各自往下排（一邊靠左浮、一邊靠右浮），所以右邊從第一行就開始，不用等到文字提到它的那一行 */
+@media screen and (min-width: 1500px) {
+  :root { --pan: var(--side); }
+  .les-b:not(.one), .duo.mind { display: flow-root; } .les-b.solo:not(.one)::before { display: block; }
+  .les-b:not(.one) > .les-p > .say, .look > .say { float: left; clear: left; width: var(--col); max-width: none; } .les-p > .say ~ .say, .look > .say ~ .say { margin-top: .85em; }
+  .les-b:not(.one) > .les-p > .see, .les-b:not(.one) > .think, .look > .see, .mind > .vocab { float: right; clear: right; width: calc(var(--pan) - 2 * var(--in)); margin: 26px var(--in) 0 0; --halo: var(--tint); }
+  .mind > .vocab { margin-top: calc(var(--h2l) + 40px); position: static; }
+  .les-b:not(.one) .see > *, .look > .see > * { margin: 0; padding: 0; background: none; border-radius: 0; } .les-b:not(.one) .see > * + *, .look > .see > * + * { margin-top: 22px; }
+  /* 字比圖短的時候，左下角空出來的地方畫上同一座山的等高線。空多高由 ridge.js 量（--hole），太矮就不畫 */
+  .les.airy::after, .airy .look::after { content: ""; position: absolute; z-index: -1; left: 5px; bottom: 8px; width: min(var(--col), 640px); height: calc(var(--hole) - 26px); background: var(--line); opacity: .62; transform: scaleX(-1); -webkit-mask: var(--hills) right bottom / contain no-repeat; mask: var(--hills) right bottom / contain no-repeat; pointer-events: none; }
+  .to-r > p:last-child::after { content: "看右邊"; display: inline-block; margin-left: 4px; padding: 0 8px; font: 400 15px/24px var(--label); color: var(--ch); background: var(--tint); border-radius: 5px; white-space: nowrap; }
+  .les-p > .see ~ .see, .look > .see { padding-top: 22px; border-top: 1px solid var(--line); }
 }
 .les-b h4, .step-b h4 { margin-top: 1.4em; } .les-b h4 + *, .step-b h4 + * { margin-top: .4em; }
 
@@ -151,7 +195,7 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 .katex .pn, .katex .cjk_fallback, .katex .text { font-family: var(--body); } .katex .pn { font-size: .909em; } .katex .text { font-size: .94em; }      /* 式子裡和式子後面的中文、標點，跟正文同一種字 */
 
 /* 題目：英文印在白卡紙上，單字寫在藍紙上 */
-.duo { display: grid; grid-template-columns: var(--text) minmax(0, var(--side)); column-gap: var(--gap); align-items: start; } .mind > .s { grid-column: 2; grid-row: 1; margin-top: 12px; } .mind > .t { grid-column: 1; grid-row: 1; }
+.duo { display: grid; grid-template-columns: var(--text) minmax(0, var(--side)); column-gap: var(--gap); align-items: start; } .mind > .s { grid-column: 2; grid-row: 1; } .mind > .t { grid-column: 1; grid-row: 1; }
 #ask { margin-top: 34px; } .first > .t { max-width: none; }
 .ask { padding: 20px 26px 14px 24px; background: #FDFDFB; border-image: url(img/slip-white.webp) var(--cut); }
 .ask .src { margin-top: 8px; font-size: 15px; line-height: 1.6; text-align: right; color: var(--soft); }
@@ -259,10 +303,10 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 .here-nav a, .more a { color: var(--soft); text-decoration: none; } .here-nav a.on { color: var(--ink); font-weight: 500; background: #D3DEE4; } .here-nav a:hover { color: var(--ink); background: #E4E9EA; } .here-nav a.on:hover { background: #D3DEE4; } .more a:hover { color: var(--coral); }
 .ridge-top { order: 3; margin: auto 0 0 var(--x0); font-size: 15px; line-height: 27px; } .more { display: flex; flex-direction: column; } .more [aria-current] { color: var(--ink); font-weight: 500; }
 .p-basics .here-nav { line-height: 32px; }
-@media (min-width: 1180px) and (max-width: 1279px) { :root { --stair: 176px; --gap: 32px; --edge: 72px; } .bar nav, .hop { gap: 13px; } .bar .btn { padding-inline: 13px; } .ridge { --x0: 40px; --span: 92px; } }
+@media (min-width: 1180px) and (max-width: 1279px) { :root { --stair: 176px; --gap: 32px; --edge: 72px; --pad: 30px; } .bar nav, .hop { gap: 13px; } .bar .btn { padding-inline: 13px; } .ridge { --x0: 40px; --span: 92px; } }
 @media (min-width: 1180px) and (max-height: 680px) { .ridge-box { padding-top: 24px; } .here-nav { margin-top: 14px; line-height: 28px; } }
 @media (min-width: 1720px) {
-  :root { --gap: 56px; --stair: 232px; --edge: 100px; --bar: 84px; }
+  :root { --gap: 56px; --stair: 232px; --edge: 100px; --bar: 84px; --pad: 46px; --in: 22px; --h2l: 45px; }
   body { font-size: 19px; } .bar .btn { min-height: 48px; font-size: 17px; } .think-q, .ops button { font-size: 18px; } .quiz .q { font-size: 19px; } .note, .page .hint-line, .traps, .tbl table { font-size: 17px; } .terms dt { font-size: 18px; } .terms dd { font-size: 17px; } .ridge { --x0: 50px; --span: 112px; --pitch: clamp(20px, 2.6vh, 27px); } h1 { font-size: 42px; } h2 { font-size: 32px; } h3, .les-t { font-size: 25px; } h4 { font-size: 21px; } .stmt { font-size: 19px; } .write { font-size: 18px; }
 }
 
@@ -338,6 +382,8 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 .wide section { margin-top: 72px; } .wide section > h2 { margin-bottom: 18px; }
 .cards { columns: 2; column-gap: 56px; padding: 30px 40px 38px 38px; background: #FDFDFB; border-image: url(img/board.webp) var(--cut); }
 .card { break-inside: avoid; padding: 0 0 26px; } .card h3 { font-size: 19px; line-height: 1.5; } .card .katex-display { margin: .45em 0; padding-left: 0; } .card p { font-size: 16px; line-height: 1.75; }
+/* 交卷前的檢查：寫在一張平的芥末色紙上，和公式那張白紙板分得開 */
+@media screen { #last > ul { padding: 20px 26px 22px 24px; background: #F3EBCF; border-radius: 5px 7px 6px 5px; box-shadow: -1px 1px 1px rgba(78, 88, 98, .2); --ch: #6F560A; } }
 @media (min-width: 1700px) { .cards { columns: 3; } } #last > ul { grid-template-columns: 1fr 1fr; column-gap: 56px !important; } @media (max-width: 1179px) { #last > ul { grid-template-columns: 1fr; } } #way h3 { margin-top: 40px; font-size: 21px; } #way ul { margin-top: 10px; }
 /* 每題就是講解頁的那張白卡紙和描圖紙 */
 .one { margin-top: 64px; } .set + .set { margin-top: 84px; } .set-h { margin-top: 30px; } .set-h .due { margin: 0; padding: 0 16px 2px; font-size: 18px; line-height: 34px; } .set-h + .one { margin-top: 22px; } #rest-all > .one:first-child { margin-top: 34px; } .one h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; font-size: 22px; } .one h3 a { color: inherit; text-decoration: none; } .one h3 a:hover { color: var(--coral); } .one h3 .no { margin-right: .3em; }
