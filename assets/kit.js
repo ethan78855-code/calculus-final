@@ -75,9 +75,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 
   /* 列印：想一想的答案都打開，印完再摺回去 */
-  var shut = [];
-  addEventListener('beforeprint', function () { $$('details.think:not([open]), details.sol:not([open])').forEach(function (d) { shut.push(d); d.open = true; }); });
-  addEventListener('afterprint', function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+  var shut = [], figs = function (w) { $$('.fig .stage').forEach(function (s) { s.style.width = w; var f = s.parentNode._fig; if (f) f.draw(); }); };      // 圖一律用 620 寬重畫再印，不管視窗多寬
+  addEventListener('beforeprint', function () { $$('details.think:not([open]), details.sol:not([open])').forEach(function (d) { shut.push(d); d.open = true; }); figs('620px'); });
+  addEventListener('afterprint', function () { shut.forEach(function (d) { d.open = false; }); shut = []; figs(''); });
 
   /* 網址帶 #quiz 進來：等式子、字型、圖都排好，再對準一次（使用者自己捲動過就不動） */
   if (location.hash.length > 1) {

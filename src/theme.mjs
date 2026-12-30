@@ -82,7 +82,7 @@ const link = (h, id, n) => h.replace(/第[ \u00a0](\d+)[ \u00a0]課/g, (t, k) =>
 /* 一串小課：一課一張白紙板，左邊講，右邊那張色紙放要看的東西和「先自己想一下」 */
 const lessons = (list, id, tag) => `<ol class="lessons">${P.base(list, (t, _, i, l) => {
   const r = runs(P.put(l.html)), see = r.some(b => b.see), one = !l.think && (!see || r[0].see);      // 沒有想一想、一開頭就是大表格的那一課：整張紙只有一欄
-  return `<li class="les slab" id="${id}${i + 1}"><${tag} class="les-t"><span class="i">第 ${i + 1} 課</span><span>${soft(t)}</span></${tag}><div class="les-b${l.think ? '' : ' solo'}${one ? ' one' : ''}">${link(`<div class="les-p">${cols(r)}</div>${l.think ? P.think(l.think) : ''}`, id, list.length)}</div></li>`;
+  return `<li class="les slab" id="${id}${i + 1}"><${tag} class="les-t"><span class="i">第 ${i + 1} 課</span><span>${soft(t)}</span></${tag}><div class="les-b${l.think ? '' : ' solo'}${one ? ' whole' : ''}">${link(`<div class="les-p">${cols(r)}</div>${l.think ? P.think(l.think) : ''}`, id, list.length)}</div></li>`;
 })}</ol>`;
 
 /* 換數字練習：同一種題目換了數字，自己寫完再打開考卷寫法。只有會考的 8 題有 */

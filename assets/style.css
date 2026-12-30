@@ -152,11 +152,11 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 /* 夠寬的時候，圖、表格、例子也搬到右邊的色紙上。字和看的東西各自往下排（一邊靠左浮、一邊靠右浮），所以右邊從第一行就開始，不用等到文字提到它的那一行 */
 @media screen and (min-width: 1500px) {
   :root { --pan: var(--side); }
-  .les-b:not(.one), .duo.mind { display: flow-root; } .les-b.solo:not(.one)::before { display: block; }
-  .les-b:not(.one) > .les-p > .say, .look > .say { float: left; clear: left; width: var(--col); max-width: none; } .les-p > .say ~ .say, .look > .say ~ .say { margin-top: .85em; }
-  .les-b:not(.one) > .les-p > .see, .les-b:not(.one) > .think, .look > .see, .mind > .vocab { float: right; clear: right; width: calc(var(--pan) - 2 * var(--in)); margin: 26px var(--in) 0 0; --halo: var(--tint); }
+  .les-b:not(.whole), .duo.mind { display: flow-root; } .les-b.solo:not(.whole)::before { display: block; }
+  .les-b:not(.whole) > .les-p > .say, .look > .say { float: left; clear: left; width: var(--col); max-width: none; } .les-p > .say ~ .say, .look > .say ~ .say { margin-top: .85em; }
+  .les-b:not(.whole) > .les-p > .see, .les-b:not(.whole) > .think, .look > .see, .mind > .vocab { float: right; clear: right; width: calc(var(--pan) - 2 * var(--in)); margin: 26px var(--in) 0 0; --halo: var(--tint); }
   .mind > .vocab { margin-top: calc(var(--h2l) + 40px); position: static; }
-  .les-b:not(.one) .see > *, .look > .see > * { margin: 0; padding: 0; background: none; border-radius: 0; } .les-b:not(.one) .see > * + *, .look > .see > * + * { margin-top: 22px; }
+  .les-b:not(.whole) .see > *, .look > .see > * { margin: 0; padding: 0; background: none; border-radius: 0; } .les-b:not(.whole) .see > * + *, .look > .see > * + * { margin-top: 22px; }
   /* 字比圖短的時候，左下角空出來的地方畫上同一座山的等高線。空多高由 ridge.js 量（--hole），太矮就不畫 */
   .les.airy::after, .airy .look::after { content: ""; position: absolute; z-index: -1; left: 5px; bottom: 8px; width: min(var(--col), 640px); height: calc(var(--hole) - 26px); background: var(--line); opacity: .62; transform: scaleX(-1); -webkit-mask: var(--hills) right bottom / contain no-repeat; mask: var(--hills) right bottom / contain no-repeat; pointer-events: none; }
   .to-r > p:last-child::after { content: "看右邊"; display: inline-block; margin-left: 4px; padding: 0 8px; font: 400 15px/24px var(--label); color: var(--ch); background: var(--tint); border-radius: 5px; white-space: nowrap; }
@@ -254,7 +254,7 @@ a.btn:hover, .strip:hover, .turn a:hover, .tools a:hover, .jump a:hover { color:
 .fig svg circle { filter: drop-shadow(-1px 2px 1.2px rgba(58, 70, 82, .45)); }
 .fig canvas { filter: saturate(.78); }
 /* 圖裡三個字原本的顏色在這幾塊紙上不夠清楚（對比 2.8～4.1），換成讀得清楚的 */
-.fig svg text[fill="#FFF6E2" i] { fill: #fff; stroke: #865417; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; } .fig svg text[fill="#FFF6E2" i][font-size="14"] { fill: var(--ink); stroke: none; } .fig svg text[fill="#8F7012" i] { fill: #6F560A; }
+.fig svg text[fill="#FFF6E2" i] { fill: #fff; stroke: #865417; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; } .fig svg text[fill="#FFF6E2" i][font-size="14"] { fill: var(--ink); stroke: none; } .fig svg text[fill="#8F7012" i] { fill: #6F560A; } .fig svg text[fill="#B5452E" i], .fig svg tspan[fill="#B5452E" i] { fill: #A03A24; }
 .fig .ctl { margin-top: 12px; } .fig .segs { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 14px; }
 .fig .rng { font-size: 16px; --fig-track-h: 5px; --fig-track: #D4D6D4; --fig-thumb: #C65F47; }
 .fig input[type=range]::-webkit-slider-thumb { box-shadow: -1px 1px 1px rgba(58, 70, 82, .4), -3px 4px 5px rgba(58, 70, 82, .32), inset 0 0 0 2.5px #F7F3EE; } .fig input[type=range]::-moz-range-thumb { box-shadow: -1px 1px 1px rgba(58, 70, 82, .4), -3px 4px 5px rgba(58, 70, 82, .32), inset 0 0 0 2.5px #F7F3EE; }
