@@ -59,6 +59,15 @@ const link = (h, id, n) => h.replace(/第[ \u00a0](\d+)[ \u00a0]課/g, (t, k) =>
 /* 一串小課：每一課前面貼一張紙籤，寫第幾課 */
 const lessons = (list, id, tag) => `<ol class="lessons">${P.base(list, (t, h, i) => `<li class="les" id="${id}${i + 1}"><${tag} class="les-t"><span class="i">第 ${i + 1} 課</span><span>${soft(t)}</span></${tag}><div class="les-b">${link(h, id, list.length)}</div></li>`)}</ol>`;
 
+/* 換數字練習：同一種題目換了數字，自己寫完再打開考卷寫法。只有會考的 8 題有 */
+const again = p => `<section id="again" class="ans"><h2>換數字練習</h2>
+<p class="ans-say">${P.tidy(`照第 ${p.ex} 題換了數字，課本上沒有這一題。拿一張紙，先不要往上翻，寫完再對答案。`)}</p>
+<div class="t"><div class="ask">${P.stmt(p.again)}</div>${P.zh(p.again)}${P.tips(p.again.hints)}</div>
+<details class="sol"><summary class="qz-show"><span class="a">寫好了，對答案</span><span class="b">收起來，再寫一次</span></summary>
+${film(P.exam({ exam: p.again.exam }, 'again' + p.ex))}
+<div class="t after">${P.put(p.again.after)}</div></details></section>
+`;
+
 export default {
   color: '#F4F3EF',
   fonts: [
@@ -108,7 +117,7 @@ ${ridge(ctx, 'basics', inside)}`;
   /* 一題一頁 */
   problem: (p, s, ctx) => {
     const n = p.base.length, m = p.steps.length, chip = `<i class="chip" style="--n:${p.no}"></i>`;
-    const inside = [['ask', '題目'], ['base', '從最基本開始'], ['steps', '一步一步做'], ['write', '考卷上這樣寫'], ['quiz', '換你試試看']];
+    const inside = [['ask', '題目'], ['base', '從最基本開始'], ['steps', '一步一步做'], ['write', '考卷上這樣寫'], ['quiz', '換你試試看'], ...(p.again ? [['again', '換數字練習']] : [])];
     return `${bar}
 <main class="page ch${s.ch}">
 <div class="duo first">
@@ -136,7 +145,7 @@ ${lessons(p.base, 'l', 'h3')}</section>
 ${film(P.exam(p))}</section>
 <section id="check" class="t"><h2>怎麼確定自己對了</h2>${P.check(p)}</section>
 <section id="quiz" class="test"><h2>換你試試看</h2>${P.quiz(p.quiz)}</section>
-<div class="t end">${P.lamp(p, `${chip}<span class="a">這題我會寫了，替這一層上色</span><span class="b">第 ${p.no} 層塗好了</span>`)}<a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">${p.kind === 'rest' ? '已塗 <b class="num" data-lit>0</b>／15 層' : `會考的 8 層，塗好 <b class="num" data-lit="${ctx.due.map(q => q.id).join(' ')}">0</b> 層`}</span></a></div>
+${p.again ? again(p) : ''}<div class="t end">${P.lamp(p, `${chip}<span class="a">這題我會寫了，替這一層上色</span><span class="b">第 ${p.no} 層塗好了</span>`)}<a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">${p.kind === 'rest' ? '已塗 <b class="num" data-lit>0</b>／15 層' : `會考的 8 層，塗好 <b class="num" data-lit="${ctx.due.map(q => q.id).join(' ')}">0</b> 層`}</span></a></div>
 ${turn(p.slug, ctx)}${foot(ctx)}</main>
 ${ridge(ctx, p.slug, inside)}`;
   },

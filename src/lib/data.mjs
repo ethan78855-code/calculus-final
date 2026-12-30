@@ -10,6 +10,7 @@ import s83 from '../content/s83.mjs';
 import s85 from '../content/s85.mjs';
 import s86 from '../content/s86.mjs';
 import sheet from '../content/sheet.mjs';
+import again from '../content/again.mjs';
 
 export { basics, sheet };
 export const secs = [s62, s65, s66, s67, s71, s74, s83, s85, s86];
@@ -20,7 +21,7 @@ const MUST = ['6.6-42', '6.7-10', '7.1-26', '7.4-44'];
 const PICK = ['8.3-25', '8.3-35', '8.5-18', '8.6-45'];
 
 /* 一題一頁：6.2-48 → 6-2-48.html */
-for (const s of secs) for (const p of s.problems) { p.sec = s.sec; p.slug = p.id.replace('.', '-'); p.href = p.slug + '.html'; p.kind = MUST.includes(p.id) ? 'must' : PICK.includes(p.id) ? 'pick' : 'rest'; }
+for (const s of secs) for (const p of s.problems) { p.sec = s.sec; p.slug = p.id.replace('.', '-'); p.href = p.slug + '.html'; p.again = again[p.id]; p.kind = MUST.includes(p.id) ? 'must' : PICK.includes(p.id) ? 'pick' : 'rest'; }
 const of = kind => secs.flatMap(s => s.problems).filter(p => p.kind === kind);
 export const groups = [
   { kind: 'must', name: '必考', list: of('must') },

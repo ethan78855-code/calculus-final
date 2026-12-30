@@ -176,6 +176,11 @@ small { font-size: inherit; }
 .lamp { min-height: 54px; padding: 0 24px 2px 20px; gap: 16px; font-size: 18px; }
 .end { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .end-hill { flex: 0 0 280px; margin: -30px -34px -30px 0; } .end-hill .say { margin-top: -16px; } .end-hill .num { color: var(--ink); font-weight: 500; }
 
+/* 換數字練習：題目、摺起來的提示、寫完才打開的考卷寫法 */
+#again .ask { margin-top: 26px; } .sol { margin-top: 12px; } .sol > summary { list-style: none; cursor: pointer; } .sol > summary::-webkit-details-marker { display: none; }
+.sol > summary .b, .sol[open] > summary .a { display: none; } .sol[open] > summary .b { display: inline; } .after { margin-top: 30px; }
+.tips ol { counter-reset: tip; } .tips li { position: relative; padding-left: 28px; } .tips li + li { margin-top: 10px; } .tips li::before { counter-increment: tip; content: counter(tip); position: absolute; left: 2px; color: var(--soft); }
+
 /* 圖：曲線是剪下來的紙邊，每一條都有影子，光和首頁同一邊 */
 .fig { margin: 34px 0 10px; } .fig.bare { margin: 14px 0 4px; }
 .fig figcaption { font: 400 19px/1.5 var(--label); } .fig .hint { font-size: 15px; line-height: 1.7; color: var(--soft); margin-top: 2px; } .fig .stage { margin-top: 14px; }
@@ -353,7 +358,7 @@ html:not(.drawn) .p-exam .turn { margin-top: max(120px, calc(100vh - 456px)); } 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* ---------- 列印：只印字，排緊一點 ---------- */
-@media print {
+@media print { .sol > summary { display: none; }
   @page { margin: 13mm 14mm 14mm; }
   html, body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.5; }
   .bar, .ridge, .where, .jump, .turn, .foot, .lamp, .notes-btn, .fig .ctl, .ans-say, .chip, .note::before, .film, .end-hill, .ans .exam::after { display: none !important; }

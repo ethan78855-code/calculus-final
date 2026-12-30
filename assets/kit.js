@@ -5,7 +5,7 @@
    小考：<div data-quiz="0">（正確選項的序號）裡面放 <button data-i="0">…，答完：按鈕加 class ok 或 no，容器加 class done。
    目錄高亮：<nav data-spy> 裡的 <a href="#id">，讀到那一段時 class="on" aria-current="true"。
    一次一步：<ol data-walk> 只露出第一步，下面一顆「懂了，看第 2 步」；選過「全部打開」就記住（calculus-final-steps＝all）。
-   想一想：<details class="think"> 瀏覽器自己會開合，這裡只管列印的時候全部打開。 */
+   想一想、提示、換數字練習的答案：<details class="think">、<details class="sol"> 瀏覽器自己會開合，這裡只管列印的時候全部打開。 */
 (function () {
   'use strict';
   var KEY = 'calculus-final-lit', WALK = 'calculus-final-steps', slice = Array.prototype.slice, $$ = function (s, r) { return slice.call((r || document).querySelectorAll(s)); };
@@ -70,7 +70,7 @@
 
   /* 列印：想一想的答案都打開，印完再摺回去 */
   var shut = [];
-  addEventListener('beforeprint', function () { $$('details.think:not([open])').forEach(function (d) { shut.push(d); d.open = true; }); });
+  addEventListener('beforeprint', function () { $$('details.think:not([open]), details.sol:not([open])').forEach(function (d) { shut.push(d); d.open = true; }); });
   addEventListener('afterprint', function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
 
   /* 網址帶 #quiz 進來：等式子、字型、圖都排好，再對準一次（使用者自己捲動過就不動） */

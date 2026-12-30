@@ -13,6 +13,8 @@ export const look = p => `<div class="look">${put(p.look)}</div>`;
 
 /* 想一想：問題露在外面，答案摺在裡面。沒有 JavaScript 也能掀開 */
 export const think = ([q, a]) => `<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">${put(q)}</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">${put(a)}</div></details>`;
+/* 提示：平常摺著，卡住了才掀開；一步一條 */
+export const tips = list => `<details class="think tips"><summary><span class="think-h">卡住了再看</span><span class="think-q">${tidy(`一共 ${list.length} 個提示，照順序說每一步要做什麼。`)}</span><span class="think-f"><span class="a">掀開看提示</span><span class="b">摺回去</span></span></summary><div class="think-a"><ol>${list.map(t => `<li>${tidy(t)}</li>`).join('')}</ol></div></details>`;
 /* 從最基本開始：一串小課。wrap(標題, 內容 html, 第幾課（0 起）, 這一課的資料) 可以換掉每一課的寫法 */
 export const base = (list, wrap = (t, h) => `<li class="les"><h3>${t}</h3><div class="les-b">${h}</div></li>`) => list.map((l, i) => wrap(l.h, put(l.html) + (l.think ? think(l.think) : ''), i, l)).join('');
 
