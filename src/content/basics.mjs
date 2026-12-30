@@ -138,6 +138,6 @@ export default {
 <tr><td class="en">maximize / minimize</td><td>找最大／最小，微分等於 0</td></tr>
 <tr><td class="en">restricted to a total of exactly …</td><td>總共剛好多少，用拉格朗日乘數</td></tr>
 <tr><td class="en">average value over the region R</td><td>二重積分，最後除以區域的面積</td></tr></table></div>
-<p>工具都備好了。從第 1 題開始，每一題都會再帶你慢慢走一次。</p>` }
+<p>工具都備好了。下一頁就是會考的第 1 題，每一題都會再帶你慢慢走一次。</p>` }
   ]
 };

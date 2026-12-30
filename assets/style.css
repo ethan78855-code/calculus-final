@@ -70,7 +70,9 @@ small { font-size: inherit; }
 .page { position: relative; width: calc(var(--text) + var(--gap) + var(--side)); margin-left: var(--left); padding: 66px 0 40px; }
 .top, .t, .test, .turn, .foot, .ans-h, .ans-say { max-width: var(--text); }
 .kick { font-size: 16px; line-height: 1.6; color: var(--soft); } .kick .no { margin-right: .6em; }
-.top h1 { margin-top: 2px; } .top .lead { margin-top: 14px; }
+/* 會考的題：一張珊瑚色的小紙籤，寫「必考」或「四題考三題」 */
+.due { display: inline-block; vertical-align: middle; margin: -3px 0 -1px 14px; padding: 0 11px 1px; font: 400 15px/27px var(--label); color: var(--ink); background: #F2D0C4; border-image: url(img/slip-coral.webp) var(--cut); white-space: nowrap; }
+.top h1 { margin-top: 5px; } .top .lead { margin-top: 14px; }
 .jump { display: none; }
 /* 右上角的小山：這一題是哪一層 */
 .where { display: block; width: 100%; color: var(--soft); text-decoration: none; font-size: 15px; text-align: center; } .where .pic { position: relative; display: block; aspect-ratio: 1; } .where img, .where canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .where .say { position: relative; display: block; margin: -14px 0 0 -6px; } .where:hover { color: var(--coral); }
@@ -216,6 +218,8 @@ small { font-size: inherit; }
 .row i.c { background-position-x: calc(var(--cw) * -1 * var(--k)); clip-path: inset(calc(11px * var(--k)) 100% calc(12.4px * var(--k)) calc(13px * var(--k))); } .row .lit i.c { clip-path: inset(calc(11px * var(--k)) -1px calc(12.4px * var(--k)) calc(13px * var(--k))); }
 .row .sec { position: absolute; top: -3px; right: 100%; margin-right: 19px; display: none; transition: transform .28s cubic-bezier(.3, .7, .3, 1); } .row.lab .sec { display: block; }
 .row a:hover { color: var(--coral); }
+/* 紅棉線：第 8 層和第 9 層中間，線以下是會考的 8 題。和首頁山上那一條是同一條 */
+.cord { position: absolute; z-index: 3; right: 0; left: calc(var(--x0) + var(--x) * var(--span) - 3px); bottom: calc(8 * var(--pitch) - 2px); height: 3px; border-radius: 2px; background: repeating-linear-gradient(118deg, #A63F28 0 2.6px, #CF8069 2.6px 3.6px); box-shadow: -1px 2px 2px rgba(52, 60, 70, .55); pointer-events: none; } .cord b { display: none; }
 /* 某一條往外抽的時候，它上面那一條的節號跟著讓開 */
 .row.here + .row .sec, .row:hover + .row .sec { transform: translateX(-19px); }
 .row.here i, .row.here .sec { transform: translateX(-17px); } .row a:hover i, .row a:hover .sec, .row a:focus-visible i { transform: translateX(-12px); } .row.here a:hover i, .row.here a:hover .sec, .row.here a:focus-visible i { transform: translateX(-21px); }
@@ -268,6 +272,8 @@ small { font-size: inherit; }
   .ridge:not(.pile) .row .sec, .ridge:not(.pile) .row .tag { position: static; transform: none; margin: 0; }
   .ridge:not(.pile) .row .sec { display: block; width: 42px; opacity: 0; } .ridge:not(.pile) .row.first .sec { opacity: 1; }
   .ridge:not(.pile) .row .tag { visibility: inherit; padding: 0; background: none; border-image: none; font: 400 15px/1.3 var(--body); white-space: normal; word-break: keep-all; display: flex; margin-right: calc(var(--tab) + 78px); } .ridge:not(.pile) .row .tag b { flex: none; display: inline-block; width: 4.2em; margin: 0; font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums lining-nums; }
+  .ridge:not(.pile) .cord { visibility: visible; left: calc(100% - var(--tab) - 3px); bottom: calc(8 * 100% / 15 - 2px); }
+  .ridge.open .cord { left: 20px; } .ridge.open .cord b { display: block; position: absolute; right: 88px; top: -10px; padding: 0 9px; font: 400 14px/22px var(--body); color: var(--coral); background: var(--paper); }
   .ridge:not(.pile) .here-nav, .ridge:not(.pile) .ridge-top { position: absolute; left: 20px; right: 16px; margin: 0; visibility: hidden; }
   .ridge:not(.pile) .ridge-top { top: 0; height: var(--head); display: flex; align-items: center; gap: 18px; font-size: 15px; } .ridge-top > a { display: block; color: var(--soft); text-decoration: none; } .ridge:not(.pile) .more { flex-direction: row; gap: 18px; } .ridge-top a { line-height: 44px; }
   .ridge .ridge-shut { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 14px 2px; font: 400 15px/1.3 var(--label); background: #EAE9E4; border-image: url(img/btn-white.webp) var(--cut); }
@@ -308,12 +314,12 @@ small { font-size: inherit; }
 .card { break-inside: avoid; padding: 0 0 26px; } .card h3 { font-size: 19px; line-height: 1.5; } .card .katex-display { margin: .45em 0; padding-left: 0; } .card p { font-size: 16px; line-height: 1.75; }
 #way .tbl { max-width: 780px; } #way h3 { margin-top: 40px; font-size: 21px; } #way ul { margin-top: 10px; }
 /* 每題就是講解頁的那張白卡紙和描圖紙 */
-.wide .ans-h { max-width: none; } .one { margin-top: 64px; } .set:first-child > .one:first-child { margin-top: 34px; } .one h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; font-size: 22px; } .one h3 a { color: inherit; text-decoration: none; } .one h3 a:hover { color: var(--coral); } .one h3 .no { margin-right: .3em; }
+.wide .ans-h { max-width: none; } .one { margin-top: 64px; } .set + .set { margin-top: 84px; } .set-h { margin-top: 30px; } .set-h .due { margin: 0; padding: 0 16px 2px; font-size: 18px; line-height: 34px; } .set-h + .one { margin-top: 22px; } #rest-all > .one:first-child { margin-top: 34px; } .one h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; font-size: 22px; } .one h3 a { color: inherit; text-decoration: none; } .one h3 a:hover { color: var(--coral); } .one h3 .no { margin-right: .3em; }
 .one .keyline { max-width: var(--text); margin-top: 6px; font-size: 16px; line-height: 1.75; color: var(--soft); } .one .exam { margin-top: 24px; }
 @media (max-width: 1179px) { .wide { width: auto; max-width: 660px; } }
 @media (max-width: 679px) { .wide section { margin-top: 56px; } .cards { columns: 1; padding: 20px 18px 10px; margin-inline: -4px -6px; } .one h3 { font-size: 20px; } .one h3 .nm { flex-basis: 100%; } .tbl { padding: 12px 14px 6px; margin-inline: -4px -6px; } .tbl th, .tbl td { padding-right: 11px; } }
 
-/* ---------- 抽七題 ---------- */
+/* ---------- 模擬考 ---------- */
 html:not(.drawn) .p-exam .turn { margin-top: max(120px, calc(100vh - 456px)); } .pull { margin-top: 26px !important; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; } .pull .btn { min-height: 54px; min-width: 150px; font-size: 19px; }
 .page > .qz { margin-top: 88px; } .qz { display: none; max-width: var(--text); } .drawn .qz.pick { display: block; }
 .qz-h { display: flex; align-items: baseline; gap: 18px; } .qz-h small { font: 400 16px/1.5 var(--body); color: var(--soft); }
@@ -325,7 +331,7 @@ html:not(.drawn) .p-exam .turn { margin-top: max(120px, calc(100vh - 456px)); } 
 @media (scripting: none) { .qz { display: block; } .answer { display: block; } }
 /* 手指按的螢幕：標題裡的連結往上多給一點可以按的範圍（看起來不變） */
 @media (pointer: coarse) { .one h3 a { padding: 14px 0 2px; margin: -14px 0 -2px; } }
-/* 十五張紙疊著，抽到的七張往外滑 */
+/* 十五張紙疊著，考到的七張往外滑 */
 .pile { --pic: image-set(url(img/strips-s.webp) 1x, url(img/strips.webp) 2x); --cw: 408px; }
 .pile .row i { transition: transform .5s cubic-bezier(.25, .8, .3, 1) var(--d, 0s), clip-path .55s ease-out; } .pile .row .sec { font-size: 15px; transition: transform .5s cubic-bezier(.25, .8, .3, 1) var(--d, 0s); }
 .pile .row.here i, .pile .row:hover + .row .sec { transform: none; }
@@ -356,7 +362,8 @@ html:not(.drawn) .p-exam .turn { margin-top: max(120px, calc(100vh - 456px)); } 
   .top .lead { margin-top: 3pt; } .first .top, .p-basics .top { min-height: 0; padding-right: 0; } h2, h3 { break-after: avoid; } .fig .hint { display: none; } .page ul:not(.traps) > li::before { filter: none; border-top-color: #777; border-left-color: #777; } .wide section { margin-top: 13pt; } .wide section > h2 { margin-bottom: 6pt; }
   .cards { columns: 2; column-gap: 10mm; } .card { padding-bottom: 7pt; } .card h3 { font-size: 11pt; } .card p { font-size: 10pt; line-height: 1.5; } .card .katex-display { margin: 1pt 0; }
   .tbl { margin: 0; } .tbl table { font-size: 10pt; line-height: 1.45; } .tbl td { padding: 2.5pt 8pt 2.5pt 0; border-color: #bbb; } .tbl th { padding-bottom: 2pt; font-size: 9.5pt; } #way .tbl { max-width: none; } #way h3 { margin-top: 9pt; font-size: 12pt; } #way ul { margin-top: 2pt; }
-  .one, .set:first-child > .one:first-child { margin: 0; padding: 6pt 0 5pt; break-inside: avoid; border-top: .5pt solid #999; } .one h3 { font-size: 11.5pt; } .one h3 .nm { font-size: 11.5pt; } .one .keyline { max-width: none; margin-top: 0; font-size: 9.5pt; line-height: 1.45; }
+  .rest { display: none; } .set + .set { margin-top: 8pt; } .set-h { margin: 0; } .set-h .due { padding: 0; font-size: 11pt; line-height: 1.5; border-image: none; background: none; } .due { border-image: none; background: none; }
+  .one, .set > .one { margin: 0; padding: 6pt 0 5pt; break-inside: avoid; border-top: .5pt solid #999; } .one h3 { font-size: 11.5pt; } .one h3 .nm { font-size: 11.5pt; } .one .keyline { max-width: none; margin-top: 0; font-size: 9.5pt; line-height: 1.45; }
   .ans .exam { margin-top: 2pt; padding: 0; } .line { display: grid; grid-template-columns: 118mm 1fr; column-gap: 6mm; break-inside: avoid; } .line + .line { margin-top: 0; } .write { padding: 1pt 0; font-size: 10pt; line-height: 1.5; } .write .katex-display { margin: 0; padding: 0; }
   .ans .note, .answer .note { margin: 0; padding: 1pt 0; font-size: 9pt; line-height: 1.5; color: #7a2f1e; background: none; box-shadow: none; transform: none; } .hide-notes .note { visibility: hidden; }
   .page > section, .page #ask { margin-top: 16pt; } .page > .t.end, .walk, .quiet, .hint-line { display: none; } .duo { display: block; } .page .lessons, .page .steps { margin-top: 8pt; } .les + .les { margin-top: 14pt; } .les-t { display: block; font-size: 12.5pt; break-after: avoid; } .step > h3 { font-size: 12.5pt; } .les-t .i { position: static; display: inline-block; border-image: none; background: none; width: auto; height: auto; margin-right: 6pt; font: inherit; } .step + .step { margin-top: 9pt; } .step { padding-left: 22pt; break-inside: avoid; } .step[hidden] { display: list-item; content-visibility: visible; } .step + .step[hidden] { margin-top: 9pt; } .step > h3 .i { left: 0; right: auto; margin: 0; font-size: 15pt; line-height: 1.4; top: 0; } .fig { break-inside: avoid; margin: 8pt 0; } .trap, .vocab { position: static; padding: 0; margin-top: 8pt; } .think { margin: 7pt 0 0; padding-left: 9pt; border-left: 1.5pt solid #bbb; break-inside: avoid; } .think::before, .think::after, .think-f { display: none; } .think > summary { padding: 0; } .think-h { font-size: 9pt; } .think-q { margin: 0; font-size: 10.5pt; } .think-a { margin: 2pt 0 0; padding: 0; border: 0; }

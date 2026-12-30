@@ -1,5 +1,5 @@
 /* 共用行為，樣子全部在 style.css。
-   塗顏色：<button data-lamp="6.6-8">…</button> 按了切換 aria-pressed；<b data-lit></b> 填入會寫的題數；
+   塗顏色：<button data-lamp="6.6-8">…</button> 按了切換 aria-pressed；<b data-lit></b> 填入會寫的題數，data-lit="6.6-42 6.7-10" 就只數這幾題；
         任何元素加 data-lamp-of="6.6-8"，會寫了就有 class="lit"。變化時在 document 發出 'lamps' 事件（detail = {id:1,…}）。
    遮紅字：<button data-notes="#exam48">…</button> 目標切換 class="hide-notes"，按鈕 aria-pressed。
    小考：<div data-quiz="0">（正確選項的序號）裡面放 <button data-i="0">…，答完：按鈕加 class ok 或 no，容器加 class done。
@@ -15,7 +15,7 @@
     var o = read(), n = Object.keys(o).length;
     $$('[data-lamp]').forEach(function (b) { b.setAttribute('aria-pressed', !!o[b.dataset.lamp]); });
     $$('[data-lamp-of]').forEach(function (b) { b.classList.toggle('lit', !!o[b.dataset.lampOf]); });
-    $$('[data-lit]').forEach(function (b) { b.textContent = n; });
+    $$('[data-lit]').forEach(function (b) { var ids = b.dataset.lit; b.textContent = ids ? ids.split(' ').filter(function (k) { return o[k]; }).length : n; });
     document.dispatchEvent(new CustomEvent('lamps', { detail: o }));
   };
   document.addEventListener('click', function (e) {

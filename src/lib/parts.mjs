@@ -27,8 +27,8 @@ export const check = p => `<div class="check">${put(/^\s*</.test(p.check) ? p.ch
 export const lamp = (p, text) => `<button type="button" class="lamp" data-lamp="${p.id}" aria-pressed="false">${text}</button>`;
 /* 小考：選項按下去，對＝.ok、錯＝.no，整題＝.done（.why 是解說，沒答之前藏起來） */
 export const quiz = qs => qs.map(([q, ops, ok, why]) => `<div class="quiz" data-quiz="${ok}"><p class="q">${put(q)}</p><div class="ops">${ops.map((o, i) => `<button type="button" data-i="${i}">${put(o)}</button>`).join('')}</div><p class="why">${put(why)}</p></div>`).join('');
-/* 抽七題的一題：外層要有 data-id／data-sec／data-ex；.pick＝抽到，.show＝看了答案 */
-export const examItem = (p, o = {}) => `<section class="qz" data-id="${p.id}" data-sec="${p.sec}" data-ex="${p.ex}"><h2 class="qz-h"><span class="qn"></span><small lang="en">Section ${p.sec}, Exercise ${p.ex}</small></h2>
+/* 模擬考的一題：外層要有 data-id／data-kind（must 必考、pick 四題考三題）／data-sec／data-ex；.pick＝這次有考，.show＝看了答案 */
+export const examItem = (p, o = {}) => `<section class="qz" data-id="${p.id}" data-kind="${p.kind}" data-sec="${p.sec}" data-ex="${p.ex}"><h2 class="qz-h"><span class="qn"></span><small lang="en">Section ${p.sec}, Exercise ${p.ex}</small></h2>
 ${stmt(p)}<button type="button" class="qz-show" data-show>${o.show || '寫好了，對答案'}</button>
 <div class="answer">${exam(p, `ans${p.slug}`)}<p class="qz-more"><a href="${p.href}">看這題的完整講解</a></p>
 <div class="qz-mark" data-mark><span>${o.ask || '跟答案比，你寫的怎麼樣？'}</span><button type="button" data-ok="1" aria-pressed="false">${o.ok || '寫對了'}</button><button type="button" data-ok="0" aria-pressed="false">${o.no || '還不行'}</button></div></div></section>`;

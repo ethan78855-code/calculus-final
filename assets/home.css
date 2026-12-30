@@ -1,5 +1,5 @@
 /* 紙山：首頁 */
-.stage { --row: 26px; --col: 520px; position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; padding: 40px 0 0 clamp(40px, 6.667vw, 128px); isolation: isolate; }
+.stage { --row: 37px; --gap2: 13px; --col: 520px; position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; padding: 40px 0 0 clamp(40px, 6.667vw, 128px); isolation: isolate; }
 .stage > * { width: var(--col); }
 .stage h1 { position: relative; left: -.042em; font-size: 60px; line-height: 1.22; }
 .say { margin-top: 12px; text-wrap: pretty; }
@@ -11,36 +11,34 @@
 .hill .slip { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
 .hill .slip.on { visibility: visible; }
 
-/* 圖例：章、節、題。一題一列：小紙片、題號、名字 */
-.rule { position: relative; margin-top: 24px; font-size: 15px; line-height: 24px; color: var(--soft); }
-.count { display: flex; margin: 2px 0 5px; line-height: 30px; } .count span { flex: 1; } .count small { display: none; }
-.ch { display: grid; grid-template-columns: 128px 1fr; } .ch + .ch { margin-top: 7px; }
-.ch h2, .sec h3, .q { line-height: var(--row); }
-.ch h2 { padding-top: 1px; font-size: 15px; color: var(--soft); white-space: nowrap; } .ch h2 span + span { margin-left: .35em; }
-.sec { position: relative; display: grid; grid-template-columns: 132px 1fr; }
-.sec h3 { font-size: 17px; white-space: nowrap; } .sec h3 a { display: inline-block; color: inherit; text-decoration: none; } .sec h3 a:hover { color: var(--coral); } .sec h3 span { display: inline-block; width: 1.95em; font-variant-numeric: tabular-nums; }
+/* 圖例：必考、四題考三題、其他。會考的一題一列，寫出名字；其他的只寫題號，指到的時候名字出現在山上 */
+.rule { position: relative; margin-top: 22px; font-size: 15px; line-height: 24px; color: var(--soft); }
+.count { margin: 2px 0 9px; line-height: 30px; }
+.grp { display: grid; grid-template-columns: 128px 1fr; } .grp + .grp { margin-top: var(--gap2); }
+.grp h2 { font: 400 18px/var(--row) var(--label); white-space: nowrap; } .grp h2 small { margin-left: .35em; font-size: 15px; color: var(--soft); } .must h2 { color: var(--coral); }
 .q { display: flex; align-items: center; height: var(--row); text-decoration: none; font-size: 17px; font-variant-numeric: tabular-nums lining-nums; }
-.q b { width: 28px; margin-left: 10px; font-weight: 400; } .q .name { font-size: 15px; color: var(--soft); white-space: nowrap; }
+.q .id { width: 112px; margin-left: 12px; white-space: nowrap; } .q i { font-style: normal; } .q .name { font-size: 16px; color: var(--ink); white-space: nowrap; }
 .q .chip i { position: absolute; inset: -1px -1px 1px; border: 2px solid var(--coral); opacity: 0; z-index: 1; }
 .q:hover .chip i, .q.on .chip i, .q:focus-visible .chip i { opacity: 1; }
 .q.on, .q:focus-visible, .q.on .name, .q:hover .name { color: var(--coral); } .q:focus-visible { outline: none; }      /* 焦點就是小紙片外面那圈珊瑚線 */
+@media (min-width: 980px) and (orientation: landscape), (min-width: 1380px) {
+  .rest .qs { display: grid; grid-template-columns: repeat(4, 98px); } .rest .q { font-size: 15px; } .rest .id { width: auto; margin-left: 8px; } .rest .id i { display: none; }
+  .rest .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 .tools { margin-top: 12px; display: flex; align-items: flex-start; gap: 44px; }
 .tools a { display: block; min-height: 48px; font: 400 18px/26px var(--label); text-decoration: none; } .tools a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
 .tools small { display: block; font: 400 14px/22px var(--body); color: var(--soft); }
 .src-line { display: none; }
 
-/* 矮的或窄的螢幕（多半是筆電）：同一節的題目並排，只寫題號；滑過或用鍵盤選到，名字出現在那一列右邊 */
+/* 矮的或窄的螢幕（多半是筆電） */
 @media (min-width: 980px) and (max-height: 879px), (min-width: 980px) and (max-width: 1379px) and (orientation: landscape) {
-  .stage { --row: 34px; --col: 464px; padding-top: 28px; } .stage h1 { font-size: 48px; } .say { margin-top: 10px; } .go { margin-top: 14px; } .rule { margin-top: 16px; } .ch + .ch { margin-top: 4px; }
-  .count { margin-block: 0; } .count small { display: block; width: 200px; font-size: 15px; color: var(--soft); }
-  .qs { display: grid; grid-template-columns: 100px 100px; } .sec { grid-template-columns: 1fr 200px; } .sec h3 { font-size: 18px; } .q { font-size: 18px; position: relative; } .q::before { content: ""; position: absolute; inset: 0; }
-  .q .name { position: absolute; z-index: 4; right: 0; top: 50%; transform: translate(calc(100% + 14px), -50%); visibility: hidden; width: max-content; padding: 5px 14px 7px; font-size: 15px; line-height: 1.5; color: var(--ink); background: #FDFDFB; border-image: url(img/slip-white.webp) var(--cut); pointer-events: none; }
-  .q:nth-child(odd) .name { right: -100px; } .q:hover .name, .q:focus-visible .name { visibility: visible; color: var(--ink); }
+  .stage { --row: 31px; --gap2: 9px; --col: 464px; padding-top: 28px; } .stage h1 { font-size: 48px; } .say { margin-top: 10px; } .go { margin-top: 14px; } .rule { margin-top: 15px; } .count { margin-block: 0 4px; }
+  .grp { grid-template-columns: 112px 1fr; } .q .id { width: 106px; margin-left: 10px; } .rest .qs { grid-template-columns: repeat(4, 94px); } .rest .id { margin-left: 5px; }
   .tools { margin-top: 10px; gap: 36px; }
 }
-@media (min-width: 980px) and (max-height: 739px) { .stage { --row: 30px; padding-top: 22px; } .stage h1 { font-size: 44px; } .rule { margin-top: 12px; } .tools { margin-top: 8px; } }
-@media (min-width: 980px) and (max-height: 679px) { .stage { --row: 27px; padding-top: 16px; } .stage h1 { font-size: 38px; } .say { line-height: 1.7; margin-top: 6px; } .go { margin-top: 10px; } .rule { margin-top: 13px; } .count { line-height: 26px; } .ch + .ch { margin-top: 2px; } .tools { margin-top: 10px; } }
+@media (min-width: 980px) and (max-height: 739px) { .stage { --row: 28px; --gap2: 7px; padding-top: 22px; } .stage h1 { font-size: 44px; } .rule { margin-top: 11px; } .tools { margin-top: 8px; } }
+@media (min-width: 980px) and (max-height: 679px) { .stage { --row: 25px; --gap2: 6px; padding-top: 16px; } .stage h1 { font-size: 38px; } .say { line-height: 1.7; margin-top: 6px; } .go { margin-top: 10px; } .rule { margin-top: 11px; } .count { line-height: 26px; } .tools { margin-top: 8px; } }
 @media (min-width: 980px) and (min-height: 960px) and (max-height: 1039px) and (orientation: landscape) { .stage { padding-top: 60px; } .go { margin-top: 24px; } .rule { margin-top: 32px; } }
 
 /* 比較窄的電腦、橫放的平板：山往左靠、縮到兩個山頂和鞍部都看得到 */
@@ -53,18 +51,15 @@
   .stage > .hill { position: relative; left: auto; top: auto; width: 100%; margin: 0; aspect-ratio: 390 / 300; order: 1; }
   .hill .slip { pointer-events: auto; padding-block: 10px 11px; }
   .count { order: 2; } .say { order: 3; } .rule { order: 4; } .key { order: 5; } .tools { order: 6; } .src-line { display: block; order: 7; margin-block: 40px 28px; font-size: 14px; line-height: 1.7; color: var(--soft); }
-  .ch { display: block; } .ch + .ch { margin-top: 34px; }
-  .ch h2 { line-height: 28px; font-size: 16px; } .ch h2 span + span { margin-left: .6em; }
-  .q { font-size: 17px; } .q b { width: 26px; margin-left: 14px; } .q .name { flex: 1; min-width: 0; margin-left: 10px; font-size: 16px; line-height: 21px; color: var(--ink); white-space: normal; }
+  .grp { display: block; } .grp + .grp { margin-top: 30px; }
+  .grp h2 { margin-bottom: 4px; font-size: 21px; line-height: 32px; } .grp h2 small { font-size: 16px; }
+  .q .id { width: 96px; margin-left: 13px; } .q .name { flex: 1; min-width: 0; margin-left: 10px; line-height: 21px; white-space: normal; }
 }
 @media (max-width: 639px) {
   .stage h1 { font-size: 32px; line-height: 1.28; }
   .go { margin-top: 16px; gap: 12px; } .go .strip { flex: 1 1 0; width: auto; }
   .stage > .hill { margin-top: 2px; }
   .count { margin-top: -52px; } .say { margin-top: 20px; } .rule { margin-top: 14px; } .key { margin-top: 22px; }
-  /* 節名自己一行，放在該節題目上面；小紙片、題號、名字各對成一條直線 */
-  .sec { display: block; } .sec + .sec { margin-top: 20px; } .sec h3 { font-size: 16px; line-height: 26px; margin-bottom: 2px; } .sec h3 a { padding: 16px 0 2px; margin: -16px 0 -2px; } .sec h3 span { width: 2.1em; }
-  .ch h2 + div { margin-top: 10px; }
   .tools { display: block; margin-top: 30px; } .tools a { min-height: 56px; } .tools a + a { margin-top: 8px; }
 }
 @media (min-width: 640px) and (max-width: 979px), (min-width: 980px) and (max-width: 1379px) and (orientation: portrait) {
@@ -73,7 +68,7 @@
   .say { max-width: 33em; } .rule, .key { margin-top: 26px; }
   .stage > .hill { width: 100%; margin: 4px 0 0; left: 10px; } .stage > .say, .go { order: 0; }
   .count { margin-top: -70px; }
-  .sec { grid-template-columns: 150px 1fr; } .qs { display: grid; grid-template-columns: 1fr 1fr; } .q { padding-right: 12px; }
+  .qs { display: grid; grid-template-columns: 1fr 1fr; } .q { padding-right: 12px; }
   .tools { margin-top: 26px; justify-content: flex-start; gap: 56px; }
 }
 /* 大螢幕：左欄跟著放大一點，和山的比例才一樣 */

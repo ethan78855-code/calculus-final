@@ -1,9 +1,9 @@
 /* 紙山首頁：把「全白」和「全上色」兩張算圖，照每一層的輪廓拼起來。
-   第 n 層＝第 n 題。塗不塗只看 kit.js 的 lamps 事件。 */
+   第 n 層＝第 n 題，前 8 層會考，第 8 層的上緣繞一條紅棉線。塗不塗只看 kit.js 的 lamps 事件。 */
 (function () {
   'use strict';
   var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var qs = $('.q'), box = document.getElementById('hill'), img = box && box.querySelector('img'), N = 15, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var qs = $('.q'), box = document.getElementById('hill'), img = box && box.querySelector('img'), N = 15, DUE = document.querySelectorAll('.grp:not(.rest) .q').length, calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- 哪幾層塗過 ---------- */
   var ids = qs.map(function (a) { return a.dataset.lampOf; }), want = qs.map(function () { return 0; }), now = want.slice(), first = true;
@@ -15,8 +15,8 @@
   document.addEventListener('lamps', function (e) { take(e.detail); });
 
   /* ---------- 紙山 ---------- */
-  var H = window.HILL, D = null, white, color, W, C, base, over, slip, R, E, job = 0, hot = 0, last = '';
-  var narrow = matchMedia('(max-width: 979px), (max-width: 1379px) and (orientation: portrait)'), tight = matchMedia('(min-width: 980px) and (max-height: 879px), (min-width: 980px) and (max-width: 1379px) and (orientation: landscape)');      // tight：名字已經出現在圖例那一列旁邊
+  var H = window.HILL, D = null, white, color, W, C, base, cord, over, slip, R, E, job = 0, hot = 0, last = '';
+  var narrow = matchMedia('(max-width: 979px), (max-width: 1379px) and (orientation: portrait)');
   function el(tag, cls) { var c = document.createElement(tag); if (cls) c.className = cls; box.appendChild(c); return c; }
   function get(src) { var i = new Image(); i.src = src; return (i.decode ? i.decode() : new Promise(function (ok, no) { i.onload = ok; i.onerror = no; })).then(function () { return i; }); }
   function setup() {
@@ -24,13 +24,21 @@
     Promise.all([get(src), get(src.replace('-w', '-c'))]).then(function (a) {
       white = a[0]; color = a[1]; D = narrow.matches ? H.p : H.d;
       R = D.r.map(function (s) { return new Path2D(s); }); E = D.e.map(function (s) { return new Path2D(s); }); R.push(new Path2D());
-      if (!base) { base = el('canvas'); over = el('canvas'); slip = el('a', 'slip'); base.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true'); slip.tabIndex = -1; hear(); }
+      if (!base) { base = el('canvas'); cord = el('canvas'); over = el('canvas'); slip = el('a', 'slip'); [base, cord, over].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); }); slip.tabIndex = -1; hear(); }
       size();
     }).catch(function () { last = ''; /* 圖載不到就留著白紙山 */ });
   }
   function size() {
     if (!D) return; var w = Math.min(box.clientWidth * Math.min(devicePixelRatio || 1, 3), white.naturalWidth), h = w * D.h / D.w;
-    [base, over].forEach(function (c) { c.width = Math.round(w); c.height = Math.round(h); }); W = fit(white); C = fit(color); draw(); mark(hot, true); paint();
+    [base, cord, over].forEach(function (c) { c.width = Math.round(w); c.height = Math.round(h); }); W = fit(white); C = fit(color); draw(); rope(); mark(hot, true); paint();
+  }
+  /* 紅棉線：影子、線、捻線的紋路，光從右上來。和圖裡那條黑棉線一樣粗 */
+  function rope() {
+    var g = cord.getContext('2d'), k = cord.width / D.w, e = E[DUE], t = narrow.matches ? D.w / 390 * 1.35 : D.w / 960 * 3.1; if (!DUE || !e) return;      // t：線有多粗
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cord.width, cord.height); g.setTransform(k, 0, 0, k, 0, 0); g.lineJoin = g.lineCap = 'round';
+    g.save(); g.shadowColor = 'rgba(52,60,70,.62)'; g.shadowBlur = t * 1.1 * k; g.shadowOffsetX = -t * .75 * k; g.shadowOffsetY = t * .85 * k; g.strokeStyle = '#8E3322'; g.lineWidth = t; g.stroke(e); g.restore();
+    g.strokeStyle = '#B9492F'; g.lineWidth = t * .62; g.stroke(e);
+    g.lineCap = 'butt'; g.setLineDash([t * .55, t * .7]); g.strokeStyle = 'rgba(255,205,186,.5)'; g.lineWidth = t * .34; g.stroke(e); g.setLineDash([]);
   }
   /* 先把兩張圖縮成畫面的大小（只縮一次，畫質用好的），之後每一格動畫只是搬像素 */
   function fit(im) { var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = base.width; c.height = base.height; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); return c; }
@@ -69,7 +77,7 @@
     if (!D) return;
     if (n !== hot || force) {
       if (hot) qs[hot - 1].classList.remove('on');
-      hot = n; var g = over.getContext('2d'), k = over.width / D.w, u = D.w / box.clientWidth; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, over.width, over.height); slip.classList.toggle('on', !!n && !(tight.matches && !at));
+      hot = n; var g = over.getContext('2d'), k = over.width / D.w, u = D.w / box.clientWidth; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, over.width, over.height); slip.classList.toggle('on', !!n);
       if (n) {
         var done = want[n - 1];
         g.setTransform(k, 0, 0, k, 0, 0); g.save(); g.clip(new Path2D(D.r[n - 1] + (D.r[n] || '')), 'evenodd');
@@ -77,7 +85,7 @@
         g.restore();
         /* 珊瑚色的紙上看不清楚珊瑚線：塗過的第 12～15 層改用墨色 */
         g.lineJoin = 'round'; g.strokeStyle = '#F4F3EF'; g.lineWidth = 7.4 * u; g.stroke(E[n - 1]); g.strokeStyle = n > 11 && done ? '#1D2B2A' : '#A8442F'; g.lineWidth = 3 * u; g.stroke(E[n - 1]);
-        var q = qs[n - 1]; q.classList.add('on'); slip.href = q.getAttribute('href'); slip.innerHTML = '<b></b><span></span>'; slip.firstChild.textContent = '第 ' + q.querySelector('b').textContent + ' 題'; slip.lastChild.textContent = q.querySelector('.name').textContent;
+        var q = qs[n - 1]; q.classList.add('on'); slip.href = q.getAttribute('href'); slip.innerHTML = '<b></b><span></span>'; slip.firstChild.textContent = q.querySelector('.id').textContent; slip.lastChild.textContent = q.querySelector('.name').textContent;
       }
     }
     if (n) place(at || D.a[n - 1].map(function (v) { return v * box.clientWidth / D.w; }));

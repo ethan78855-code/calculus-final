@@ -36,17 +36,17 @@ const jump = list => `<nav class="jump" aria-label="這一頁">${links(list)}</n
 
 /* 右緣的半座山。電腦上一直看得到；手機收成螢幕邊的一排紙籤，按一下展開成整張目錄。 */
 const ridge = (ctx, slug, inside = [], pile = false) => {
-  const cur = ctx.probs.find(p => p.slug === slug);
+  const cur = ctx.probs.find(p => p.slug === slug), run = ctx.probs.reduce((a, p, i) => [...a, i && ctx.probs[i - 1].sec === p.sec ? a[i - 1] : i], []);      // 相鄰、同一節的算一組
   const rows = ctx.probs.map((p, i) => {
-    const first = !i || ctx.probs[i - 1].sec !== p.sec, here = p === cur, mine = cur && p.sec === cur.sec, lab = mine ? here : first;      // 電腦上這一節的節號寫在這一題那一條旁邊
+    const first = run[i] === i, here = p === cur, mine = cur && run[i] === run[cur.no - 1], lab = mine ? here : first;      // 電腦上這一節的節號寫在這一題那一條旁邊
     return `<li class="row${first ? ' first' : ''}${lab ? ' lab' : ''}${here ? ' here' : ''}${mine ? ' mine' : ''}" data-row="${p.id}" style="--n:${p.no};--x:${SLOPE[i]}"><a href="${p.href}"${here ? ' aria-current="page"' : ''} data-lamp-of="${p.id}"><span class="sec">${p.sec}</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 ${p.ex} 題</b><span>${nameOf(p)}</span></span></a></li>`;
   }).join('');
-  const more = [['basics', '從頭講起'], ['sheet', '考前一頁'], ['exam', '抽七題']].map(([s, n]) => `<a href="${s}.html"${s === slug ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const more = [['basics', '從頭講起'], ['sheet', '考前一頁'], ['exam', '模擬考']].map(([s, n]) => `<a href="${s}.html"${s === slug ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   return `<nav class="ridge${pile ? ' pile' : ''}" aria-label="十五題">
 ${pile ? '' : '<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>'}
 <div class="ridge-box" id="ridge-box">
 <div class="ridge-top"><a href="index.html">回紙山</a><span class="more">${more}</span>${pile ? '' : '<button type="button" class="ridge-shut">關上</button>'}</div>
-<ol class="rows">${rows}</ol>
+<ol class="rows">${rows}<li class="cord" style="--x:${SLOPE[ctx.due.length]}" aria-hidden="true"><b>紅線以下會考</b></li></ol>
 ${inside.length ? `<div class="here-nav" data-spy aria-label="這一頁">${links(inside)}</div>` : ''}
 </div></nav>`;
 };
@@ -71,24 +71,24 @@ export default {
 
   home: ctx => `<main class="stage">
   <h1>期末考十五題，<br>從頭講到會寫</h1>
-  <p class="say whole">老師公布了 15 題，考 7 題。這裡從<wbr>最基本的<wbr>觀念講起，每題<wbr>都用白話<wbr>拆開，最後<wbr>告訴你<wbr>考卷上<wbr>該寫哪幾行。</p>
+  <p class="say whole">${P.tidy('考 7 題：4 題必考，另外 4 題考 3 題，都排在最前面。每題從最基本的觀念講起，最後告訴你考卷上該寫哪幾行。')}</p>
   <nav class="go" aria-label="開始"><a class="strip painted" href="basics.html">從頭講起</a><a class="strip" href="#key">直接看題目</a></nav>
 
   <div class="hill" id="hill">
     ${HILL}
   </div>
 
-  <p class="rule whole" id="rule">一題一層，從山腳往上。讀完一題、自己也<wbr>寫得出來，就塗上一層。</p>
-  <p class="count"><span>已塗 <b class="num" data-lit>0</b>／15 層</span><small>課本題號</small></p>
+  <p class="rule whole" id="rule">${P.tidy('一題一層，紅線以下的 8 層會考。自己寫得出來了，就塗上那一層。')}</p>
+  <p class="count">會考的 8 層，已塗 <b class="num" data-lit="${ctx.due.map(p => p.id).join(' ')}">0</b> 層</p>
   <section class="key whole" id="key" aria-labelledby="rule">
-${[6, 7, 8].map(ch => { const [a, b] = ctx.CH[ch].split('　'); return `<div class="ch"><h2><span>${a}</span> <span>${b}</span></h2><div>${ctx.secs.filter(s => s.ch === ch).map(s => `
-<div class="sec"><h3><a href="${s.problems[0].href}"><span>${s.sec}</span>${s.short}</a></h3><div class="qs">${s.problems.map(p => `<a class="q" href="${p.href}" data-lamp-of="${p.id}" style="--n:${p.no}"><span class="chip"><i></i></span><span class="sr">第</span><b>${p.ex}</b><span class="sr">題</span><span class="name">${nameOf(p)}</span></a>`).join('')}</div></div>`).join('')}
-</div></div>`; }).join('\n')}
+${ctx.groups.map(g => `<div class="grp ${g.kind}"><h2>${g.name}${g.kind === 'pick' ? '' : ` <small>${g.list.length} 題</small>`}</h2><div class="qs">${g.list.map(p => `
+<a class="q" href="${p.href}" data-lamp-of="${p.id}" style="--n:${p.no}"><span class="chip"><i></i></span><span class="id">${p.sec} <i>第</i> ${p.ex} <i>題</i></span><span class="name">${nameOf(p)}</span></a>`).join('')}
+</div></div>`).join('\n')}
   </section>
 
   <nav class="tools whole" aria-label="工具">
-    <a href="sheet.html"><span>考前一頁</span><small>公式和關鍵步驟，可以印出來</small></a>
-    <a href="exam.html"><span>抽七題</span><small>跟考試一樣，寫完再對答案</small></a>
+    <a href="sheet.html"><span>考前一頁</span><small>公式和會考的 8 題，可以印出來</small></a>
+    <a href="exam.html"><span>模擬考</span><small>照考試出七題，寫完再對答案</small></a>
   </nav>
   <p class="src-line">${ctx.SITE.source}</p>
 </main>`,
@@ -113,7 +113,7 @@ ${ridge(ctx, 'basics', inside)}`;
 <main class="page ch${s.ch}">
 <div class="duo first">
 <div class="t">
-<div class="top"><p class="kick"><span class="no">${s.sec}</span>${s.zh}</p>
+<div class="top"><p class="kick"><span class="no">${s.sec}</span>${s.zh}${p.kind === 'rest' ? '' : `<b class="due">${ctx.groups.find(g => g.kind === p.kind).name}</b>`}</p>
 <h1><span class="nb">第 ${p.ex} 題</span> <span class="nm">${nameOf(p)}</span></h1><p class="lead">${P.tidy(p.lead)}</p>
 ${jump(inside)}</div>
 <section id="ask"><h2 class="sr">題目</h2><div class="ask">${P.stmt(p)}<p class="src">課本第 ${p.page} 頁</p></div>${P.zh(p).replace(/\(\d+, \d+\)/g, m => `<span class="nb">${m}</span>`)}</section>
@@ -136,28 +136,33 @@ ${lessons(p.base, 'l', 'h3')}</section>
 ${film(P.exam(p))}</section>
 <section id="check" class="t"><h2>怎麼確定自己對了</h2>${P.check(p)}</section>
 <section id="quiz" class="test"><h2>換你試試看</h2>${P.quiz(p.quiz)}</section>
-<div class="t end">${P.lamp(p, `${chip}<span class="a">這題我會寫了，替這一層上色</span><span class="b">第 ${p.no} 層塗好了</span>`)}<a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">已塗 <b class="num" data-lit>0</b>／15 層</span></a></div>
+<div class="t end">${P.lamp(p, `${chip}<span class="a">這題我會寫了，替這一層上色</span><span class="b">第 ${p.no} 層塗好了</span>`)}<a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">${p.kind === 'rest' ? '已塗 <b class="num" data-lit>0</b>／15 層' : `會考的 8 層，塗好 <b class="num" data-lit="${ctx.due.map(q => q.id).join(' ')}">0</b> 層`}</span></a></div>
 ${turn(p.slug, ctx)}${foot(ctx)}</main>
 ${ridge(ctx, p.slug, inside)}`;
   },
 
+  /* 印出來只有公式、交卷前的檢查、會考的 8 題；.rest 的不印。檢查跟公式放在一起，剛好印成第一張 */
   sheet: (c, ctx) => {
-    const inside = [['f', '要背的公式'], ['way', '先判斷是哪一種'], ['write', '考卷上這樣寫']];
+    const inside = [['f', '要背的公式'], ['last', '交卷前看一遍'], ['write', '會考的 8 題'], ['rest', '其他 7 題']];
+    const one = p => `<div class="one ans"><h3 data-lamp-of="${p.id}"><i class="chip" style="--n:${p.no}"></i><a href="${p.href}"><span class="no">${p.sec}</span> 第 ${p.ex} 題</a> <span class="nm">${nameOf(p)}</span></h3><p class="keyline">${P.tidy(p.key)}</p>${film(P.exam(p, 'x' + p.slug))}</div>`;
+    const [must, pick, rest] = ctx.groups;
     return `${bar}
 <main class="page wide">
-<div class="top"><h1>考前一頁</h1><p class="lead">${P.tidy('公式、判斷的方法、十五題考卷上要寫的幾行，都在這一頁。可以直接印出來。')}</p>${jump(inside)}</div>
-<section id="f"><h2>要背的公式</h2><div class="cards">${c.cards.map(([t, h]) => `<div class="card"><h3>${t}</h3>${P.put(h)}</div>`).join('')}</div></section>
-<section id="way"><h2>看到題目，先判斷是哪一種</h2>${P.put(c.way)}</section>
-<section id="write"><div class="ans-h"><h2>十五題，考卷上這樣寫</h2>${P.notesBtn({}, DRAW, 'write-all')}</div><div id="write-all">${ctx.secs.map(s => `<div class="set" id="s${s.slug}">${s.problems.map(p => `<div class="one ans"><h3 data-lamp-of="${p.id}"><i class="chip" style="--n:${p.no}"></i><a href="${p.href}"><span class="no">${s.sec}</span> 第 ${p.ex} 題</a> <span class="nm">${nameOf(p)}</span></h3><p class="keyline">${P.tidy(p.key)}</p>${film(P.exam(p, 'x' + p.slug))}</div>`).join('')}</div>`).join('')}</div></section>
+<div class="top"><h1>考前一頁</h1><p class="lead">${P.tidy('公式、交卷前的檢查、會考的 8 題怎麼寫，都在這一頁。直接列印，只會印這三樣。')}</p>${jump(inside)}</div>
+<section id="f"><h2>要背的公式</h2><div class="cards">${c.cards.map(([t, h, k]) => `<div class="card${k ? ' rest' : ''}"><h3>${t}</h3>${P.put(h)}</div>`).join('')}</div></section>
+<section id="last"><h2>交卷前看一遍</h2>${P.put(c.last)}</section>
+<section id="write"><div class="ans-h"><h2>會考的 8 題，考卷上這樣寫</h2>${P.notesBtn({}, DRAW, 'write-all')}</div><div id="write-all">${[must, pick].map(g => `<div class="set"><h3 class="set-h"><b class="due">${g.name}</b></h3>${g.list.map(one).join('')}</div>`).join('')}</div></section>
+<section id="rest" class="rest"><div class="ans-h"><h2>其他 7 題</h2>${P.notesBtn({}, DRAW, 'rest-all')}</div><div id="rest-all">${rest.list.map(one).join('')}</div></section>
+<section id="way" class="rest"><h2>題目換了，先判斷是哪一種</h2>${P.put(c.way)}</section>
 ${turn('sheet', ctx)}${foot(ctx)}</main>
 ${ridge(ctx, 'sheet', inside)}`;
   },
 
   exam: ctx => `${bar}
 <main class="page draw">
-<div class="top"><h1>抽七題，試一次</h1><p class="lead">${P.tidy('題目只有英文，跟考卷一樣。拿一張紙，把書和講解都關上，寫完一題再對一題。')}</p>
-<p class="pull"><button type="button" class="btn blue" data-draw>抽七題</button> <span data-draw-msg aria-live="polite">按下去，從十五張紙裡抽出七張。</span></p></div>
-${ctx.probs.map(p => P.examItem(p)).join('\n')}
+<div class="top"><h1>模擬考，寫七題</h1><p class="lead">${P.tidy('出法跟考試一樣：4 題必考，另外 4 題抽 3 題。題目只有英文。拿一張紙，把書和講解都關上，寫完一題再對一題。')}</p>
+<p class="pull"><button type="button" class="btn blue" data-draw>開始考</button> <span data-draw-msg aria-live="polite">${P.tidy('按下去，七張紙會從山裡滑出來。')}</span></p></div>
+${ctx.due.map(p => P.examItem(p)).join('\n')}
 <div class="tally" data-tally aria-live="polite"></div>
 ${turn('exam', ctx)}${foot(ctx)}</main>
 ${ridge(ctx, 'exam', [], true)}`,

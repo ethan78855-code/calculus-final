@@ -1,4 +1,4 @@
-/* 內頁：右緣的半座山、描圖紙上的細線、抽七題的紙條。 */
+/* 內頁：右緣的半座山、描圖紙上的細線、模擬考的紙條。 */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -81,7 +81,7 @@
   var later = function () { requestAnimationFrame(lines); }, ready = document.fonts && document.fonts.ready;
   addEventListener('load', later); addEventListener('resize', later); if (ready) ready.then(later); later();
 
-  /* ---------- 抽七題：七條紙從山裡滑出來 ---------- */
+  /* ---------- 模擬考：七條紙從山裡滑出來 ---------- */
   if (!nav.classList.contains('pile')) return;
   var head = $('.p-exam .top');
   function seat() { if (small.matches) nav.style.setProperty('--pile-top', Math.round(head.getBoundingClientRect().bottom + scrollY - 298) + 'px'); }
@@ -91,7 +91,7 @@
     rows.forEach(function (r) { r.classList.remove('pick'); r.style.setProperty('--d', '0s'); });
     setTimeout(function () { ids.forEach(function (id, k) { var r = row(id); r.style.setProperty('--d', k * .09 + 's'); r.classList.add('pick'); }); seat(); }, again && !calm.matches ? 420 : 20);
   });
-  /* 抽出來的那一條：按下去到這一頁的那一題，不離開考試 */
+  /* 滑出來的那一條：按下去到這一頁的那一題，不離開考試 */
   nav.addEventListener('click', function (e) {
     var r = e.target.closest('.row.pick'), q = r && $('.qz[data-id="' + r.dataset.row + '"]'); if (!q) return;
     e.preventDefault(); q.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
