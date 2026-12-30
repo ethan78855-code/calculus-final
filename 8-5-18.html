@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.5 第 18 題　每天剛好印 400 本｜微積分期末考 15 題</title>
+<meta name="description" content="學會題目規定「總共剛好多少」的時候，怎麼找出最大值。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers-m.js"></script>
+<script defer src="assets/ridge.js"></script>
+</head>
+<body class="p-prob p-8-5-18">
+<header class="bar"><a class="back" href="index.html">回紙山</a></header>
+<main class="page ch8">
+<div class="duo first">
+<div class="t">
+<div class="top"><p class="kick"><span class="no">8.5</span>拉格朗日乘數法</p>
+<h1><span class="nb">第 18 題</span> <span class="nm">每天剛好<wbr>印 400 本</span></h1><p class="lead">學會<wbr>題目<wbr>規定「總共<wbr>剛好<wbr>多少」的時候，怎麼<wbr>找出<wbr>最大值。</p>
+<nav class="jump" aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></nav></div>
+<section id="ask"><h2 class="sr">題目</h2><div class="ask"><div class="stmt" lang="en"><p><strong>Maximizing profit.</strong> The total daily profit (in dollars) of Weston Publishing in publishing and selling its dictionaries is</p>\[P(x,y)=-0.005x^2-0.003y^2-0.002xy+14x+12y-200\]<p>where \(x\) is the number of deluxe copies and \(y\) is the number of standard copies sold daily. Publication should be restricted to a total of exactly 400 copies per day. How many deluxe copies and how many standard copies should be published each day to maximize the daily profit?</p></div><p class="src">課本第 618–619 頁</p></div><div class="zh">出版社<wbr>賣字典，每天的總利潤是 \(P(x,y)\) 元，\(x\) 是精裝版的本數，\(y\) 是一般版的本數。規定<wbr>每天<wbr>總共<wbr>剛好<wbr>出版 400 本，精裝版和一般版各要出幾本，每天的<wbr>利潤最大？</div></section>
+</div>
+<div class="s">
+<a class="where" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt=""></span><span class="say">這一題是第 14 層</span></a>
+<aside class="vocab" aria-label="題目裡的英文"><dl class="terms"><div><dt lang="en">total daily profit</dt><dd>每天的總利潤</dd></div><div><dt lang="en">deluxe copies</dt><dd>精裝版</dd></div><div><dt lang="en">standard copies</dt><dd>一般版</dd></div><div><dt lang="en">restricted to a total of exactly 400</dt><dd>限制總共剛好 400 本（這句就是限制條件）</dd></div><div><dt lang="en">maximize</dt><dd>使…最大</dd></div></dl></aside>
+</div></div>
+<section id="look" class="t"><h2>先看懂題目</h2><div class="look"><p>一家<wbr>出版社<wbr>每天印兩種<wbr>字典：精裝版 \(x\) 本，一般版 \(y\) 本。</p>
+<p>\(P(x,y)\) 那一長串是每天的<strong>利潤</strong>。把 \(x\) 和 \(y\) 放進去，就會<wbr>算出<wbr>賺多少錢。</p>
+<p>重點<wbr>在這句<wbr>規定：每天總共<strong>剛好 400 本</strong>。寫成式子就是：</p>
+\[x+y=400\]
+<p>所以<wbr>題目<wbr>在問：這 400 本，精裝版和一般版要怎麼分，賺最多錢？</p></div></section>
+<section id="base" class="t"><h2>從最基本開始</h2><p class="hint-line">分成 5 課，一課只講<wbr>一件事。看懂了<wbr>再往下，卡住<wbr>就先停在<wbr>那一課。</p>
+<ol class="lessons"><li class="les" id="l1"><h3 class="les-t"><span class="i">第 1 課</span><span>先代<wbr>數字，看懂<wbr>利潤的式子</span></h3><div class="les-b">
+<p>假設<wbr>兩種<wbr>各印 200 本，把 \(x=200\)、\(y=200\) 代進去，一項一項算：</p>
+<ul><li>\(-0.005\times200^2=-200\)</li><li>\(-0.003\times200^2=-120\)</li><li>\(-0.002\times200\times200=-80\)</li><li>\(14\times200=2800\)</li><li>\(12\times200=2400\)</li><li>最後還有 \(-200\)</li></ul>
+<p>加起來<wbr>是 4600，表示<wbr>一天<wbr>賺 4600 元。</p>
+<p>如果<wbr>改成<wbr>精裝 250 本、一般 150 本，算出來是 4645 元，比較多。分法有很多種，一種一種<wbr>試太慢，所以<wbr>要用<wbr>微積分<wbr>直接<wbr>找出<wbr>最好的<wbr>那一種。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x=300\) 的時候，\(y\) 一定是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">100，因為<wbr>總共<wbr>要剛好 400 本。</div></details></div></li><li class="les" id="l2"><h3 class="les-t"><span class="i">第 2 課</span><span>微分：找最高點的<wbr>工具</span></h3><div class="les-b">
+<p>微分<wbr>就是<wbr>斜率，在問「多一點點，會變<wbr>多還是<wbr>變少」。這一題只用<wbr>得到<wbr>這三條：</p>
+<div class="tbl"><table><tr><th>原來</th><th>微分之後</th></tr>
+<tr><td>\(x^2\)</td><td>\(2x\)</td></tr>
+<tr><td>\(14x\)</td><td>\(14\)</td></tr>
+<tr><td>\(-200\)（常數）</td><td>\(0\)</td></tr></table></div>
+<p>前面<wbr>有小數，就照樣乘：\(-0.005x^2\) 變成 \(-0.005\times2x=-0.01x\)。</p>
+<p>站在<wbr>最高點，左右<wbr>都是平的，斜率<wbr>是 0。所以<wbr>要找最大，就<strong>先找<wbr>微分<wbr>等於 0 的地方</strong>，最後<wbr>再和旁邊的<wbr>數字<wbr>比一比，確認<wbr>真的是最高。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(-0.003y^2\) 對 \(y\) 微分<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(-0.003\times2y=-0.006y\)。</div></details></div></li><li class="les" id="l3"><h3 class="les-t"><span class="i">第 3 課</span><span>兩個變數，一次只動一個</span></h3><div class="les-b">
+<p>對 \(x\) 微分的時候，只動 \(x\)，把 \(y\) <strong>當成<wbr>普通的數字</strong>。對 \(y\) 微分的時候<wbr>反過來。這叫<strong>偏微分</strong>。</p>
+<p>最容易<wbr>弄錯<wbr>的是<wbr>兩個<wbr>字母<wbr>乘在一起的，像 \(-0.002xy\)：</p>
+<ul><li>對 \(x\)：把 \(-0.002y\) 當成 \(x\) 前面的<wbr>數字，所以變成 \(-0.002y\)。</li><li>對 \(y\)：把 \(-0.002x\) 當成 \(y\) 前面的<wbr>數字，所以變成 \(-0.002x\)。</li></ul>
+<p>如果<wbr>那一項<wbr>裡面<wbr>根本<wbr>沒有<wbr>要微分的<wbr>字母，就當成<wbr>常數，變成 0。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(12y\) 對 \(x\) 微分<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">0。因為<wbr>裡面沒有 \(x\)。</div></details></div></li><li class="les" id="l4"><h3 class="les-t"><span class="i">第 4 課</span><span>多了規定，就只能<wbr>走在<wbr>一條<wbr>步道上</span></h3><div class="les-b">
+<p>把利潤<wbr>想成一座山的高度，\(x\) 是往東走，\(y\) 是往北走。沒有<wbr>規定的時候，直接<wbr>找山頂就好。</p>
+<p>現在規定 \(x+y\) 一定<wbr>要剛好<wbr>等於<wbr>某個數，就只能<wbr>走在一條<strong>步道</strong>上。步道<wbr>不一定會<wbr>經過<wbr>山頂，所以<wbr>要找的是<strong>步道上<wbr>最高的地方</strong>。</p>
+<p>先看<wbr>一個小例子，不是<wbr>字典<wbr>那一題：規定 \(x+y=10\)，高度是 \(x\) 乘 \(y\)。</p>
+<figure class="fig" data-fig="trail0"></figure>
+<p>圖裡的彎線是等高線，同一條<wbr>線上<wbr>一樣高。步道<wbr>如果正在<strong>穿過</strong>等高線，表示<wbr>往其中<wbr>一邊<wbr>再走一點，還會<wbr>更高。走到<wbr>最高的<wbr>地方，步道<wbr>會剛好<strong>貼著</strong>等高線，不再穿過去。</p>
+<p>下一課的<wbr>方法，就是<wbr>用算的，把「剛好貼著」的<wbr>那個點找出來。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">圖裡規定 \(x+y=10\)。\(xy\) 最大的時候，\(x\) 和 \(y\) 各是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">拖拖看，\(x=5\)、\(y=5\) 的時候 \(xy=25\)，最大。</div></details></div></li><li class="les" id="l5"><h3 class="les-t"><span class="i">第 5 課</span><span>拉格朗日乘數法，四個<wbr>步驟</span></h3><div class="les-b">
+<ol><li>把規定（也叫限制<wbr>條件）搬成<strong>等於 0</strong> 的樣子。</li><li>組一個<wbr>新的函數 \(F\)：<strong>要最大的<wbr>東西，加上 \(\lambda\) 乘「等號左邊<wbr>那一串」</strong>。\(\lambda\) 唸 lambda，是幫忙<wbr>用的<wbr>字母，最後<wbr>不用<wbr>算出<wbr>它是多少。</li><li>\(F\) 對 \(x\)、對 \(y\)、對 \(\lambda\) 各微分一次，三個<wbr>都等於 0。</li><li>把 \(x\) 和 \(y\) 解出來。</li></ol>
+<div class="eg"><b>陪你做一次：\(x+y=10\)，\(xy\) 最大<wbr>是多少？</b>
+<p>1. 規定寫成 \(x+y-10=0\)。</p>
+<p>2. 組成 \(F\)：</p>
+\[F=xy+\lambda(x+y-10)\]
+<p>3. 微分<wbr>三次。先把<wbr>後面<wbr>那塊乘開，\(\lambda(x+y-10)\) 是 \(\lambda x+\lambda y-10\lambda\)。</p>
+<p>對 \(x\) 的時候，\(xy\) 變成 \(y\)，\(\lambda x\) 變成 \(\lambda\)，其他沒有 \(x\) 的<wbr>變成 0。對 \(y\) 也一樣。對 \(\lambda\) 的時候，剩下<wbr>括號裡的東西。</p>
+<p>\(F_x\) 就是「\(F\) 對 \(x\) 微分」的寫法：</p>
+\[F_x=y+\lambda=0\]
+\[F_y=x+\lambda=0\]
+\[F_\lambda=x+y-10=0\]
+<p>4. 前<wbr>兩條相減，\(\lambda\) 就不見了：\(y-x=0\)，所以 \(y=x\)。代進第三條，\(2x=10\)，得到 \(x=5\)、\(y=5\)，\(xy=25\)。</p></div>
+<p>和剛剛<wbr>在圖上<wbr>拖出來的一樣。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">規定是 \(2x+y=60\)，要怎麼<wbr>寫成「等於 0」？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">把 60 搬過來：\(2x+y-60=0\)。</div></details></div></li></ol></section>
+<section id="steps"><div class="duo">
+<div class="t"><div class="h-row"><h2>一步一步做</h2><button type="button" class="quiet" data-walk-one hidden>改成一次一步</button></div>
+<p class="hint-line">一共 9 步。看下一步之前，先自己<wbr>想想<wbr>要做什麼。</p>
+<ol class="steps" data-walk><li class="step" id="s1"><h3><span class="i">1</span><span>把規定<wbr>寫成<wbr>等於 0</span></h3><div class="step-b">\[x+y=400\quad\Rightarrow\quad x+y-400=0\]</div></li><li class="step" id="s2"><h3><span class="i">2</span><span>組成<wbr>新的<wbr>函數 F</span></h3><div class="step-b"><p>利潤<wbr>整串照抄，後面加上 \(\lambda\) 乘剛剛<wbr>等號左邊<wbr>那一串：</p>\[\begin{aligned}F={}&-0.005x^2-0.003y^2-0.002xy\\&+14x+12y-200+\lambda(x+y-400)\end{aligned}\]</div></li><li class="step" id="s3"><h3><span class="i">3</span><span>對 x 微分</span></h3><div class="step-b"><p>\(y\) 和 \(\lambda\) 都當成<wbr>數字。後面的 \(\lambda(x+y-400)\) 先乘開，是 \(\lambda x+\lambda y-400\lambda\)。一項一項看：</p><ul><li>\(-0.005x^2\) 變成 \(-0.01x\)。</li><li>\(-0.002xy\) 變成 \(-0.002y\)。</li><li>\(14x\) 變成 14。</li><li>\(\lambda x\) 變成 \(\lambda\)。</li><li>其他項沒有 \(x\)，都變成 0。</li></ul>\[F_x=-0.01x-0.002y+14+\lambda=0\]</div></li><li class="step" id="s4"><h3><span class="i">4</span><span>對 y 微分</span></h3><div class="step-b"><p>這次 \(x\) 和 \(\lambda\) 當成數字：</p><ul><li>\(-0.003y^2\) 變成 \(-0.006y\)。</li><li>\(-0.002xy\) 變成 \(-0.002x\)。</li><li>\(12y\) 變成 12。</li><li>\(\lambda y\) 變成 \(\lambda\)。</li></ul>\[F_y=-0.006y-0.002x+12+\lambda=0\]</div></li><li class="step" id="s5"><h3><span class="i">5</span><span>對 λ 微分</span></h3><div class="step-b"><p>只有<wbr>最後<wbr>一塊有 \(\lambda\)，微分之後<wbr>剩下<wbr>括號裡的東西：</p>\[F_\lambda=x+y-400=0\]<p>它就是<wbr>原來的<wbr>規定，每一題都會這樣。</p></div></li><li class="step" id="s6"><h3><span class="i">6</span><span>前兩條相減，λ 就不見了</span></h3><div class="step-b"><p>第一條<wbr>減第二條。小心負號，一種一種減：</p><ul><li>\(x\) 的部分：\(-0.01x-(-0.002x)=-0.008x\)</li><li>\(y\) 的部分：\(-0.002y-(-0.006y)=+0.004y\)</li><li>數字：\(14-12=2\)</li><li>\(\lambda-\lambda=0\)</li></ul>\[-0.008x+0.004y+2=0\]</div></li><li class="step" id="s7"><h3><span class="i">7</span><span>把小數變成<wbr>整數</span></h3><div class="step-b"><p>全部<wbr>除以 0.004：</p>\[-2x+y+500=0\]<p>移項，把 \(y\) 單獨留下：</p>\[y=2x-500\]</div></li><li class="step" id="s8"><h3><span class="i">8</span><span>代進規定，解出來</span></h3><div class="step-b"><p>\(x+y=400\)，把 \(y\) 換成 \(2x-500\)：</p>\[x+(2x-500)=400\]\[3x=900\quad\Rightarrow\quad x=300\]\[y=400-300=100\]<p>拖動<wbr>看看，沿著<wbr>規定的<wbr>那條線走，是不是<wbr>在 300 的時候最高：</p><figure class="fig" data-fig="weston"></figure></div></li><li class="step" id="s9"><h3><span class="i">9</span><span>回答<wbr>題目</span></h3><div class="step-b"><p>每天印 <strong>300 本精裝版、100 本一般版</strong>。</p><p>題目<wbr>沒有<wbr>問利潤，不過<wbr>可以<wbr>算來檢查：\(P(300,100)=4660\) 元，比前<wbr>面試的 4600 和 4645 都多。</p></div></li></ol></div>
+<aside class="s trap"><div class="leaf"><h3>容易錯的地方</h3><ul class="traps"><li>\(-0.002xy\) 對 \(x\) 微分是 \(-0.002y\)，對 \(y\) 微分是 \(-0.002x\)，兩個<wbr>不要寫反。</li><li>相減的時候<wbr>符號<wbr>弄錯。減掉負的，要變成加。</li><li>忘了<wbr>限制，直接讓 \(P\) 的<wbr>偏微分<wbr>等於 0。那樣<wbr>會算出<wbr>精裝約 1071 本、一般約 1643 本，加起來<wbr>兩千<wbr>七百<wbr>多本，早就<wbr>超過 400。</li><li>最後<wbr>沒有<wbr>寫哪個<wbr>是精裝、哪個<wbr>是一般。</li></ul></div></aside>
+</div></section>
+<section id="write" class="ans"><div class="ans-h"><h2>考卷上這樣寫</h2><button type="button" class="notes-btn" data-notes="#exam18" aria-pressed="false"><span class="a">抽掉描圖紙</span><span class="b">蓋回描圖紙</span></button></div>
+<p class="ans-say">白紙上<wbr>是要寫的，紅字<wbr>是說明，寫在<wbr>描圖紙上。抽掉它，自己<wbr>寫一次。</p>
+<div class="exam" id="exam18" lang="en"><div class="line"><div class="write">Maximize \(P(x,y)\) subject to \(\;g(x,y)=x+y-400=0\).</div><small class="note" lang="zh-Hant">先寫<wbr>清楚<wbr>要最大的<wbr>是誰、限制<wbr>是什麼。subject to 是「在這個<wbr>限制下」，\(g\) 是替限制<wbr>取的名字。</small></div><div class="line"><div class="write">\[F(x,y,\lambda)=-0.005x^2-0.003y^2-0.002xy+14x+12y-200+\lambda(x+y-400)\]</div></div><div class="line"><div class="write">\[F_x=-0.01x-0.002y+14+\lambda=0\]\[F_y=-0.006y-0.002x+12+\lambda=0\]\[F_\lambda=x+y-400=0\]</div><small class="note" lang="zh-Hant">三條都要寫。</small></div><div class="line"><div class="write">Subtracting: \(\;-0.008x+0.004y+2=0\;\Rightarrow\;y=2x-500\).</div><small class="note" lang="zh-Hant">第一條<wbr>減第二條，λ 就不見了。</small></div><div class="line"><div class="write">\(x+(2x-500)=400\;\Rightarrow\;x=300,\;\;y=100\).</div><small class="note" lang="zh-Hant">代進限制式。</small></div><div class="line final"><div class="write">Weston should publish <strong>300 deluxe</strong> copies and <strong>100 standard</strong> copies each day.</div><small class="note" lang="zh-Hant">寫清楚<wbr>哪個<wbr>是哪個。</small></div><i class="film"></i></div></section>
+<section id="check" class="t"><h2>怎麼確定自己對了</h2><div class="check"><p>換旁邊的分法比比看，總數<wbr>一樣<wbr>要是 400 本：</p>
+<div class="tbl"><table><tr><th>精裝 \(x\)</th><th>一般 \(y\)</th><th>利潤</th></tr>
+<tr><td>290</td><td>110</td><td>4659.4</td></tr>
+<tr><td><strong>300</strong></td><td><strong>100</strong></td><td><strong>4660</strong></td></tr>
+<tr><td>310</td><td>90</td><td>4659.4</td></tr></table></div>
+<p>往兩邊<wbr>移一點點<wbr>都會變少，所以 300 和 100 是最好的。</p></div></section>
+<section id="quiz" class="test"><h2>換你試試看</h2><div class="quiz" data-quiz="1"><p class="q">哪一個<wbr>題目<wbr>要用拉格朗日乘數法？</p><div class="ops"><button type="button" data-i="0">利潤 \(P(x,y)\)，兩種<wbr>產品<wbr>隨便<wbr>生產<wbr>幾個，求最大利潤</button><button type="button" data-i="1">利潤 \(P(x,y)\)，兩種<wbr>產品<wbr>總共<wbr>剛好<wbr>生產 200 個，求最大利潤</button><button type="button" data-i="2">利潤 \(P(x)\)，只有<wbr>一種<wbr>產品，求最大利潤</button></div><p class="why">有「總共<wbr>剛好 200 個」這個<wbr>規定，就用它。第一個<wbr>沒有<wbr>規定，直接<wbr>讓兩個<wbr>偏微分<wbr>等於 0；第三個只有<wbr>一個<wbr>變數，用一般的微分。</p></div><div class="quiz" data-quiz="0"><p class="q">\(F=xy+\lambda(x+y-10)\)，\(F_x\) 是？</p><div class="ops"><button type="button" data-i="0">\(y+\lambda\)</button><button type="button" data-i="1">\(x+\lambda\)</button><button type="button" data-i="2">\(y\)</button></div><p class="why">對 \(x\) 微分，\(xy\) 變成 \(y\)，\(\lambda x\) 變成 \(\lambda\)，其他沒有 \(x\) 的<wbr>變成 0。</p></div></section>
+<div class="t end"><button type="button" class="lamp" data-lamp="8.5-18" aria-pressed="false"><i class="chip" style="--n:14"></i><span class="a">這題我會寫了，替這一層上色</span><span class="b">第 14 層塗好了</span></button><a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">已塗 <b class="num" data-lit>0</b>／15 層</span></a></div>
+<nav class="turn" aria-label="上一頁與下一頁"><a class="prev" href="8-3-35.html"><small>上一頁 <b>8.3 第 35 題</b></small><span>最省材料的<wbr>隔板盒子</span></a><a class="next" href="8-6-45.html"><small>下一頁 <b>8.6 第 45 題</b></small><span>三角形上的<wbr>平均值</span></a></nav><footer class="foot"><p>題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p></footer></main>
+<nav class="ridge" aria-label="十五題">
+<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>
+<div class="ridge-box" id="ridge-box">
+<div class="ridge-top"><a href="index.html">回紙山</a><span class="more"><a href="basics.html">從頭講起</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></span><button type="button" class="ridge-shut">關上</button></div>
+<ol class="rows"><li class="row first lab" data-row="6.2-48" style="--n:1;--x:0"><a href="6-2-48.html" data-lamp-of="6.2-48"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 48 題</b><span>分子分母<wbr>都有根號</span></span></a></li><li class="row" data-row="6.2-58" style="--n:2;--x:0.15"><a href="6-2-58.html" data-lamp-of="6.2-58"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 58 題</b><span>從價格的變化率<wbr>找需求函數</span></span></a></li><li class="row first lab" data-row="6.5-34" style="--n:3;--x:0.25"><a href="6-5-34.html" data-lamp-of="6.5-34"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 34 題</b><span>曲線底下的<wbr>面積</span></span></a></li><li class="row" data-row="6.5-47" style="--n:4;--x:0.335"><a href="6-5-47.html" data-lamp-of="6.5-47"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 47 題</b><span>第二年<wbr>累積的投資</span></span></a></li><li class="row first lab" data-row="6.6-8" style="--n:5;--x:0.415"><a href="6-6-8.html" data-lamp-of="6.6-8"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 8 題</b><span>三條線圍出的<wbr>塗色區域</span></span></a></li><li class="row" data-row="6.6-42" style="--n:6;--x:0.485"><a href="6-6-42.html" data-lamp-of="6.6-42"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 42 題</b><span>直線和曲線<wbr>圍出的區域</span></span></a></li><li class="row first lab" data-row="6.7-10" style="--n:7;--x:0.55"><a href="6-7-10.html" data-lamp-of="6.7-10"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 10 題</b><span>輪胎市場的<wbr>兩種剩餘</span></span></a></li><li class="row" data-row="6.7-29" style="--n:8;--x:0.61"><a href="6-7-29.html" data-lamp-of="6.7-29"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 29 題</b><span>算 Gini Index</span></span></a></li><li class="row first lab" data-row="7.1-26" style="--n:9;--x:0.67"><a href="7-1-26.html" data-lamp-of="7.1-26"><span class="sec">7.1</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 26 題</b><span>先代換，再分部</span></span></a></li><li class="row first lab" data-row="7.4-43" style="--n:10;--x:0.725"><a href="7-4-43.html" data-lamp-of="7.4-43"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 43 題</b><span>左半邊<wbr>停不下來</span></span></a></li><li class="row" data-row="7.4-44" style="--n:11;--x:0.775"><a href="7-4-44.html" data-lamp-of="7.4-44"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 44 題</b><span>兩半都停得下來，<wbr>才能抵消</span></span></a></li><li class="row first lab" data-row="8.3-25" style="--n:12;--x:0.83"><a href="8-3-25.html" data-lamp-of="8.3-25"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 25 題</b><span>兩種肉<wbr>各賣多少錢</span></span></a></li><li class="row" data-row="8.3-35" style="--n:13;--x:0.885"><a href="8-3-35.html" data-lamp-of="8.3-35"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 35 題</b><span>最省材料的<wbr>隔板盒子</span></span></a></li><li class="row first lab here mine" data-row="8.5-18" style="--n:14;--x:0.94"><a href="8-5-18.html" aria-current="page" data-lamp-of="8.5-18"><span class="sec">8.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 18 題</b><span>每天剛好<wbr>印 400 本</span></span></a></li><li class="row first lab" data-row="8.6-45" style="--n:15;--x:1"><a href="8-6-45.html" data-lamp-of="8.6-45"><span class="sec">8.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 45 題</b><span>三角形上的<wbr>平均值</span></span></a></li></ol>
+<div class="here-nav" data-spy aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></div>
+</div></nav>
+</body>
+</html>

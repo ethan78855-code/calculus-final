@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.3 第 35 題　最省材料的隔板盒子｜微積分期末考 15 題</title>
+<meta name="description" content="學會把三個未知數變成兩個，再找出材料用最少的長、寬、高。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers-m.js"></script>
+<script defer src="assets/ridge.js"></script>
+</head>
+<body class="p-prob p-8-3-35">
+<header class="bar"><a class="back" href="index.html">回紙山</a></header>
+<main class="page ch8">
+<div class="duo first">
+<div class="t">
+<div class="top"><p class="kick"><span class="no">8.3</span>兩個變數的極大與極小</p>
+<h1><span class="nb">第 35 題</span> <span class="nm">最省材料的<wbr>隔板盒子</span></h1><p class="lead">學會<wbr>把三個<wbr>未知數<wbr>變成<wbr>兩個，再找出<wbr>材料<wbr>用最少的長、寬、高。</p>
+<nav class="jump" aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></nav></div>
+<section id="ask"><h2 class="sr">題目</h2><div class="ask"><div class="stmt" lang="en"><p><strong>Packaging.</strong> An open box having a volume of 48 in.³ is to be constructed. The box is to include a partition that is parallel to a side of the box, as shown in the figure. If the amount of material used is to be minimal, what should be the dimensions of the box?</p><figure class="fig bare" data-fig="stmtbox" data-bare></figure></div><p class="src">課本第 597 頁</p></div><div class="zh">要做一個<wbr>沒有<wbr>蓋子的<wbr>盒子，體積 48 立方<wbr>英寸，裡面<wbr>有一片<wbr>和側面<wbr>平行的<wbr>隔板（如圖）。要讓用的<wbr>材料<wbr>最少，盒子的長寬高應該是多少？</div></section>
+</div>
+<div class="s">
+<a class="where" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt=""></span><span class="say">這一題是第 13 層</span></a>
+<aside class="vocab" aria-label="題目裡的英文"><dl class="terms"><div><dt lang="en">open box</dt><dd>開口的盒子（沒有上蓋）</dd></div><div><dt lang="en">volume</dt><dd>體積</dd></div><div><dt lang="en">partition</dt><dd>隔板</dd></div><div><dt lang="en">parallel to a side</dt><dd>和側面平行</dd></div><div><dt lang="en">material</dt><dd>材料，也就是全部板子的面積</dd></div><div><dt lang="en">minimal</dt><dd>最少的</dd></div><div><dt lang="en">dimensions</dt><dd>尺寸（長、寬、高）</dd></div></dl></aside>
+</div></div>
+<section id="look" class="t"><h2>先看懂題目</h2><div class="look"><p>要做一個<wbr>盒子，條件<wbr>有三個：</p>
+<ul><li>沒有蓋子。</li><li>體積<wbr>是 48 立方英寸。</li><li>中間<wbr>有一片<wbr>隔板，和左右<wbr>兩個<wbr>側面平行。</li></ul>
+<p>題目<wbr>問長、寬、高各要多少，用的<strong>材料最少</strong>。材料<wbr>就是<wbr>把每一片板子的<wbr>面積<wbr>加起來。</p>
+<p>照圖上<wbr>標的，長叫 \(x\)，寬叫 \(y\)，高叫 \(z\)。</p></div></section>
+<section id="base" class="t"><h2>從最基本開始</h2><p class="hint-line">分成 5 課，一課只講<wbr>一件事。看懂了<wbr>再往下，卡住<wbr>就先停在<wbr>那一課。</p>
+<ol class="lessons"><li class="les" id="l1"><h3 class="les-t"><span class="i">第 1 課</span><span>數一數有幾片板子</span></h3><div class="les-b">
+<p>每一片都是<wbr>長方形，面積<wbr>是兩邊<wbr>相乘。照著圖，一種一種數：</p>
+<div class="tbl"><table><tr><th>哪一片</th><th>幾片</th><th>一片的面積</th></tr>
+<tr><td>底</td><td>1</td><td>\(xy\)</td></tr>
+<tr><td>前面、後面</td><td>2</td><td>\(xz\)</td></tr>
+<tr><td>左邊、右邊</td><td>2</td><td>\(yz\)</td></tr>
+<tr><td>中間的隔板</td><td>1</td><td>\(yz\)（和左右<wbr>一樣大）</td></tr></table></div>
+<p>沒有<wbr>蓋子，所以<wbr>上面不算。\(yz\) 那種<wbr>大小的，左右 2 片加隔板 1 片，一共 3 片。全部<wbr>加起來，材料的總面積 \(S\) 是：</p>
+\[S=xy+2xz+3yz\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">如果<wbr>這個<wbr>盒子<wbr>有蓋子，式子要怎麼改？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">蓋子<wbr>和底一樣大，所以 \(xy\) 變成 \(2xy\)。</div></details></div></li><li class="les" id="l2"><h3 class="les-t"><span class="i">第 2 課</span><span>用體積，少掉<wbr>一個字母</span></h3><div class="les-b">
+<p>\(x\)、\(y\)、\(z\) 三個<wbr>一起變，很難<wbr>處理。還好<wbr>體積<wbr>固定<wbr>是 48，而體積<wbr>是長 × 寬 × 高：</p>
+\[xyz=48\]
+<p>所以 \(x\) 和 \(y\) 決定之後，\(z\) 就跟著<wbr>決定了。兩邊<wbr>都除以 \(xy\)：</p>
+\[z=\frac{48}{xy}\]
+<p>例如 \(x=8\)、\(y=3\)，\(z\) 就一定是 \(\dfrac{48}{24}=2\)。拉拉看，\(z\) 會自己<wbr>跟著變，順便<wbr>找找材料<wbr>最少<wbr>大概<wbr>在哪裡：</p>
+<figure class="fig" data-fig="box35"></figure><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x=4\)、\(y=4\) 的時候，\(z\) 是多少？材料<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(z=\dfrac{48}{16}=3\)。材料是 \(4\cdot4+2\cdot4\cdot3+3\cdot4\cdot3=16+24+36=76\)。</div></details></div></li><li class="les" id="l3"><h3 class="les-t"><span class="i">第 3 課</span><span>字母在分母，怎麼<wbr>微分</span></h3><div class="les-b">
+<p>微分<wbr>就是「變化<wbr>有多快」。規則<wbr>是「次方搬到<wbr>前面，次方再減 1」。</p>
+<p>等一下<wbr>會遇到 \(\dfrac{144}{x}\)。\(x\) 在分母，先改寫成負的次方：</p>
+\[\frac{144}{x}=144x^{-1}\]
+<p>次方 \(-1\) 搬到<wbr>前面，再減 1 變成 \(-2\)：</p>
+\[144\cdot(-1)\,x^{-2}=-\frac{144}{x^2}\]
+<p>（次方是負的，就是<wbr>放在分母：\(x^{-2}=\dfrac{1}{x^2}\)。）</p>
+<p>後面<wbr>還要<wbr>再微分一次。次方 \(-2\) 搬到<wbr>前面，再減 1 變成 \(-3\)：</p>
+\[-144\cdot(-2)\,x^{-3}=\frac{288}{x^3}\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\dfrac{96}{y}\) 對 \(y\) 微分<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(96y^{-1}\) 變成 \(96\cdot(-1)\,y^{-2}=-\dfrac{96}{y^2}\)。</div></details></div></li><li class="les" id="l4"><h3 class="les-t"><span class="i">第 4 課</span><span>兩個變數，一次只動一個</span></h3><div class="les-b">
+<p>\(S_x\) 的<wbr>意思是：只動 \(x\)，把 \(y\) <strong>當成<wbr>普通的數字</strong>，對 \(x\) 微分。\(S_y\) 反過來。這叫<strong>偏微分</strong>。</p>
+<p>拿 \(f=xy+\dfrac6y\) 來練習：</p>
+<ul><li>對 \(x\)：\(xy\) 變成 \(y\)；\(\dfrac6y\) 裡面沒有 \(x\)，當成<wbr>常數，變成 0。所以 \(f_x=y\)。</li><li>對 \(y\)：\(xy\) 變成 \(x\)；\(\dfrac6y\) 變成 \(-\dfrac{6}{y^2}\)。所以 \(f_y=x-\dfrac{6}{y^2}\)。</li></ul>
+<p>把材料<wbr>多少<wbr>想成一片<wbr>山坡的<wbr>高度，最省的<wbr>地方<wbr>就是谷底。</p>
+<p>微分就是<strong>坡度</strong>：往那個<wbr>方向<wbr>走一步，會往上<wbr>還是<wbr>往下。站在<wbr>谷底，往哪個<wbr>方向<wbr>都是平的，坡度<wbr>是 0。所以<strong>兩個<wbr>偏微分<wbr>都要<wbr>等於 0</strong>：</p>
+\[S_x=0\quad\text{而且}\quad S_y=0\]
+<p>下面<wbr>這座山是別的<wbr>例子，不是<wbr>這個<wbr>盒子。切換<wbr>方向，看「只動一個<wbr>字母」的時候，坡度<wbr>怎麼變：</p>
+<figure class="fig" data-fig="partial"></figure><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(f=xy+5x\)，\(f_x\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(xy\) 變成 \(y\)，\(5x\) 變成 5，所以 \(f_x=y+5\)。</div></details></div></li><li class="les" id="l5"><h3 class="les-t"><span class="i">第 5 課</span><span>怎麼<wbr>確定是最小</span></h3><div class="les-b">
+<p>平的<wbr>地方<wbr>不一定<wbr>是谷底，也可能是<wbr>山頂，或是<wbr>馬鞍（一個<wbr>方向<wbr>往上、另一個方向往下）：</p>
+<figure class="fig" data-fig="terrain"></figure>
+<p>要分辨，就再微分一次，算出 \(D\)：</p>
+\[D=S_{xx}\,S_{yy}-(S_{xy})^2\]
+<ul><li>\(S_{xx}\)：對 \(x\) 微分兩次。\(S_{yy}\)：對 \(y\) 微分兩次。</li><li>\(S_{xy}\)：先對 \(x\) 微分，再對 \(y\) 微分。</li></ul>
+<div class="tbl"><table><tr><th>\(D\)</th><th>\(S_{xx}\)</th><th>這裡是</th></tr>
+<tr><td>正的</td><td>正的（往上彎，像笑臉）</td><td>谷底，最小</td></tr>
+<tr><td>正的</td><td>負的（往下彎，像哭臉）</td><td>山頂，最大</td></tr>
+<tr><td>負的</td><td>不用看</td><td>馬鞍，都不是</td></tr></table></div>
+<p>這叫 \(D\) 檢定。（\(D\) 剛好<wbr>是 0 的時候<wbr>看不出來，這一題不會遇到。）</p>
+<p>嚴格說，\(D\) 檢定講的是「附近」最高<wbr>或最低。這一題只有<wbr>一個<wbr>谷底，附近<wbr>最省的<wbr>地方，也就是<wbr>全部<wbr>最省的地方。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(D=8\)，\(S_{xx}=2\)。這裡<wbr>是什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">兩個<wbr>都是正的，往上彎，是谷底，最小。</div></details></div></li></ol></section>
+<section id="steps"><div class="duo">
+<div class="t"><div class="h-row"><h2>一步一步做</h2><button type="button" class="quiet" data-walk-one hidden>改成一次一步</button></div>
+<p class="hint-line">一共 9 步。看下一步之前，先自己<wbr>想想<wbr>要做什麼。</p>
+<ol class="steps" data-walk><li class="step" id="s1"><h3><span class="i">1</span><span>寫出<wbr>材料的總面積</span></h3><div class="step-b"><p>底 1 片，前後 2 片，左右<wbr>加隔板 3 片：</p>\[S=xy+2xz+3yz\]</div></li><li class="step" id="s2"><h3><span class="i">2</span><span>用體積把 z 換掉</span></h3><div class="step-b"><p>\(xyz=48\)，所以 \(z=\dfrac{48}{xy}\)。代進去：</p>\[S=xy+2x\cdot\frac{48}{xy}+3y\cdot\frac{48}{xy}\]</div></li><li class="step" id="s3"><h3><span class="i">3</span><span>約分</span></h3><div class="step-b"><p>中間<wbr>那一項，上下的 \(x\) 約掉，\(2\times48=96\)，剩下 \(\dfrac{96}{y}\)。</p><p>最後<wbr>那一項，上下的 \(y\) 約掉，\(3\times48=144\)，剩下 \(\dfrac{144}{x}\)。</p>\[S=xy+\frac{96}{y}+\frac{144}{x}\]<p>現在只剩 \(x\) 和 \(y\) 兩個<wbr>字母了。</p></div></li><li class="step" id="s4"><h3><span class="i">4</span><span>對 x、對 y 各微分<wbr>一次</span></h3><div class="step-b"><p>對 \(x\)：\(xy\) 變成 \(y\)，\(\dfrac{96}{y}\) 沒有 \(x\) 變成 0，\(\dfrac{144}{x}\) 變成 \(-\dfrac{144}{x^2}\)：</p>\[S_x=y-\frac{144}{x^2}\]<p>對 \(y\)：\(xy\) 變成 \(x\)，\(\dfrac{96}{y}\) 變成 \(-\dfrac{96}{y^2}\)，\(\dfrac{144}{x}\) 沒有 \(y\) 變成 0：</p>\[S_y=x-\frac{96}{y^2}\]</div></li><li class="step" id="s5"><h3><span class="i">5</span><span>兩個都等於 0</span></h3><div class="step-b"><p>\(S_x=0\) 得到：</p>\[y=\frac{144}{x^2}\]<p>\(S_y=0\) 得到 \(x=\dfrac{96}{y^2}\)。兩邊都乘 \(y^2\)，寫成<wbr>這樣<wbr>比較好代：</p>\[xy^2=96\]</div></li><li class="step" id="s6"><h3><span class="i">6</span><span>代進去，解出 x</span></h3><div class="step-b"><p>把 \(y=\dfrac{144}{x^2}\) 代進 \(xy^2=96\)：</p>\[x\cdot\Bigl(\frac{144}{x^2}\Bigr)^2=x\cdot\frac{20736}{x^4}=\frac{20736}{x^3}=96\]<p>（分子<wbr>分母<wbr>都要平方：\(144^2=20736\)，\((x^2)^2=x^4\)。上下約掉一個 \(x\)，分母剩 \(x^3\)。）</p><p>兩邊都乘 \(x^3\)，再都除以 96：</p>\[x^3=\frac{20736}{96}=216\]<p>\(6\times6\times6=216\)，所以 \(x=6\)。</p></div></li><li class="step" id="s7"><h3><span class="i">7</span><span>算出 y 和 z</span></h3><div class="step-b">\[y=\frac{144}{6^2}=\frac{144}{36}=4\]\[z=\frac{48}{6\cdot4}=\frac{48}{24}=2\]</div></li><li class="step" id="s8"><h3><span class="i">8</span><span>確認是最小</span></h3><div class="step-b"><p>再微分一次。\(S_{xx}\) 在<a class="nb" href="#l3">第 3 課</a>算過，是 \(\dfrac{288}{x^3}\)。代 \(x=6\)：</p>\[S_{xx}=\frac{288}{6^3}=\frac{288}{216}=\frac43\]<p>\(S_{yy}\) 做法一樣，\(-96y^{-2}\) 變成 \(-96\cdot(-2)\,y^{-3}=\dfrac{192}{y^3}\)。代 \(y=4\)：</p>\[S_{yy}=\frac{192}{4^3}=\frac{192}{64}=3\]<p>\(S_{xy}\) 是把 \(S_x=y-\dfrac{144}{x^2}\) 再對 \(y\) 微分，只剩下 1。</p>\[D=\tfrac43\cdot3-1^2=4-1=3\]<p>\(D\) 是正的，\(S_{xx}\) 也是正的，所以<wbr>是谷底，材料最少。</p></div></li><li class="step" id="s9"><h3><span class="i">9</span><span>回答<wbr>題目</span></h3><div class="step-b"><p>盒子的長是 6 英寸，寬是 4 英寸，高是 2 英寸。</p></div></li></ol></div>
+<aside class="s trap"><div class="leaf"><h3>容易錯的地方</h3><ul class="traps"><li>沒有<wbr>蓋子，底只算 1 片，寫成 2xy 就錯了。</li><li>忘了<wbr>隔板，寫成 2yz。左右 2 片加隔板 1 片，是 3yz。</li><li>約分弄錯：\(2x\cdot\frac{48}{xy}\) 約掉的是 \(x\)，剩下 \(\frac{96}{y}\)。</li><li>只寫 \(x\) 和 \(y\)，忘了算 \(z\)，或忘了<wbr>寫單位 in.。</li></ul></div></aside>
+</div></section>
+<section id="write" class="ans"><div class="ans-h"><h2>考卷上這樣寫</h2><button type="button" class="notes-btn" data-notes="#exam35" aria-pressed="false"><span class="a">抽掉描圖紙</span><span class="b">蓋回描圖紙</span></button></div>
+<p class="ans-say">白紙上<wbr>是要寫的，紅字<wbr>是說明，寫在<wbr>描圖紙上。抽掉它，自己<wbr>寫一次。</p>
+<div class="exam" id="exam35" lang="en"><div class="line"><div class="write">Let the dimensions be \(x\), \(y\), \(z\) (in.) as in the figure. The amount of material is \(S=xy+2xz+3yz\).</div><small class="note" lang="zh-Hant">底 1 片、前後 2 片、左右<wbr>加隔板 3 片。</small></div><div class="line"><div class="write">Since \(xyz=48\), \(\;z=\dfrac{48}{xy}\), so \(\;S(x,y)=xy+\dfrac{96}{y}+\dfrac{144}{x}\) \(\;(x>0,\;y>0)\).</div><small class="note" lang="zh-Hant">消掉 \(z\)，變成<wbr>兩個變數。</small></div><div class="line"><div class="write">\[S_x=y-\frac{144}{x^2}=0,\qquad S_y=x-\frac{96}{y^2}=0\]</div></div><div class="line"><div class="write">\(y=\dfrac{144}{x^2}\;\Rightarrow\;x\cdot\dfrac{144^2}{x^4}=96\;\Rightarrow\;x^3=216\;\Rightarrow\;x=6,\;y=4.\)</div></div><div class="line"><div class="write">\(S_{xx}=\dfrac{288}{x^3}=\dfrac43\), \(S_{yy}=\dfrac{192}{y^3}=3\), \(S_{xy}=1\) at \((6,4)\); \(\;D=4-1=3>0\) and \(S_{xx}>0\), so \(S\) has a relative minimum at \((6,4)\), and this gives the least material.</div><small class="note" lang="zh-Hant">\(D\) 檢定<wbr>和理由<wbr>要寫出來。</small></div><div class="line"><div class="write">\(z=\dfrac{48}{(6)(4)}=2\)</div></div><div class="line final"><div class="write">The box should be <strong>6 in. × 4 in. × 2 in.</strong> \(\;(x=6,\;y=4,\;z=2)\).</div><small class="note" lang="zh-Hant">寫清楚<wbr>哪個是高：\(z=2\)。</small></div><i class="film"></i></div></section>
+<section id="check" class="t"><h2>怎麼確定自己對了</h2><div class="check"><p>先看體積：\(6\times4\times2=48\)，對。</p>
+<p>再看<wbr>材料：底是 24，前後<wbr>兩片是 \(2\cdot6\cdot2=24\)，左右<wbr>加隔板是 \(3\cdot4\cdot2=24\)，一共 72。前面試過 \(x=4\)、\(y=4\) 是 76，72 比較省，合理。</p></div></section>
+<section id="quiz" class="test"><h2>換你試試看</h2><div class="quiz" data-quiz="1"><p class="q">如果<wbr>盒子裡<wbr>有兩片隔板（都和左右<wbr>側面<wbr>平行，沒有<wbr>蓋子），材料是？</p><div class="ops"><button type="button" data-i="0">\(xy+2xz+3yz\)</button><button type="button" data-i="1">\(xy+2xz+4yz\)</button><button type="button" data-i="2">\(xy+4xz+2yz\)</button></div><p class="why">左右 2 片加隔板 2 片，\(yz\) 那種<wbr>一共 4 片。</p></div><div class="quiz" data-quiz="1"><p class="q">\(D=12\)，\(f_{xx}=3\)。這裡是？</p><div class="ops"><button type="button" data-i="0">最大（山頂）</button><button type="button" data-i="1">最小（谷底）</button><button type="button" data-i="2">馬鞍</button></div><p class="why">\(D>0\) 表示<wbr>是山頂<wbr>或谷底，\(f_{xx}>0\) 往上彎，所以<wbr>是谷底。</p></div></section>
+<div class="t end"><button type="button" class="lamp" data-lamp="8.3-35" aria-pressed="false"><i class="chip" style="--n:13"></i><span class="a">這題我會寫了，替這一層上色</span><span class="b">第 13 層塗好了</span></button><a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">已塗 <b class="num" data-lit>0</b>／15 層</span></a></div>
+<nav class="turn" aria-label="上一頁與下一頁"><a class="prev" href="8-3-25.html"><small>上一頁 <b>8.3 第 25 題</b></small><span>兩種肉<wbr>各賣多少錢</span></a><a class="next" href="8-5-18.html"><small>下一頁 <b>8.5 第 18 題</b></small><span>每天剛好<wbr>印 400 本</span></a></nav><footer class="foot"><p>題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p></footer></main>
+<nav class="ridge" aria-label="十五題">
+<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>
+<div class="ridge-box" id="ridge-box">
+<div class="ridge-top"><a href="index.html">回紙山</a><span class="more"><a href="basics.html">從頭講起</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></span><button type="button" class="ridge-shut">關上</button></div>
+<ol class="rows"><li class="row first lab" data-row="6.2-48" style="--n:1;--x:0"><a href="6-2-48.html" data-lamp-of="6.2-48"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 48 題</b><span>分子分母<wbr>都有根號</span></span></a></li><li class="row" data-row="6.2-58" style="--n:2;--x:0.15"><a href="6-2-58.html" data-lamp-of="6.2-58"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 58 題</b><span>從價格的變化率<wbr>找需求函數</span></span></a></li><li class="row first lab" data-row="6.5-34" style="--n:3;--x:0.25"><a href="6-5-34.html" data-lamp-of="6.5-34"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 34 題</b><span>曲線底下的<wbr>面積</span></span></a></li><li class="row" data-row="6.5-47" style="--n:4;--x:0.335"><a href="6-5-47.html" data-lamp-of="6.5-47"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 47 題</b><span>第二年<wbr>累積的投資</span></span></a></li><li class="row first lab" data-row="6.6-8" style="--n:5;--x:0.415"><a href="6-6-8.html" data-lamp-of="6.6-8"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 8 題</b><span>三條線圍出的<wbr>塗色區域</span></span></a></li><li class="row" data-row="6.6-42" style="--n:6;--x:0.485"><a href="6-6-42.html" data-lamp-of="6.6-42"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 42 題</b><span>直線和曲線<wbr>圍出的區域</span></span></a></li><li class="row first lab" data-row="6.7-10" style="--n:7;--x:0.55"><a href="6-7-10.html" data-lamp-of="6.7-10"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 10 題</b><span>輪胎市場的<wbr>兩種剩餘</span></span></a></li><li class="row" data-row="6.7-29" style="--n:8;--x:0.61"><a href="6-7-29.html" data-lamp-of="6.7-29"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 29 題</b><span>算 Gini Index</span></span></a></li><li class="row first lab" data-row="7.1-26" style="--n:9;--x:0.67"><a href="7-1-26.html" data-lamp-of="7.1-26"><span class="sec">7.1</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 26 題</b><span>先代換，再分部</span></span></a></li><li class="row first lab" data-row="7.4-43" style="--n:10;--x:0.725"><a href="7-4-43.html" data-lamp-of="7.4-43"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 43 題</b><span>左半邊<wbr>停不下來</span></span></a></li><li class="row" data-row="7.4-44" style="--n:11;--x:0.775"><a href="7-4-44.html" data-lamp-of="7.4-44"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 44 題</b><span>兩半都停得下來，<wbr>才能抵消</span></span></a></li><li class="row first mine" data-row="8.3-25" style="--n:12;--x:0.83"><a href="8-3-25.html" data-lamp-of="8.3-25"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 25 題</b><span>兩種肉<wbr>各賣多少錢</span></span></a></li><li class="row lab here mine" data-row="8.3-35" style="--n:13;--x:0.885"><a href="8-3-35.html" aria-current="page" data-lamp-of="8.3-35"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 35 題</b><span>最省材料的<wbr>隔板盒子</span></span></a></li><li class="row first lab" data-row="8.5-18" style="--n:14;--x:0.94"><a href="8-5-18.html" data-lamp-of="8.5-18"><span class="sec">8.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 18 題</b><span>每天剛好<wbr>印 400 本</span></span></a></li><li class="row first lab" data-row="8.6-45" style="--n:15;--x:1"><a href="8-6-45.html" data-lamp-of="8.6-45"><span class="sec">8.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 45 題</b><span>三角形上的<wbr>平均值</span></span></a></li></ol>
+<div class="here-nav" data-spy aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></div>
+</div></nav>
+</body>
+</html>

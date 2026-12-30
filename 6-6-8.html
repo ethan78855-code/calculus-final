@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.6 第 8 題　三條線圍出的塗色區域｜微積分期末考 15 題</title>
+<meta name="description" content="學會看圖算面積：每一條都是上面減下面。底下的線換人了，就切成兩塊算。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers-m.js"></script>
+<script defer src="assets/ridge.js"></script>
+</head>
+<body class="p-prob p-6-6-8">
+<header class="bar"><a class="back" href="index.html">回紙山</a></header>
+<main class="page ch6">
+<div class="duo first">
+<div class="t">
+<div class="top"><p class="kick"><span class="no">6.6</span>兩條曲線之間的面積</p>
+<h1><span class="nb">第 8 題</span> <span class="nm">三條線圍出的<wbr>塗色區域</span></h1><p class="lead">學會<wbr>看圖<wbr>算面積：每一條都是<wbr>上面<wbr>減下面。底下的線換人了，就切成<wbr>兩塊算。</p>
+<nav class="jump" aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></nav></div>
+<section id="ask"><h2 class="sr">題目</h2><div class="ask"><div class="stmt" lang="en"><p>Find the area of the shaded region.</p><figure class="fig bare" data-fig="stmt8" data-bare></figure></div><p class="src">課本第 476 頁</p></div><div class="zh">求塗色<wbr>區域的<wbr>面積。圖上三條線是 \(y=x+6\)、\(y=-\tfrac12x\)、\(y=x^3\)。</div></section>
+</div>
+<div class="s">
+<a class="where" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt=""></span><span class="say">這一題是第 5 層</span></a>
+<aside class="vocab" aria-label="題目裡的英文"><dl class="terms"><div><dt lang="en">area</dt><dd>面積</dd></div><div><dt lang="en">shaded region</dt><dd>塗色（陰影）的區域</dd></div></dl></aside>
+</div></div>
+<section id="look" class="t"><h2>先看懂題目</h2><div class="look"><p>題目<wbr>只有<wbr>一句話：算出<wbr>塗色<wbr>那一塊的<wbr>面積。那一塊<wbr>被三條線圍住：</p>
+<ul><li>上面的邊，是斜直線 \(y=x+6\)。</li><li>左下的邊，是直線 \(y=-\frac12x\)（名字標在圖的<wbr>右下角）。</li><li>右下的邊，是彎的 \(y=x^3\)。</li></ul>
+<p>這種<wbr>形狀<wbr>沒有<wbr>現成的<wbr>面積<wbr>公式。做法<wbr>是切成<wbr>很多<wbr>很細的<wbr>直條，算出<wbr>每一條的<wbr>面積，再全部<wbr>加起來。這個<wbr>動作就叫<strong>積分</strong>。</p></div></section>
+<section id="base" class="t"><h2>從最基本開始</h2><p class="hint-line">分成 5 課，一課只講<wbr>一件事。看懂了<wbr>再往下，卡住<wbr>就先停在<wbr>那一課。</p>
+<ol class="lessons"><li class="les" id="l1"><h3 class="les-t"><span class="i">第 1 課</span><span>一個式子，就是<wbr>一條線</span></h3><div class="les-b">
+<p>\(y=x+6\) 是說：隨便<wbr>給一個 \(x\)，加上 6，就是<wbr>那個<wbr>位置的<strong>高度</strong>。代幾個<wbr>數字，就知道線怎麼走：</p>
+<div class="tbl"><table><tr><th>\(x\)</th><th>\(y=x+6\)</th><th>\(y=-\frac12x\)</th><th>\(y=x^3\)</th></tr>
+<tr><td>\(-4\)</td><td>\(2\)</td><td>\(2\)</td><td>\(-64\)</td></tr>
+<tr><td>\(-2\)</td><td>\(4\)</td><td>\(1\)</td><td>\(-8\)</td></tr>
+<tr><td>\(0\)</td><td>\(6\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+<tr><td>\(1\)</td><td>\(7\)</td><td>\(-\frac12\)</td><td>\(1\)</td></tr>
+<tr><td>\(2\)</td><td>\(8\)</td><td>\(-1\)</td><td>\(8\)</td></tr></table></div>
+<p>看 \(x=-4\) 那一列，前<wbr>兩條線的<wbr>高度<wbr>都是 2，表示<wbr>它們<wbr>在那裡<strong>碰在一起</strong>。\(x=2\) 那一列，第一條<wbr>和第三條都是 8，也碰在一起。這兩個<wbr>地方<wbr>就是<wbr>塗色<wbr>區域的<wbr>左端<wbr>和右端。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x=0\) 的時候，哪兩條線碰在一起？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(y=-\frac12x\) 和 \(y=x^3\)，高度<wbr>都是 0。先記住<wbr>這一點，等一下<wbr>會用到。</div></details></div></li><li class="les" id="l2"><h3 class="les-t"><span class="i">第 2 課</span><span>一條<wbr>細長條有多高：上面減下面</span></h3><div class="les-b">
+<p>在區域裡<wbr>切一條<wbr>很細的<wbr>直條。它的頭碰到<wbr>上面<wbr>那條線，腳踩在<wbr>下面<wbr>那條線，所以<wbr>高度是：</p>
+\[\text{高度}=\text{上面的 }y-\text{下面的 }y\]
+<p>用這一題來看，\(x=1\) 的<wbr>地方，上面<wbr>是 7，下面<wbr>是 1，所以<wbr>那一條的<wbr>高度是 \(7-1=6\)。</p>
+<p>下面的圖換了<wbr>兩條比較<wbr>簡單的線，拖動<wbr>直條，看它的頭和腳：</p>
+<figure class="fig" data-fig="strip0"></figure>
+<p>下面的 \(y\) 是負的<wbr>也一樣<wbr>用減的。上面<wbr>是 4、下面是 \(-2\)，高度就是 \(4-(-2)=4+2=6\)。<strong>減掉負的，等於加。</strong></p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">上面<wbr>是 5，下面是 \(-3\)，高度<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(5-(-3)=5+3=8\)。</div></details></div></li><li class="les" id="l3"><h3 class="les-t"><span class="i">第 3 課</span><span>全部<wbr>加起來，就是<wbr>積分</span></h3><div class="les-b">
+<p>每一條的寬是 \(dx\)（很小<wbr>很小），高是「上<wbr>減下」，相乘<wbr>就是<wbr>一條的<wbr>面積。從左端 \(a\) 加到右端 \(b\)，寫成：</p>
+\[A=\int_a^b(\text{上}-\text{下})\,dx\]
+<p>\(\int\) 這個<wbr>拉長的 S 叫積分符號，意思<wbr>就是「全部<wbr>加起來」。右邊的小數字說的是<wbr>從哪裡<wbr>加到哪裡。</p>
+<p>真的<wbr>要算的時候，每一項照一個<wbr>規則<wbr>變一次：<strong>次方加 1，再除以<wbr>新的次方</strong>。單獨<wbr>一個<wbr>數字，就在<wbr>後面補一個 \(x\)：</p>
+<div class="tbl"><table><tr><th>原來</th><th>積分之後</th></tr>
+<tr><td>\(6\)</td><td>\(6x\)</td></tr>
+<tr><td>\(x\)</td><td>\(\dfrac{x^2}{2}\)</td></tr>
+<tr><td>\(x^3\)</td><td>\(\dfrac{x^4}{4}\)</td></tr></table></div>
+<p>變完用中括號框起來。把右端的<wbr>數字<wbr>代進去<wbr>算一次，把左端的<wbr>數字<wbr>代進去<wbr>再算一次，前面<wbr>減後面。例如：</p>
+\[\int_0^2x\,dx=\Bigl[\frac{x^2}{2}\Bigr]_0^2=\frac{4}{2}-\frac{0}{2}=2\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\displaystyle\int_0^2x^3\,dx\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(\Bigl[\dfrac{x^4}{4}\Bigr]_0^2=\dfrac{16}{4}-0=4\)。</div></details></div></li><li class="les" id="l4"><h3 class="les-t"><span class="i">第 4 課</span><span>腳踩的線換了，就要<wbr>切開</span></h3><div class="les-b">
+<p>「上<wbr>減下」的式子要從頭到尾<wbr>都一樣，才能<wbr>用一個<wbr>積分<wbr>算完。把直條<wbr>從最左邊<wbr>慢慢<wbr>拖到<wbr>最右邊，看它的<strong>腳</strong>踩在<wbr>哪一條線上：</p>
+<figure class="fig" data-fig="reg8"></figure>
+<p>過了 \(x=0\)，腳就從直線 \(y=-\frac12x\) 換到曲線 \(y=x^3\)。所以要在 \(x=0\) 切一刀，左邊<wbr>算一個<wbr>積分，右邊<wbr>算一個<wbr>積分，最後<wbr>加起來。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">直條的頭，中途<wbr>有換線嗎？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">沒有，從頭到尾都是 \(y=x+6\)。所以<wbr>只要<wbr>切一刀就好。</div></details></div></li><li class="les" id="l5"><h3 class="les-t"><span class="i">第 5 課</span><span>怎麼<wbr>算出<wbr>交點</span></h3><div class="les-b">
+<p>交點<wbr>就是<wbr>兩條線高度<wbr>一樣的<wbr>地方，所以<wbr>讓兩個式子相等，解出 \(x\)。</p>
+<p>兩條都是<wbr>直線的時候，移項<wbr>就解得出來：</p>
+\[x+4=3x\ \Rightarrow\ 4=2x\ \Rightarrow\ x=2\]
+<p>有三次方的時候，考試<wbr>通常用<strong>試的</strong>。把整數 1、2、3、\(-1\)、\(-2\) 一個一個<wbr>代進去，看哪個<wbr>成立。例如 \(x^3+x-10=0\)：</p>
+<ul><li>代 1：\(1+1-10=-8\)，不是 0。</li><li>代 2：\(8+2-10=0\)，就是它，\(x=2\)。</li></ul><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x^3-x-6=0\)，試試看<wbr>哪個<wbr>整數<wbr>會成立？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">代 1：\(1-1-6=-6\)，不對。代 2：\(8-2-6=0\)，成立，所以 \(x=2\)。</div></details></div></li></ol></section>
+<section id="steps"><div class="duo">
+<div class="t"><div class="h-row"><h2>一步一步做</h2><button type="button" class="quiet" data-walk-one hidden>改成一次一步</button></div>
+<p class="hint-line">一共 7 步。看下一步之前，先自己<wbr>想想<wbr>要做什麼。</p>
+<ol class="steps" data-walk><li class="step" id="s1"><h3><span class="i">1</span><span>找左端</span></h3><div class="step-b"><p>左端是 \(y=x+6\) 和 \(y=-\frac12x\) 碰在一起的地方：</p>\[x+6=-\tfrac12x\]<p>兩邊都加 \(\frac12x\)，再兩邊<wbr>都減 6：</p>\[\tfrac32x=-6\]<p>兩邊都乘 \(\frac23\)：</p>\[x=-6\cdot\tfrac23=-4\]</div></li><li class="step" id="s2"><h3><span class="i">2</span><span>找右端</span></h3><div class="step-b"><p>右端是 \(y=x+6\) 和 \(y=x^3\) 碰在一起的地方：</p>\[x^3=x+6\quad\Rightarrow\quad x^3-x-6=0\]<p>試 \(x=2\)：\(8-2-6=0\)，成立。圖上<wbr>右邊<wbr>只有<wbr>一個<wbr>交點，找到<wbr>就可以停。</p></div></li><li class="step" id="s3"><h3><span class="i">3</span><span>決定切在哪裡</span></h3><div class="step-b"><p>下面的線在 \(x=0\) 換人，所以<wbr>切成兩塊：</p><ul><li>左塊：\(x\) 從 \(-4\) 到 0，下面是 \(-\frac12x\)。</li><li>右塊：\(x\) 從 0 到 2，下面是 \(x^3\)。</li></ul></div></li><li class="step" id="s4"><h3><span class="i">4</span><span>左塊：上面減下面</span></h3><div class="step-b">\[(x+6)-\bigl(-\tfrac12x\bigr)=x+6+\tfrac12x=\tfrac32x+6\]<p class="zhu">減掉負的，要變成加。</p></div></li><li class="step" id="s5"><h3><span class="i">5</span><span>左塊：積分</span></h3><div class="step-b"><p>\(\frac32x\) 積分是 \(\frac32\cdot\frac{x^2}{2}=\frac34x^2\)，6 積分是 \(6x\)：</p>\[\int_{-4}^0\Bigl(\tfrac32x+6\Bigr)dx=\Bigl[\tfrac34x^2+6x\Bigr]_{-4}^0\]<p>代 0，兩項<wbr>都是 0。代 \(-4\)：</p>\[\tfrac34(-4)^2+6(-4)=\tfrac34\cdot16-24=12-24=-12\]<p>右端<wbr>減左端：</p>\[0-(-12)=12\]</div></li><li class="step" id="s6"><h3><span class="i">6</span><span>右塊：上面減下面，再積分</span></h3><div class="step-b"><p>上面還是 \(x+6\)，下面換成 \(x^3\)：</p>\[\int_0^2(x+6-x^3)\,dx=\Bigl[\tfrac{x^2}{2}+6x-\tfrac{x^4}{4}\Bigr]_0^2\]<p>代 2：</p>\[\tfrac42+12-\tfrac{16}{4}=2+12-4=10\]<p>代 0 是 0，所以右塊的<wbr>面積<wbr>是 10。</p></div></li><li class="step" id="s7"><h3><span class="i">7</span><span>兩塊<wbr>加起來</span></h3><div class="step-b">\[A=12+10=22\]<p>面積的<wbr>單位<wbr>寫 square units（平方單位）。</p></div></li></ol></div>
+<aside class="s trap"><div class="leaf"><h3>容易錯的地方</h3><ul class="traps"><li>從 \(-4\) 到 \(2\) 只寫<wbr>一個<wbr>積分。下面的線不是同一條，一定<wbr>要切開。</li><li>\((x+6)-(-\tfrac12x)\) 寫成 \(x+6-\tfrac12x\)。減負的<wbr>要變加。</li><li>代 \(-4\) 的時候弄錯：\(\tfrac34\cdot16=12\)，\(6\cdot(-4)=-24\)，所以<wbr>括號裡是 \(-12\)，前面<wbr>再減，變成 \(+12\)。</li></ul></div></aside>
+</div></section>
+<section id="write" class="ans"><div class="ans-h"><h2>考卷上這樣寫</h2><button type="button" class="notes-btn" data-notes="#exam8" aria-pressed="false"><span class="a">抽掉描圖紙</span><span class="b">蓋回描圖紙</span></button></div>
+<p class="ans-say">白紙上<wbr>是要寫的，紅字<wbr>是說明，寫在<wbr>描圖紙上。抽掉它，自己<wbr>寫一次。</p>
+<div class="exam" id="exam8" lang="en"><div class="line"><div class="write">Left intersection: \(\;x+6=-\tfrac12x\;\Rightarrow\;x=-4\).</div><small class="note" lang="zh-Hant">上下限<wbr>是自己<wbr>算出<wbr>來的，要寫過程。</small></div><div class="line"><div class="write">Right intersection: \(\;x+6=x^3\;\Rightarrow\;x^3-x-6=0\;\Rightarrow\;x=2\).</div><small class="note" lang="zh-Hant">試代 \(x=2\) 成立。</small></div><div class="line"><div class="write">The lower boundary changes where \(-\tfrac12x=x^3\), that is, at \(x=0\).</div><small class="note" lang="zh-Hant">交代<wbr>為什麼<wbr>切在 0。</small></div><div class="line"><div class="write">\[A=\int_{-4}^0\Bigl[(x+6)-\bigl(-\tfrac12x\bigr)\Bigr]dx+\int_0^2\bigl[(x+6)-x^3\bigr]dx\]</div><small class="note" lang="zh-Hant">這行是整題的<wbr>重點：切成<wbr>兩塊，各自上減下。</small></div><div class="line"><div class="write">\[=\Bigl[\tfrac34x^2+6x\Bigr]_{-4}^0+\Bigl[\tfrac12x^2+6x-\tfrac14x^4\Bigr]_0^2\]</div></div><div class="line final"><div class="write">\[=12+10=22\ \text{square units}\]</div></div><i class="film"></i></div></section>
+<section id="check" class="t"><h2>怎麼確定自己對了</h2><div class="check"><p>左塊其實是<wbr>一個<wbr>三角形，可以<wbr>用小學的<wbr>公式檢查。\(x=0\) 那條直邊從高度 0 到 6，長度<wbr>是 6。另一個角在 \(x=-4\)，離直邊的<wbr>距離<wbr>是 4。</p>
+\[\tfrac12\times6\times4=12\]
+<p>和積分<wbr>算出<wbr>來的 12 一樣。</p></div></section>
+<section id="quiz" class="test"><h2>換你試試看</h2><div class="quiz" data-quiz="2"><p class="q">什麼時候<wbr>要把積分<wbr>切成兩段？</p><div class="ops"><button type="button" data-i="0">經過 \(x=0\) 的時候</button><button type="button" data-i="1">有三條線的時候</button><button type="button" data-i="2">上面<wbr>或下面<wbr>換成<wbr>另一條線的時候</button></div><p class="why">關鍵<wbr>是「頭」或「腳」有沒有<wbr>換線。這一題剛好在 \(x=0\) 換，不是<wbr>因為 0 這個<wbr>數字特別。</p></div><div class="quiz" data-quiz="0"><p class="q">上面是 \(y=2\)，下面是 \(y=x-3\)。在 \(x=1\) 的<wbr>地方，直條<wbr>有多高？</p><div class="ops"><button type="button" data-i="0">4</button><button type="button" data-i="1">0</button><button type="button" data-i="2">−4</button></div><p class="why">下面是 \(1-3=-2\)，高度是 \(2-(-2)=4\)。高度<wbr>不會<wbr>是負的。</p></div></section>
+<div class="t end"><button type="button" class="lamp" data-lamp="6.6-8" aria-pressed="false"><i class="chip" style="--n:5"></i><span class="a">這題我會寫了，替這一層上色</span><span class="b">第 5 層塗好了</span></button><a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">已塗 <b class="num" data-lit>0</b>／15 層</span></a></div>
+<nav class="turn" aria-label="上一頁與下一頁"><a class="prev" href="6-5-47.html"><small>上一頁 <b>6.5 第 47 題</b></small><span>第二年<wbr>累積的投資</span></a><a class="next" href="6-6-42.html"><small>下一頁 <b>6.6 第 42 題</b></small><span>直線和曲線<wbr>圍出的區域</span></a></nav><footer class="foot"><p>題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p></footer></main>
+<nav class="ridge" aria-label="十五題">
+<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>
+<div class="ridge-box" id="ridge-box">
+<div class="ridge-top"><a href="index.html">回紙山</a><span class="more"><a href="basics.html">從頭講起</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></span><button type="button" class="ridge-shut">關上</button></div>
+<ol class="rows"><li class="row first lab" data-row="6.2-48" style="--n:1;--x:0"><a href="6-2-48.html" data-lamp-of="6.2-48"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 48 題</b><span>分子分母<wbr>都有根號</span></span></a></li><li class="row" data-row="6.2-58" style="--n:2;--x:0.15"><a href="6-2-58.html" data-lamp-of="6.2-58"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 58 題</b><span>從價格的變化率<wbr>找需求函數</span></span></a></li><li class="row first lab" data-row="6.5-34" style="--n:3;--x:0.25"><a href="6-5-34.html" data-lamp-of="6.5-34"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 34 題</b><span>曲線底下的<wbr>面積</span></span></a></li><li class="row" data-row="6.5-47" style="--n:4;--x:0.335"><a href="6-5-47.html" data-lamp-of="6.5-47"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 47 題</b><span>第二年<wbr>累積的投資</span></span></a></li><li class="row first lab here mine" data-row="6.6-8" style="--n:5;--x:0.415"><a href="6-6-8.html" aria-current="page" data-lamp-of="6.6-8"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 8 題</b><span>三條線圍出的<wbr>塗色區域</span></span></a></li><li class="row mine" data-row="6.6-42" style="--n:6;--x:0.485"><a href="6-6-42.html" data-lamp-of="6.6-42"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 42 題</b><span>直線和曲線<wbr>圍出的區域</span></span></a></li><li class="row first lab" data-row="6.7-10" style="--n:7;--x:0.55"><a href="6-7-10.html" data-lamp-of="6.7-10"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 10 題</b><span>輪胎市場的<wbr>兩種剩餘</span></span></a></li><li class="row" data-row="6.7-29" style="--n:8;--x:0.61"><a href="6-7-29.html" data-lamp-of="6.7-29"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 29 題</b><span>算 Gini Index</span></span></a></li><li class="row first lab" data-row="7.1-26" style="--n:9;--x:0.67"><a href="7-1-26.html" data-lamp-of="7.1-26"><span class="sec">7.1</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 26 題</b><span>先代換，再分部</span></span></a></li><li class="row first lab" data-row="7.4-43" style="--n:10;--x:0.725"><a href="7-4-43.html" data-lamp-of="7.4-43"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 43 題</b><span>左半邊<wbr>停不下來</span></span></a></li><li class="row" data-row="7.4-44" style="--n:11;--x:0.775"><a href="7-4-44.html" data-lamp-of="7.4-44"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 44 題</b><span>兩半都停得下來，<wbr>才能抵消</span></span></a></li><li class="row first lab" data-row="8.3-25" style="--n:12;--x:0.83"><a href="8-3-25.html" data-lamp-of="8.3-25"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 25 題</b><span>兩種肉<wbr>各賣多少錢</span></span></a></li><li class="row" data-row="8.3-35" style="--n:13;--x:0.885"><a href="8-3-35.html" data-lamp-of="8.3-35"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 35 題</b><span>最省材料的<wbr>隔板盒子</span></span></a></li><li class="row first lab" data-row="8.5-18" style="--n:14;--x:0.94"><a href="8-5-18.html" data-lamp-of="8.5-18"><span class="sec">8.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 18 題</b><span>每天剛好<wbr>印 400 本</span></span></a></li><li class="row first lab" data-row="8.6-45" style="--n:15;--x:1"><a href="8-6-45.html" data-lamp-of="8.6-45"><span class="sec">8.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 45 題</b><span>三角形上的<wbr>平均值</span></span></a></li></ol>
+<div class="here-nav" data-spy aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></div>
+</div></nav>
+</body>
+</html>

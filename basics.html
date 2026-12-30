@@ -3,98 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>從頭講起｜微積大典</title>
-<meta name="description" content="次方、e 和 ln、導數、積分、極限，後面 15 題會用到的基本觀念。">
-<meta name="theme-color" content="#651712">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>從頭講起｜微積分期末考 15 題</title>
+<meta name="description" content="函數、次方、e 和 ln、微分、積分、極限，從最基本的開始，一課一課慢慢講。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Antique&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=%E5%BE%AE%E7%A9%8D%E5%A4%A7%E5%85%B8%E5%BE%9E%E9%A0%AD%E8%AC%9B%E8%B5%B7%E4%BB%A3%E6%8F%9B%E5%88%86%E5%AE%9A%E5%85%A9%E7%B7%9A%E4%B9%8B%E9%96%93%E7%B6%93%E6%BF%9F%E6%87%89%E7%94%A8%E9%83%A8%E7%91%95%E6%A5%B5%E5%B0%8F%E6%8B%89%E6%B0%8F%E4%B9%98%E6%95%B8%E4%BA%8C%E9%87%8D%E8%80%83%E5%89%8D%E4%B8%80%E9%A0%81%E6%8A%BD%E4%B8%83%E9%A1%8C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
 <script defer src="assets/fig.js"></script>
 <script defer src="assets/figs.js"></script>
-<script defer src="assets/site.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers-m.js"></script>
+<script defer src="assets/ridge.js"></script>
 </head>
-<body class="pillars p-basics">
-<a class="skip" href="#main">跳到內容</a>
-<div class="eave" aria-hidden="true"></div>
-<header class="beam"><div class="beam-in">
-<a class="home-link" href="index.html">微積大典</a>
-<nav aria-label="章節"><a class="zh" href="basics.html" aria-current="page">從頭講起</a><span class="gap"></span><a href="6-2.html" title="代換積分法">6.2</a><a href="6-5.html" title="定積分的代換">6.5</a><a href="6-6.html" title="兩條曲線之間的面積">6.6</a><a href="6-7.html" title="積分在經濟上的應用">6.7</a><span class="gap"></span><a href="7-1.html" title="分部積分法">7.1</a><a href="7-4.html" title="瑕積分">7.4</a><span class="gap"></span><a href="8-3.html" title="兩個變數的極大與極小">8.3</a><a href="8-5.html" title="拉格朗日乘數法">8.5</a><a href="8-6.html" title="二重積分">8.6</a><span class="gap"></span><a class="zh" href="sheet.html">考前一頁</a><a class="zh" href="exam.html">抽七題</a></nav>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">目錄</button>
-</div></header>
-<div class="toc-panel" id="toc"><div class="toc-sheet" role="dialog" aria-label="目錄"><div class="toc-top"><span>微積大典</span><button type="button">關上</button></div><div class="toc-cols"><a href="index.html">首頁</a><a href="basics.html" aria-current="page">從頭講起</a><a href="6-2.html"><b>6.2</b>代換積分</a><a href="6-5.html"><b>6.5</b>定積分</a><a href="6-6.html"><b>6.6</b>兩線之間</a><a href="6-7.html"><b>6.7</b>經濟應用</a><a href="7-1.html"><b>7.1</b>分部積分</a><a href="7-4.html"><b>7.4</b>瑕積分</a><a href="8-3.html"><b>8.3</b>極大極小</a><a href="8-5.html"><b>8.5</b>拉氏乘數</a><a href="8-6.html"><b>8.6</b>二重積分</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></div></div></div>
-<div class="head"><div><p class="where" lang="en">Basics</p><h1>先把工具備好</h1><p class="en" lang="en">What you need before the 15 problems</p><p class="lead">這一頁只放後面 15 題真的會用到的東西。每一段都看得懂，就可以直接去看題目；哪一段卡住，就先停在那一段。</p></div><div class="plaque" aria-hidden="true"><span>從頭講起</span></div></div>
-<main class="book" id="main"><nav class="heart" aria-label="本頁段落"><span class="cap" aria-hidden="true"></span><a href="#c1">函數</a><a href="#c2">次方</a><a href="#c3">e 和 ln</a><a href="#c4">導數</a><a href="#c5">反導數</a><a href="#c6">定積分</a><a href="#c7">極限</a><a href="#c8">考題英文</a><span class="cap end" aria-hidden="true"></span></nav><article class="leaf"><div class="frame"><div class="frame-in"><section class="sec" id="c1"><h2>函數：放進去一個數，出來一個數</h2>
-<p>\(f(x)=x^2+1\) 是一台機器。放進去 3，它先平方再加 1，出來就是 \(f(3)=10\)。</p>
-<p>\(x\) 只是「放進去的那個數」的代號，換個字母，機器還是同一台：\(f(t)=t^2+1\) 做的事情一模一樣。後面的代換積分會一直換字母，原因就在這裡。</p>
-<p>有三件事機器不能做，題目常常靠這三件事決定範圍：</p>
-<ul><li>分母不能是 0。</li><li>根號裡面不能是負的。所以看到 \(\sqrt{x+1}\)，就知道 \(x\ge -1\)。</li><li>\(\ln\) 裡面一定要是正的。</li></ul></section><section class="sec" id="c2"><h2>根號和分母，都可以寫成次方</h2>
-<p>積分的公式只認得「\(x\) 的幾次方」，所以看到根號、看到分母，第一件事就是改寫。</p>
+<body class="p-basics">
+<header class="bar"><a class="back" href="index.html">回紙山</a></header>
+<main class="page">
+<div class="top"><h1>先把<wbr>工具備好</h1><p class="lead">十五題都會<wbr>用到的<wbr>基本<wbr>工具，一課只講<wbr>一件事。每一題的頁面裡<wbr>還會<wbr>再教一次，所以<wbr>這裡<wbr>不用<wbr>一口氣<wbr>看完，想先去<wbr>看題目<wbr>也可以。</p><nav class="jump" aria-label="這一頁"><a href="#c1">函數</a><a href="#c3">次方</a><a href="#c5">e 和 ln</a><a href="#c6">微分</a><a href="#c8">連鎖律</a><a href="#c10">積分</a><a href="#c12">定積分</a><a href="#c14">極限</a><a href="#c15">考題英文</a></nav></div>
+<a class="where" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt=""></span></a>
+<div class="t"><ol class="lessons"><li class="les" id="c1"><h2 class="les-t"><span class="i">第 1 課</span><span>函數：放進去一個數，出來<wbr>一個數</span></h2><div class="les-b">
+<p>把函數<wbr>想成一台機器。\(f(x)=x^2+1\) 這台機器<wbr>做的<wbr>事情是：先平方，再加 1。</p>
+<div class="tbl"><table><tr><th>放進去</th><th>怎麼算</th><th>出來</th></tr>
+<tr><td>\(0\)</td><td>\(0^2+1\)</td><td>\(1\)</td></tr>
+<tr><td>\(3\)</td><td>\(3^2+1\)</td><td>\(10\)</td></tr>
+<tr><td>\(-3\)</td><td>\((-3)^2+1\)</td><td>\(10\)</td></tr></table></div>
+<p>所以 \(f(3)=10\) 就是「放進去 3，出來 10」。</p>
+<p>\(x\) 只是「放進去的<wbr>那個數」的<wbr>代號。換一個<wbr>字母，還是<wbr>同一台機器：\(f(t)=t^2+1\) 做的<wbr>事情<wbr>一模一樣。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(f(-2)\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\((-2)^2+1=4+1=5\)。負的<wbr>平方<wbr>會變成正的。</div></details></div></li><li class="les" id="c2"><h2 class="les-t"><span class="i">第 2 課</span><span>有三件事，機器<wbr>不能做</span></h2><div class="les-b">
+<ul><li>分母<wbr>不能<wbr>是 0。</li><li>根號裡面<wbr>不能<wbr>是負的。</li><li>\(\ln\) 裡面<wbr>一定<wbr>要是正的。（\(\ln\) 是什麼，等一下<wbr>就會講。）</li></ul>
+<p>題目<wbr>常常靠這三件事決定 \(x\) 的<wbr>範圍。例如看到 \(\sqrt{x+1}\)，裡面<wbr>不能<wbr>是負的，所以：</p>
+\[x+1\ge0\quad\Rightarrow\quad x\ge-1\]
+<p>\(\ge\) 的<wbr>意思<wbr>是「大於<wbr>或等於」，\(\Rightarrow\) 的<wbr>意思<wbr>是「所以」。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\dfrac{1}{x-2}\) 裡面的 \(x\) 不能<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">不能<wbr>是 2。因為 \(2-2=0\)，分母<wbr>會變成 0。</div></details></div></li><li class="les" id="c3"><h2 class="les-t"><span class="i">第 3 課</span><span>根號和分母，都可以<wbr>寫成次方</span></h2><div class="les-b">
+<p>\(x^3\) 就是 \(x\cdot x\cdot x\)，右上角的小數字叫<strong>次方</strong>。</p>
+<p>微分<wbr>和積分的<wbr>公式<wbr>只認得「\(x\) 的<wbr>幾次方」。所以<wbr>看到根號、看到<wbr>分母，第一件事<wbr>就是<wbr>改寫成次方：</p>
 <div class="tbl"><table><tr><th>原來的樣子</th><th>改寫成次方</th><th>怎麼想</th></tr>
 <tr><td>\(\sqrt{x}\)</td><td>\(x^{1/2}\)</td><td>開根號就是 ½ 次方</td></tr>
-<tr><td>\(\dfrac1x\)</td><td>\(x^{-1}\)</td><td>放在分母，次方就變負的</td></tr>
-<tr><td>\(\dfrac{1}{\sqrt{x}}\)</td><td>\(x^{-1/2}\)</td><td>兩件事一起做</td></tr>
-<tr><td>\(\dfrac{1}{(16+x^2)^{3/2}}\)</td><td>\((16+x^2)^{-3/2}\)</td><td>整坨當成一個東西</td></tr></table></div>
-<p>相乘的時候次方相加，次方再次方的時候相乘：\(x^a\cdot x^b=x^{a+b}\)，\((x^a)^b=x^{ab}\)。</p>
-<p>算 \(\tfrac32\) 次方，先開根號再三次方最快：\(4^{3/2}=(\sqrt4)^3=8\)，\(3^{3/2}=3\sqrt3\approx5.196\)。</p></section><section class="sec" id="c3"><h2>e 和 ln 互相抵消</h2>
-<p>\(e\approx2.718\)，是一個固定的數。\(\ln x\) 問的是：<span class="dot">e 的幾次方會等於 x？</span>所以</p>
-\[\ln 1=0,\qquad \ln e=1,\qquad \ln(e^x)=x,\qquad e^{\ln x}=x\]
-<p>\(e^{-x}\) 就是 \(\dfrac{1}{e^x}\)。\(x\) 很大的時候它幾乎是 0；\(x\) 往負的方向走很遠，它會變得非常大。這兩句話是瑕積分那一節的關鍵。</p>
-<p>\(\ln\) 可以把相乘拆成相加、把次方搬到前面：\(\ln(ab)=\ln a+\ln b\)，\(\ln(a^k)=k\ln a\)。</p>
-<p class="zhu"><b>小心：</b>\(\ln(2^2)=2\ln2\)，但是 \((\ln2)^2\) 是「先算 ln 2，再平方」，不能改寫成 \(2\ln 2\)。第三題的答案就有 \((\ln2)^2\)。</p></section><section class="sec" id="c4"><h2>導數：這一刻變化有多快</h2>
-<p>導數就是切線的斜率。斜率是正的，往右走是上坡；是負的，往右走是下坡；等於 0，那裡是平的。</p>
+<tr><td>\(\dfrac1x\)</td><td>\(x^{-1}\)</td><td>在分母，次方就變成負的</td></tr>
+<tr><td>\(\dfrac{1}{\sqrt{x}}\)</td><td>\(x^{-1/2}\)</td><td>上面<wbr>兩件事<wbr>一起做</td></tr></table></div>
+<p>為什麼根號是 ½ 次方？因為<strong>相乘的時候，次方要相加</strong>：</p>
+\[x^{1/2}\cdot x^{1/2}=x^{\frac12+\frac12}=x\]
+<p>自己<wbr>乘自己<wbr>剛好等於 \(x\)，這不就是 \(\sqrt x\) 嗎？</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\dfrac{1}{x^2}\) 寫成次方是什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(x^{-2}\)。在分母，次方就變成負的。</div></details></div></li><li class="les" id="c4"><h2 class="les-t"><span class="i">第 4 課</span><span>分數次方，先開根號再算</span></h2><div class="les-b">
+<p>\(\frac32\) 次方可以<wbr>拆成兩件事：下面的 2 是開根號，上面的 3 是三次方。先開根號，數字<wbr>會變小，比較好算：</p>
+\[4^{3/2}=(\sqrt4)^3=2^3=8\]
+<p>次方是負的，就再翻到<wbr>分母去：</p>
+\[4^{-1/2}=\frac{1}{4^{1/2}}=\frac{1}{\sqrt4}=\frac12\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(9^{3/2}\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(\sqrt9=3\)，\(3^3=27\)。</div></details></div></li><li class="les" id="c5"><h2 class="les-t"><span class="i">第 5 課</span><span>e 是一個數，ln 是在問次方</span></h2><div class="les-b">
+<p>\(e\) 是一個<wbr>固定的數，大約 2.718，就像 \(\pi\) 大約是 3.14。</p>
+<p>\(\ln x\) 問的是：<span class="dot">\(e\) 的<wbr>幾次方會等於 \(x\)？</span></p>
+<div class="tbl"><table><tr><th>式子</th><th>值</th><th>為什麼</th></tr>
+<tr><td>\(\ln1\)</td><td>\(0\)</td><td>\(e^0=1\)</td></tr>
+<tr><td>\(\ln e\)</td><td>\(1\)</td><td>\(e^1=e\)</td></tr>
+<tr><td>\(\ln2\)</td><td>約 \(0.693\)</td><td>\(e^{0.693}\approx2\)</td></tr></table></div>
+<p>所以 \(e\) 和 \(\ln\) 碰在一起，會互相抵消：</p>
+\[\ln(e^x)=x,\qquad e^{\ln x}=x\]
+<p class="zhu">\((\ln2)^2\) 是「先算出 \(\ln2\)，再平方」，不能<wbr>把 2 搬到<wbr>前面變成 \(2\ln2\)。可以<wbr>搬的是 \(\ln(2^2)=2\ln2\)，平方<wbr>在裡面。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\ln(e^5)\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(e\) 的<wbr>幾次方會等於 \(e^5\)？5 次方，所以<wbr>是 5。</div></details></div></li><li class="les" id="c6"><h2 class="les-t"><span class="i">第 6 課</span><span>微分：這一刻<wbr>變化有多快</span></h2><div class="les-b">
+<p>在一條<wbr>曲線上<wbr>往右走，會上坡，也會下坡。<strong>微分</strong>就是<wbr>在問：站在<wbr>這一點，坡有多陡？這個<wbr>數字叫<strong>斜率</strong>。</p>
 <figure class="fig" data-fig="slope"></figure>
-<p>後面只需要這幾條微分公式：</p>
-<div class="tbl"><table><tr><th>函數</th><th>微分之後</th></tr>
-<tr><td>\(x^n\)</td><td>\(n\,x^{n-1}\)</td></tr><tr><td>\(\sqrt x\)</td><td>\(\dfrac{1}{2\sqrt x}\)</td></tr><tr><td>\(e^x\)</td><td>\(e^x\)（自己）</td></tr><tr><td>\(\ln x\)</td><td>\(\dfrac1x\)</td></tr><tr><td>常數</td><td>\(0\)</td></tr></table></div>
-<h3>裡面還有一層的時候：連鎖律</h3>
-<p>先微分外面、裡面照抄，最後<span class="dot">再乘上裡面的微分</span>。</p>
-\[\frac{d}{dx}\,e^{-x^2}=e^{-x^2}\cdot(-2x)\qquad\qquad \frac{d}{dx}\ln(1+e^{-x})=\frac{-e^{-x}}{1+e^{-x}}\]
-<h3>dy = f′(x) dx 在說什麼</h3>
-<p>\(dx\) 是 \(x\) 走的一小步，\(dy\) 是 \(y\) 跟著走的一小步。斜率是幾倍，\(y\) 就走幾倍遠，所以「\(y\) 的一小步 = 斜率 × \(x\) 的一小步」。代換積分每一題都會用到這句話。</p></section><section class="sec" id="c5"><h2>不定積分：把微分倒著做</h2>
-<p>\(\displaystyle\int f(x)\,dx\) 問的是：<span class="dot">哪個函數微分之後會變成 f？</span>找到的那個函數叫反導數，寫成 \(F(x)+C\)。</p>
-<div class="tbl"><table><tr><th>要積分的</th><th>答案</th><th>微分回去檢查</th></tr>
-<tr><td>\(x^n\)（\(n\ne-1\)）</td><td>\(\dfrac{x^{n+1}}{n+1}+C\)</td><td>次方先加 1，再除以新的次方</td></tr>
-<tr><td>\(\dfrac1x\)</td><td>\(\ln|x|+C\)</td><td>\(x\) 可能是負的，所以要加絕對值</td></tr>
-<tr><td>\(e^x\)</td><td>\(e^x+C\)</td><td>微分還是自己</td></tr>
-<tr><td>\(e^{-x}\)</td><td>\(-e^{-x}+C\)</td><td>微分會多一個負號，所以前面先放負號抵掉</td></tr></table></div>
-<p>為什麼要加 \(C\)？因為常數微分之後是 0，消失了。\(x^2\)、\(x^2+5\)、\(x^2-100\) 微分都是 \(2x\)，光看 \(2x\) 沒辦法知道原來加了多少，所以寫 \(+C\) 表示「還差一個不知道的常數」。</p>
-<div class="eg"><b>次方是負的、又是分數的時候</b>
-<p>\[\int u^{-3/2}\,du=\frac{u^{-3/2+1}}{-3/2+1}+C=\frac{u^{-1/2}}{-1/2}+C=-2u^{-1/2}+C\]</p>
-<p>除以 \(-\tfrac12\) 就是乘以 \(-2\)。第二題會用到這一條。</p></div></section><section class="sec" id="c6"><h2>定積分：把很多細長條的面積加起來</h2>
-<p>\(\displaystyle\int_a^b f(x)\,dx\) 可以照字面讀：那個拉長的 S 是「加起來」，\(f(x)\) 是長條的高，\(dx\) 是長條的寬，\(a\) 和 \(b\) 是從哪裡加到哪裡。</p>
+<ul><li>斜率<wbr>是正的，往右<wbr>走是上坡。</li><li>斜率<wbr>是負的，往右<wbr>走是下坡。</li><li>斜率<wbr>是 0，那裡<wbr>是平的。</li></ul>
+<p>\(f(x)\) 微分之後，寫成 \(f'(x)\)，那一撇就是「微分」的<wbr>意思。也有人寫成 \(\dfrac{df}{dx}\)，是同一件事。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">走到<wbr>最高點的時候，斜率<wbr>是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">是 0，因為<wbr>那裡<wbr>是平的。第八章<wbr>找最大、最小，就是靠這件事。</div></details></div></li><li class="les" id="c7"><h2 class="les-t"><span class="i">第 7 課</span><span>微分的<wbr>公式，用到的<wbr>只有這幾條</span></h2><div class="les-b">
+<div class="tbl"><table><tr><th>原來</th><th>微分之後</th><th>怎麼想</th></tr>
+<tr><td>\(x^3\)</td><td>\(3x^2\)</td><td>次方搬到<wbr>前面，次方再減 1</td></tr>
+<tr><td>\(7x\)</td><td>\(7\)</td><td>斜率<wbr>一直是 7</td></tr>
+<tr><td>\(5\)</td><td>\(0\)</td><td>常數<wbr>不會變，沒有變化</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>還是自己</td></tr>
+<tr><td>\(\ln x\)</td><td>\(\dfrac1x\)</td><td>這條要背</td></tr></table></div>
+<p>好幾項<wbr>加在一起，就一項一項分開做。前面<wbr>有數字，就帶著<wbr>一起乘：</p>
+\[5x^3+7x-2\ \xrightarrow{\text{微分}}\ 5\cdot3x^2+7-0=15x^2+7\]
+<p>根號也是<wbr>用第一條，先寫成次方。\(\sqrt x=x^{1/2}\)，次方搬到<wbr>前面，再減 1：</p>
+\[x^{1/2}\ \xrightarrow{\text{微分}}\ \tfrac12x^{-1/2}=\frac{1}{2\sqrt x}\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x^4-3x\) 微分之後<wbr>是什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(4x^3-3\)。</div></details></div></li><li class="les" id="c8"><h2 class="les-t"><span class="i">第 8 課</span><span>一層包一層，就多乘一次</span></h2><div class="les-b">
+<p>\((x^2+1)^3\) 有兩層。外面<wbr>那層是「三次方」，裡面<wbr>那層是 \(x^2+1\)。微分的時候分兩步：</p>
+<ol><li>先微分<wbr>外面，裡面照抄：\(3(x^2+1)^2\)。</li><li>再乘上<wbr>裡面的微分：\(2x\)。</li></ol>
+\[(x^2+1)^3\ \xrightarrow{\text{微分}}\ 3(x^2+1)^2\cdot2x\]
+<p>這叫<strong>連鎖律</strong>。後面<wbr>會用到<wbr>這兩個：</p>
+\[e^{-x^2}\ \xrightarrow{\text{微分}}\ e^{-x^2}\cdot(-2x)\]
+\[\ln(1+e^{-x})\ \xrightarrow{\text{微分}}\ \frac{1}{1+e^{-x}}\cdot(-e^{-x})\]
+<p class="zhu">最常見的錯，就是<wbr>忘了<wbr>乘上<wbr>裡面的微分。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(e^{3x}\) 微分之後<wbr>是什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">外面還是 \(e^{3x}\)，裡面 \(3x\) 的<wbr>微分<wbr>是 3，所以是 \(3e^{3x}\)。</div></details></div></li><li class="les" id="c9"><h2 class="les-t"><span class="i">第 9 課</span><span>dx 和 du，都是「走一小步」</span></h2><div class="les-b">
+<p>\(dx\) 是 \(x\) 走的<wbr>一小步。假設 \(u=x^2+1\)，\(x\) 動了，\(u\) 也會<wbr>跟著動，\(u\) 走的<wbr>那一小步就叫 \(du\)。</p>
+<p>\(u\) 走多遠？斜率<wbr>是幾倍，就走<wbr>幾倍遠。\(x^2+1\) 的<wbr>微分是 \(2x\)，所以：</p>
+\[du=2x\,dx\]
+<p>拖拖看，\(x\) 走一樣大的<wbr>一小步，\(u\) 有時候<wbr>走得少，有時候<wbr>走得多：</p>
+<figure class="fig" data-fig="ruler"></figure>
+<p>寫法<wbr>只有<wbr>一句話：<strong>把 \(u\) 微分，後面加上 \(dx\)。</strong>代換積分<wbr>每一題都會用到。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(u=x^3\)，\(du\) 是什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(du=3x^2\,dx\)。</div></details></div></li><li class="les" id="c10"><h2 class="les-t"><span class="i">第 10 課</span><span>積分：把微分<wbr>倒著做</span></h2><div class="les-b">
+<p>\(\int\) 是積分符號。\(\displaystyle\int f(x)\,dx\) 問的是：<span class="dot">哪一個<wbr>函數，微分之後<wbr>會變成 \(f\)？</span></p>
+<p>例如 \(\displaystyle\int2x\,dx\)。誰微分<wbr>會變成 \(2x\)？\(x^2\) 可以。可是 \(x^2+5\) 也可以，\(x^2-100\) 也可以，因為<wbr>常數<wbr>微分之後<wbr>都是 0，不見了。</p>
+<p>光看 \(2x\)，沒辦法<wbr>知道<wbr>原來<wbr>加了<wbr>多少，所以<wbr>寫一個 \(C\)，意思<wbr>是「還差一個<wbr>不知道的常數」：</p>
+\[\int2x\,dx=x^2+C\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\displaystyle\int3x^2\,dx\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(x^3\) 微分是 \(3x^2\)，所以是 \(x^3+C\)。</div></details></div></li><li class="les" id="c11"><h2 class="les-t"><span class="i">第 11 課</span><span>積分的<wbr>公式，也只有這幾條</span></h2><div class="les-b">
+<p>微分<wbr>是「次方搬到<wbr>前面，再減 1」。倒過來就是<strong>「次方先加 1，再除以<wbr>新的次方」</strong>：</p>
+<div class="tbl"><table><tr><th>原來</th><th>積分之後</th><th>怎麼想</th></tr>
+<tr><td>\(x^4\)</td><td>\(\dfrac{x^5}{5}+C\)</td><td>4 加 1 是 5，再除以 5</td></tr>
+<tr><td>\(\dfrac1x\)</td><td>\(\ln|x|+C\)</td><td>\(x\) 可能是負的，所以<wbr>加絕對值</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x+C\)</td><td>還是自己</td></tr>
+<tr><td>\(e^{-x}\)</td><td>\(-e^{-x}+C\)</td><td>微分<wbr>會多一個負號，先放一個負號抵掉</td></tr></table></div>
+<p>次方是負的<wbr>分數，做法<wbr>完全<wbr>一樣，只是<wbr>要慢慢算。例如 \(u^{-3/2}\)：</p>
+<ol><li>次方加 1：\(-\frac32+1=-\frac12\)。</li><li>除以<wbr>新的次方：除以 \(-\frac12\)，就是乘以 \(-2\)。</li></ol>
+\[\int u^{-3/2}\,du=-2u^{-1/2}+C\]<details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\displaystyle\int x^2\,dx\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">2 加 1 是 3，再除以 3，所以是 \(\dfrac{x^3}{3}+C\)。</div></details></div></li><li class="les" id="c12"><h2 class="les-t"><span class="i">第 12 課</span><span>定積分：面積<wbr>一條一條<wbr>加起來</span></h2><div class="les-b">
+<p>\(\displaystyle\int_a^bf(x)\,dx\) 多了<wbr>上下<wbr>兩個小數字，意思是<strong>從 \(a\) 加到 \(b\)</strong>。加的是<wbr>曲線<wbr>底下的<wbr>細長條：\(f(x)\) 是長條的高，\(dx\) 是長條的寬。</p>
 <figure class="fig" data-fig="riemann"></figure>
-<p>長條有幾千幾萬條，不可能一條一條加。微積分基本定理告訴我們，找到反導數 \(F\)，把兩頭的值相減就好：</p>
-\[\int_a^b f(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a)\]
-<figure class="fig" data-fig="ftc"></figure>
-<div class="eg"><b>例子</b><p>\[\int_0^2x^2\,dx=\Bigl[\tfrac{x^3}{3}\Bigr]_0^2=\tfrac83-0=\tfrac83\]</p><p>上面用長條加出來的數字也是越來越靠近 2.667。</p></div>
-<h3>給你「變化速度」，積分就是「總共變了多少」</h3>
-<p>時速乘時間是距離。速度一直在變的時候，把每一小段時間的「速度 × 時間」加起來，就是積分。所以題目給 rate（變化率）、問總共累積多少，就是要你積分。</p>
-<p class="zhu"><b>注意正負：</b>曲線在 \(x\) 軸下面的時候，高度是負的，那一塊積分出來也是負的。題目問「面積」的時候，要先確認函數在上面還是下面。</p></section><section class="sec" id="c7"><h2>極限：一直走下去，最後停在哪裡</h2>
-<p>\(\displaystyle\lim_{b\to\infty}\) 的意思是「讓 \(b\) 一直變大，看後面的式子會靠近哪個數」。瑕積分會用到這幾個：</p>
-<div class="tbl"><table><tr><th>式子</th><th>結果</th><th>白話</th></tr>
-<tr><td>\(\displaystyle\lim_{b\to\infty}\frac1b\)</td><td>\(0\)</td><td>分母越來越大，整個越來越小</td></tr>
-<tr><td>\(\displaystyle\lim_{b\to\infty}e^{-b}\)</td><td>\(0\)</td><td>分母是 \(e^b\)，縮小得更快</td></tr>
-<tr><td>\(\displaystyle\lim_{b\to\infty}\ln b\)</td><td>\(\infty\)</td><td>長得很慢，可是永遠不會停</td></tr>
+<p>不用<wbr>真的<wbr>一條一條加。找到<wbr>微分之後<wbr>會等於 \(f\) 的<wbr>那個函數 \(F\)，用上面的<wbr>數字<wbr>代進去，減掉<wbr>下面的<wbr>數字<wbr>代進去，就是面積：</p>
+\[\int_a^bf(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a)\]
+<div class="eg"><b>算一次：\(\displaystyle\int_0^2x^2\,dx\)</b>
+<p>\(x^2\) 積分是 \(\dfrac{x^3}{3}\)。代 2，減掉<wbr>代 0：</p>
+\[\Bigl[\frac{x^3}{3}\Bigr]_0^2=\frac83-0\approx2.67\]
+<p>和圖上<wbr>切很細的時候<wbr>加出來的一樣。</p></div>
+<p>為什麼<wbr>會剛好<wbr>相等？看這張圖，第一張圖塗了<wbr>多少<wbr>面積，第二張圖那條線就走到多高：</p>
+<figure class="fig" data-fig="ftc"></figure><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\displaystyle\int_0^32x\,dx\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(\Bigl[x^2\Bigr]_0^3=9-0=9\)。</div></details></div></li><li class="les" id="c13"><h2 class="les-t"><span class="i">第 13 課</span><span>給你速度，積分<wbr>就是<wbr>總共</span></h2><div class="les-b">
+<p>水龍頭<wbr>每分鐘流 3 公升，5 分鐘流了 \(3\times5=15\) 公升。速度<wbr>乘時間，就是總共。</p>
+<p>如果<wbr>速度<wbr>一直在變，就把<wbr>每一<wbr>小段<wbr>時間的「速度 × 時間」加起來，也就是<wbr>積分。所以<wbr>題目<wbr>給 rate（變化的<wbr>速度），問 total（總共），就是<wbr>要你積分。</p>
+<p class="zhu">曲線在 \(x\) 軸下面的時候，高度<wbr>是負的，那一塊<wbr>積分出來<wbr>也是負的。題目<wbr>問「面積」，要先看<wbr>函數<wbr>在上面<wbr>還是下面。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">題目<wbr>給「每年<wbr>增加<wbr>多少」，問「五年<wbr>一共<wbr>增加<wbr>多少」，要做什麼？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">把它從 0 積分到 5。</div></details></div></li><li class="les" id="c14"><h2 class="les-t"><span class="i">第 14 課</span><span>極限：一直<wbr>走下去，會停在<wbr>哪裡</span></h2><div class="les-b">
+<p>\(\infty\) 是「無限大」。\(\displaystyle\lim_{b\to\infty}\) 的<wbr>意思是：讓 \(b\) 一直<wbr>變大，看後面的式子會<strong>靠近<wbr>哪個數</strong>。</p>
+<p>例如 \(\dfrac1b\)。\(b\) 是 10 的時候<wbr>是 0.1，100 的時候<wbr>是 0.01，1000 的時候<wbr>是 0.001，越來越<wbr>靠近 0。所以：</p>
+\[\lim_{b\to\infty}\frac1b=0\]
+<div class="tbl"><table><tr><th>式子</th><th>結果</th><th>怎麼想</th></tr>
+<tr><td>\(\displaystyle\lim_{b\to\infty}e^{-b}\)</td><td>\(0\)</td><td>就是 \(\frac{1}{e^b}\)，分母<wbr>越來越大</td></tr>
+<tr><td>\(\displaystyle\lim_{b\to\infty}\ln b\)</td><td>\(\infty\)</td><td>長得<wbr>很慢，可是<wbr>永遠<wbr>不會停</td></tr>
 <tr><td>\(\displaystyle\lim_{a\to-\infty}e^{-a}\)</td><td>\(\infty\)</td><td>\(a=-100\) 的時候是 \(e^{100}\)</td></tr></table></div>
-<p class="zhu"><b>∞ 不是一個數，</b>它的意思是「沒有停下來」。所以不能寫 \(\infty-\infty=0\)，也不能拿它繼續做加減。</p></section><section class="sec" id="c8"><h2>考卷上的英文，看到就知道要做什麼</h2>
+<p class="zhu">\(\infty\) 不是<wbr>一個數，它的<wbr>意思<wbr>是「停不下來」。所以<wbr>不能拿它來加減。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(\displaystyle\lim_{b\to\infty}\Bigl(3+\frac1b\Bigr)\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(\dfrac1b\) 靠近 0，所以<wbr>整個<wbr>靠近 3。</div></details></div></li><li class="les" id="c15"><h2 class="les-t"><span class="i">第 15 課</span><span>考卷上的<wbr>英文，看到就知道要做什麼</span></h2><div class="les-b">
 <div class="tbl"><table><tr><th>題目寫</th><th>要你做的事</th></tr>
 <tr><td class="en">Find the indefinite integral</td><td>求不定積分，最後要加 \(C\)</td></tr>
-<tr><td class="en">Find the demand function</td><td>題目給的是價格的變化率，積分找回價格，再用已知條件算出 \(C\)</td></tr>
-<tr><td class="en">area of the region under the graph of f on [a, b]</td><td>曲線底下的面積，算 \(\int_a^b f(x)\,dx\)</td></tr>
-<tr><td class="en">completely enclosed by the graphs</td><td>兩條線完全圍住的那一塊，先找交點，再算「上減下」</td></tr>
-<tr><td class="en">equilibrium price</td><td>均衡價格，讓需求等於供給</td></tr>
+<tr><td class="en">Find the demand function</td><td>題目<wbr>給的是<wbr>價格的<wbr>變化率，積分<wbr>找回<wbr>價格，再用已知<wbr>條件算出 \(C\)</td></tr>
+<tr><td class="en">area of the region under the graph of f on [a, b]</td><td>曲線<wbr>底下的<wbr>面積，算 \(\int_a^b f(x)\,dx\)</td></tr>
+<tr><td class="en">completely enclosed</td><td>兩條線完全<wbr>圍住的<wbr>那一塊，先找<wbr>交點，再算「上減下」</td></tr>
+<tr><td class="en">equilibrium price</td><td>均衡價格，讓需求<wbr>等於供給</td></tr>
 <tr><td class="en">consumers’ / producers’ surplus</td><td>消費者剩餘／生產者剩餘</td></tr>
-<tr><td class="en">evaluate … if it is convergent</td><td>先判斷收斂還是發散，收斂才有答案</td></tr>
-<tr><td class="en">maximize / minimize</td><td>找最大／最小，微分等於 0</td></tr>
-<tr><td class="en">restricted to a total of exactly …</td><td>有限制條件，用拉格朗日乘數</td></tr>
-<tr><td class="en">average value over the region R</td><td>二重積分，最後除以區域面積</td></tr></table></div></section><nav class="turn" aria-label="上一頁與下一頁"><a href="index.html"><small>回到</small><span>首頁</span></a><a href="6-2.html"><small>下一頁</small><span>6.2 代換積分法</span></a></nav></div></div></article></main>
-<footer class="terrace"><div class="rail" aria-hidden="true"></div><div class="xumi" aria-hidden="true"></div>
-<div class="soil">題目出自 Tan, <span class="en"><i>Applied Calculus</i></span> 第 10 版，題幹為重新改寫，數字與問法相同。<br>數學式與字型需要連網才會正常顯示。</div></footer>
+<tr><td class="en">evaluate … whenever it is convergent</td><td>先判斷<wbr>收斂<wbr>還是<wbr>發散，收斂<wbr>才有答案</td></tr>
+<tr><td class="en">maximize / minimize</td><td>找最大／最小，微分<wbr>等於 0</td></tr>
+<tr><td class="en">restricted to a total of exactly …</td><td>總共<wbr>剛好<wbr>多少，用拉格朗日乘數</td></tr>
+<tr><td class="en">average value over the region R</td><td>二重積分，最後<wbr>除以<wbr>區域的面積</td></tr></table></div>
+<p>工具<wbr>都備好了。從第 1 題開始，每一題都會<wbr>再帶你慢慢<wbr>走一次。</p></div></li></ol></div>
+<nav class="turn" aria-label="上一頁與下一頁"><a class="prev" href="index.html"><small>上一頁</small><span>首頁</span></a><a class="next" href="6-2-48.html"><small>下一頁 <b>6.2 第 48 題</b></small><span>分子分母<wbr>都有根號</span></a></nav><footer class="foot"><p>題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p></footer></main>
+<nav class="ridge" aria-label="十五題">
+<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>
+<div class="ridge-box" id="ridge-box">
+<div class="ridge-top"><a href="index.html">回紙山</a><span class="more"><a href="basics.html" aria-current="page">從頭講起</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></span><button type="button" class="ridge-shut">關上</button></div>
+<ol class="rows"><li class="row first lab" data-row="6.2-48" style="--n:1;--x:0"><a href="6-2-48.html" data-lamp-of="6.2-48"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 48 題</b><span>分子分母<wbr>都有根號</span></span></a></li><li class="row" data-row="6.2-58" style="--n:2;--x:0.15"><a href="6-2-58.html" data-lamp-of="6.2-58"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 58 題</b><span>從價格的變化率<wbr>找需求函數</span></span></a></li><li class="row first lab" data-row="6.5-34" style="--n:3;--x:0.25"><a href="6-5-34.html" data-lamp-of="6.5-34"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 34 題</b><span>曲線底下的<wbr>面積</span></span></a></li><li class="row" data-row="6.5-47" style="--n:4;--x:0.335"><a href="6-5-47.html" data-lamp-of="6.5-47"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 47 題</b><span>第二年<wbr>累積的投資</span></span></a></li><li class="row first lab" data-row="6.6-8" style="--n:5;--x:0.415"><a href="6-6-8.html" data-lamp-of="6.6-8"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 8 題</b><span>三條線圍出的<wbr>塗色區域</span></span></a></li><li class="row" data-row="6.6-42" style="--n:6;--x:0.485"><a href="6-6-42.html" data-lamp-of="6.6-42"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 42 題</b><span>直線和曲線<wbr>圍出的區域</span></span></a></li><li class="row first lab" data-row="6.7-10" style="--n:7;--x:0.55"><a href="6-7-10.html" data-lamp-of="6.7-10"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 10 題</b><span>輪胎市場的<wbr>兩種剩餘</span></span></a></li><li class="row" data-row="6.7-29" style="--n:8;--x:0.61"><a href="6-7-29.html" data-lamp-of="6.7-29"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 29 題</b><span>算 Gini Index</span></span></a></li><li class="row first lab" data-row="7.1-26" style="--n:9;--x:0.67"><a href="7-1-26.html" data-lamp-of="7.1-26"><span class="sec">7.1</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 26 題</b><span>先代換，再分部</span></span></a></li><li class="row first lab" data-row="7.4-43" style="--n:10;--x:0.725"><a href="7-4-43.html" data-lamp-of="7.4-43"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 43 題</b><span>左半邊<wbr>停不下來</span></span></a></li><li class="row" data-row="7.4-44" style="--n:11;--x:0.775"><a href="7-4-44.html" data-lamp-of="7.4-44"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 44 題</b><span>兩半都停得下來，<wbr>才能抵消</span></span></a></li><li class="row first lab" data-row="8.3-25" style="--n:12;--x:0.83"><a href="8-3-25.html" data-lamp-of="8.3-25"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 25 題</b><span>兩種肉<wbr>各賣多少錢</span></span></a></li><li class="row" data-row="8.3-35" style="--n:13;--x:0.885"><a href="8-3-35.html" data-lamp-of="8.3-35"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 35 題</b><span>最省材料的<wbr>隔板盒子</span></span></a></li><li class="row first lab" data-row="8.5-18" style="--n:14;--x:0.94"><a href="8-5-18.html" data-lamp-of="8.5-18"><span class="sec">8.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 18 題</b><span>每天剛好<wbr>印 400 本</span></span></a></li><li class="row first lab" data-row="8.6-45" style="--n:15;--x:1"><a href="8-6-45.html" data-lamp-of="8.6-45"><span class="sec">8.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 45 題</b><span>三角形上的<wbr>平均值</span></span></a></li></ol>
+<div class="here-nav" data-spy aria-label="這一頁"><a href="#c1">函數</a><a href="#c3">次方</a><a href="#c5">e 和 ln</a><a href="#c6">微分</a><a href="#c8">連鎖律</a><a href="#c10">積分</a><a href="#c12">定積分</a><a href="#c14">極限</a><a href="#c15">考題英文</a></div>
+</div></nav>
 </body>
 </html>

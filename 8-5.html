@@ -3,58 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8.5 拉格朗日乘數法｜微積大典</title>
-<meta name="description" content="有限制條件的極值與拉格朗日乘數法，詳解課本 8.5 第 18 題，附考卷寫法。">
-<meta name="theme-color" content="#651712">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Antique&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=%E5%BE%AE%E7%A9%8D%E5%A4%A7%E5%85%B8%E5%BE%9E%E9%A0%AD%E8%AC%9B%E8%B5%B7%E4%BB%A3%E6%8F%9B%E5%88%86%E5%AE%9A%E5%85%A9%E7%B7%9A%E4%B9%8B%E9%96%93%E7%B6%93%E6%BF%9F%E6%87%89%E7%94%A8%E9%83%A8%E7%91%95%E6%A5%B5%E5%B0%8F%E6%8B%89%E6%B0%8F%E4%B9%98%E6%95%B8%E4%BA%8C%E9%87%8D%E8%80%83%E5%89%8D%E4%B8%80%E9%A0%81%E6%8A%BD%E4%B8%83%E9%A1%8C">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script defer src="assets/fig.js"></script>
-<script defer src="assets/figs.js"></script>
-<script defer src="assets/site.js"></script>
+<title>8.5 拉格朗日乘數法｜微積分期末考 15 題</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="8-5-18.html">
+<script>location.replace(({"#p18":"8-5-18.html","#quiz":"8-5-18.html#quiz"})[location.hash]||"8-5-18.html");</script>
+<noscript><meta http-equiv="refresh" content="0; url=8-5-18.html"></noscript>
 </head>
-<body class="pillars p-8-5">
-<a class="skip" href="#main">跳到內容</a>
-<div class="eave" aria-hidden="true"></div>
-<header class="beam"><div class="beam-in">
-<a class="home-link" href="index.html">微積大典</a>
-<nav aria-label="章節"><a class="zh" href="basics.html">從頭講起</a><span class="gap"></span><a href="6-2.html" title="代換積分法">6.2</a><a href="6-5.html" title="定積分的代換">6.5</a><a href="6-6.html" title="兩條曲線之間的面積">6.6</a><a href="6-7.html" title="積分在經濟上的應用">6.7</a><span class="gap"></span><a href="7-1.html" title="分部積分法">7.1</a><a href="7-4.html" title="瑕積分">7.4</a><span class="gap"></span><a href="8-3.html" title="兩個變數的極大與極小">8.3</a><a href="8-5.html" aria-current="page" title="拉格朗日乘數法">8.5</a><a href="8-6.html" title="二重積分">8.6</a><span class="gap"></span><a class="zh" href="sheet.html">考前一頁</a><a class="zh" href="exam.html">抽七題</a></nav>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">目錄</button>
-</div></header>
-<div class="toc-panel" id="toc"><div class="toc-sheet" role="dialog" aria-label="目錄"><div class="toc-top"><span>微積大典</span><button type="button">關上</button></div><div class="toc-cols"><a href="index.html">首頁</a><a href="basics.html">從頭講起</a><a href="6-2.html"><b>6.2</b>代換積分</a><a href="6-5.html"><b>6.5</b>定積分</a><a href="6-6.html"><b>6.6</b>兩線之間</a><a href="6-7.html"><b>6.7</b>經濟應用</a><a href="7-1.html"><b>7.1</b>分部積分</a><a href="7-4.html"><b>7.4</b>瑕積分</a><a href="8-3.html"><b>8.3</b>極大極小</a><a href="8-5.html" aria-current="page"><b>8.5</b>拉氏乘數</a><a href="8-6.html"><b>8.6</b>二重積分</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></div></div></div>
-<div class="head"><div><p class="where" lang="en">Section 8.5</p><h1>拉格朗日乘數法</h1><p class="en" lang="en">Constrained Maxima and Minima and the Method of Lagrange Multipliers</p><p class="lead">上一節可以在整座山上隨便走，這一節規定只能走在某一條步道上。題目出現「總共剛好幾本」這種限制，就用拉格朗日乘數法。</p></div><div class="plaque" aria-hidden="true"><span>拉氏乘數</span></div><ul class="head-links"><li><a href="#p18"><b>#18</b>每天剛好印 400 本</a></li></ul></div>
-<main class="book" id="main"><nav class="heart" aria-label="本頁段落"><span class="cap" aria-hidden="true"></span><a href="#idea">觀念</a><a href="#p18">18 題</a><a href="#quiz">小考</a><span class="cap end" aria-hidden="true"></span></nav><article class="leaf"><div class="frame"><div class="frame-in"><section class="sec" id="idea"><h2>只能走在步道上，最高點在哪裡</h2><h3>多了一個限制，答案就不一樣</h3>
-<p>山頂在哪裡是上一節的問題。現在規定只能走在一條步道上，那條步道不一定會經過山頂，所以要找的是<span class="dot">步道上最高的地方</span>。</p>
-<figure class="fig" data-fig="trail0"></figure>
-<p>圖裡的彎線是等高線，同一條線上高度都一樣。沿著步道走，如果步道正在<strong>穿過</strong>等高線，表示往其中一個方向走還會更高；到了最高點，步道會剛好<strong>貼著</strong>等高線，不再穿過去。</p><h3>四個步驟</h3>
-<p>「步道貼著等高線」寫成算式，就是拉格朗日乘數法。\(\lambda\)（唸 lambda）是幫忙解方程式用的字母，通常不用求出它的值。</p>
-<ol><li><strong>把限制寫成 \(g(x,y)=0\)。</strong>\(x+y=10\) 就寫成 \(x+y-10=0\)。</li><li><strong>組成新函數</strong> \(F(x,y,\lambda)=f(x,y)+\lambda\,g(x,y)\)。</li><li><strong>三個偏微分都等於 0：</strong>\(F_x=0\)、\(F_y=0\)、\(F_\lambda=0\)。</li><li><strong>解聯立。</strong>先用前兩條消掉 \(\lambda\)，得到 \(x\) 和 \(y\) 的關係，再代進第三條。</li></ol>
-<p>第三條 \(F_\lambda=0\) 微分出來一定就是原來的限制，不用擔心。</p>
-<div class="eg"><b>照步驟做一次：x + y = 10，求 xy 最大</b>
-\[F=xy+\lambda(x+y-10)\]
-\[F_x=y+\lambda=0,\qquad F_y=x+\lambda=0,\qquad F_\lambda=x+y-10=0\]
-<p>前兩條都說 \(-\lambda\) 等於它，所以 \(y=x\)。代進第三條，\(2x=10\)，得到 \(x=y=5\)，最大值是 25，和圖上看到的一樣。</p></div>
-<p class="zhu"><b>怎麼看出要用這一招？</b>題目有「最大／最小」，又有「總共剛好多少」（exactly、restricted to、subject to），就是它。</p></section><section class="prob" id="p18">
-<div class="prob-h lit"><h2><small><span class="nb">Section 8.5, Exercise 18</span><span class="nb">（課本 618–619 頁）</span></small><span class="nb">第十四題　</span><span class="nb">每天剛好印 400 本</span></h2><button class="lamp" type="button" data-lamp="8.5-18" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>點燈</span></button></div>
-<div class="stmt"><div class="en" lang="en"><p><strong>Maximizing profit.</strong> The total daily profit (in dollars) of Weston Publishing in publishing and selling its dictionaries is</p>\[P(x,y)=-0.005x^2-0.003y^2-0.002xy+14x+12y-200\]<p>where \(x\) is the number of deluxe copies and \(y\) is the number of standard copies sold daily. Publication should be restricted to a total of exactly 400 copies per day. How many deluxe copies and how many standard copies should be published each day to maximize the daily profit?</p></div><div class="zh">出版社賣字典，每天的總利潤是 P(x, y) 元，x 是精裝版的本數，y 是一般版的本數。規定每天總共剛好出版 400 本，精裝版和一般版各要出幾本，每天的利潤最大？</div></div>
-<dl class="terms"><dt lang="en">total daily profit</dt><dd>每天的總利潤</dd><dt lang="en">deluxe copies</dt><dd>精裝版</dd><dt lang="en">standard copies</dt><dd>一般版</dd><dt lang="en">restricted to a total of exactly 400</dt><dd>限制總共剛好 400 本（這句就是限制條件）</dd></dl>
-<span class="tag">先看懂題目</span><p>要最大的是利潤 \(P\)，限制是 \(x+y=400\)。「最大」加上「剛好 400」，用拉格朗日乘數法。</p><p>數字很醜，但是每一條都只是一次方程式，消掉 \(\lambda\) 之後就很簡單。</p>
-<span class="tag">一步一步來</span>
-<ol class="steps"><li><h4>把限制寫成等於 0，組成 F</h4>\[g(x,y)=x+y-400=0\]\[F=-0.005x^2-0.003y^2-0.002xy+14x+12y-200+\lambda(x+y-400)\]</li><li><h4>三個偏微分都等於 0</h4>\[F_x=-0.01x-0.002y+14+\lambda=0\]\[F_y=-0.006y-0.002x+12+\lambda=0\]\[F_\lambda=x+y-400=0\]</li><li><h4>前兩條相減，消掉 λ</h4><p>\(F_x-F_y\)，兩個 \(\lambda\) 抵掉：</p>\[-0.008x+0.004y+2=0\]<p>兩邊都除以 0.004：</p>\[-2x+y+500=0\;\Rightarrow\;y=2x-500\]</li><li><h4>代進限制式</h4>\[x+(2x-500)=400\;\Rightarrow\;3x=900\;\Rightarrow\;x=300\]\[y=400-300=100\]</li><li><h4>回答題目</h4><p>每天出 300 本精裝版、100 本一般版。題目沒有問利潤，不過可以順手算來檢查：\(P(300,100)=4660\) 元。</p></li></ol>
-<figure class="fig" data-fig="weston"></figure>
-<span class="tag red">容易錯的地方</span>
-<ul class="traps"><li>\(-0.002xy\) 對 \(x\) 微分是 \(-0.002y\)，對 \(y\) 微分是 \(-0.002x\)，兩個不要寫反。</li><li>相減的時候符號弄錯：\(-0.01x-(-0.002x)=-0.008x\)，\(-0.002y-(-0.006y)=+0.004y\)，\(14-12=2\)。</li><li>忘了限制，直接讓 P 的偏微分等於 0。那樣算出來會是一千多本，超過 400。</li><li>最後沒有寫哪個是精裝、哪個是一般。</li></ul>
-<div class="juan"><div class="juan-in"><header><b>考卷上這樣寫</b><button type="button" data-clean>藏起紅字，只看要寫的</button></header><ol><li><div class="wr" lang="en">Maximize \(P(x,y)\) subject to \(\;g(x,y)=x+y-400=0\).</div><div class="pi">先寫清楚要最大的是誰、限制是什麼。</div></li><li><div class="wr" lang="en">\[F(x,y,\lambda)=-0.005x^2-0.003y^2-0.002xy+14x+12y-200+\lambda(x+y-400)\]</div></li><li><div class="wr" lang="en">\[F_x=-0.01x-0.002y+14+\lambda=0\]\[F_y=-0.006y-0.002x+12+\lambda=0\]\[F_\lambda=x+y-400=0\]</div><div class="pi">三條都要寫。</div></li><li><div class="wr" lang="en">Subtracting: \(\;-0.008x+0.004y+2=0\;\Rightarrow\;y=2x-500\).</div><div class="pi">第一條減第二條，λ 就不見了。</div></li><li><div class="wr" lang="en">\(x+(2x-500)=400\;\Rightarrow\;x=300,\;\;y=100\).</div><div class="pi">代進限制式。</div></li><li class="ans"><div class="wr" lang="en">Weston should publish <strong>300 deluxe</strong> copies and <strong>100 standard</strong> copies each day.</div><div class="pi">寫清楚哪個是哪個。</div></li></ol></div></div>
-<div class="check"><p><strong>怎麼確定自己對了：</strong>換附近的組合比比看，總數一樣要是 400 本。\(P(300,100)=4660\)，\(P(310,90)=4659.4\)，\(P(290,110)=4659.4\)，兩邊都比較少，所以 300 和 100 是最好的。</p></div>
-<button class="lamp lamp-big" type="button" data-lamp="8.5-18" aria-pressed="false"><svg viewBox="0 0 24 32" aria-hidden="true"><circle class="glow" cx="12" cy="14" r="17" fill="#FFC861" fill-opacity=".45"/><path d="M12 0v4M7 4h10l2 3H5z" stroke="#5B3A12" fill="#8A5C2B"/><path class="body" d="M5 7h14c3.500 4.500 3.500 9.500 0 14H5c-3.500-4.500-3.500-9.500 0-14z" stroke="#5B3A12"/><path d="M12 7v14M8.200 7c-1.800 4.500-1.800 9.500 0 14M15.800 7c1.800 4.500 1.800 9.500 0 14" stroke="#5B3A12" stroke-opacity=".45" fill="none"/><path d="M5 21h14l-2 3H7z" fill="#8A5C2B" stroke="#5B3A12"/><path d="M12 24v8M9.500 24v6M14.500 24v6" stroke="#B4281F" stroke-width="1.300"/></svg><span>這題我會寫了，點燈</span></button>
-</section><section class="prob" id="quiz"><div class="prob-h"><h2>觀念小考</h2></div><p>點一個答案，馬上知道對不對。</p><div class="quiz" data-ok="1"><p class="q">哪一個題目要用拉格朗日乘數法？</p><div class="ops"><button type="button" data-i="0">利潤 P(x, y)，兩種產品隨便生產幾個，求最大利潤</button><button type="button" data-i="1">利潤 P(x, y)，兩種產品總共剛好生產 200 個，求最大利潤</button><button type="button" data-i="2">利潤 P(x)，只有一種產品，求最大利潤</button></div><p class="fb">有「總共剛好 200 個」這個限制。第一個沒有限制，用 8.3 的方法；第三個只有一個變數，用一般的微分。</p></div><div class="quiz" data-ok="2"><p class="q">限制是 \(2x+y=60\)，\(g(x,y)\) 要寫成？</p><div class="ops"><button type="button" data-i="0">\(2x+y\)</button><button type="button" data-i="1">\(2x+y=60\)</button><button type="button" data-i="2">\(2x+y-60\)</button></div><p class="fb">要先搬成「等於 0」的樣子，\(g=2x+y-60\)。這樣 \(F_\lambda=0\) 才會剛好是原來的限制。</p></div></section><nav class="turn" aria-label="上一頁與下一頁"><a href="8-3.html"><small>上一頁</small><span>8.3 兩個變數的極大與極小</span></a><a href="8-6.html"><small>下一頁</small><span>8.6 二重積分</span></a></nav></div></div></article></main>
-<footer class="terrace"><div class="rail" aria-hidden="true"></div><div class="xumi" aria-hidden="true"></div>
-<div class="soil">題目出自 Tan, <span class="en"><i>Applied Calculus</i></span> 第 10 版，題幹為重新改寫，數字與問法相同。<br>數學式與字型需要連網才會正常顯示。</div></footer>
-</body>
+<body><p>這一節改成一題一頁了：<a href="8-5-18.html">第 18 題</a></p></body>
 </html>

@@ -3,45 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微積大典｜微積分期末考 15 題，從頭講到會寫</title>
-<meta name="description" content="微積分期末考指定的 15 題：從最基本的觀念講起，一步一步白話解題，附考卷上該怎麼寫。">
-<meta name="theme-color" content="#651712">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>微積分期末考 15 題，從頭講到會寫</title>
+<meta name="description" content="微積分期末考指定的 15 題，一題一頁：從最基本的觀念講起，一步一步白話解題，附考卷寫法。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Antique&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text=%E5%BE%AE%E7%A9%8D%E5%A4%A7%E5%85%B8%E5%BE%9E%E9%A0%AD%E8%AC%9B%E8%B5%B7%E4%BB%A3%E6%8F%9B%E5%88%86%E5%AE%9A%E5%85%A9%E7%B7%9A%E4%B9%8B%E9%96%93%E7%B6%93%E6%BF%9F%E6%87%89%E7%94%A8%E9%83%A8%E7%91%95%E6%A5%B5%E5%B0%8F%E6%8B%89%E6%B0%8F%E4%B9%98%E6%95%B8%E4%BA%8C%E9%87%8D%E8%80%83%E5%89%8D%E4%B8%80%E9%A0%81%E6%8A%BD%E4%B8%83%E9%A1%8C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
 <script defer src="assets/fig.js"></script>
 <script defer src="assets/figs.js"></script>
-<script defer src="assets/site.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers.js"></script>
+<script defer src="assets/home.js"></script>
 </head>
-<body class="pillars p-index">
-<a class="skip" href="#main">跳到內容</a>
-<div class="eave" aria-hidden="true"></div>
-<div class="under" aria-hidden="true"><div class="raf"></div><div class="dou"></div></div>
-<header class="beam"><div class="beam-in">
-<a class="home-link" href="index.html">微積大典</a>
-<nav aria-label="章節"><a class="zh" href="basics.html">從頭講起</a><span class="gap"></span><a href="6-2.html" title="代換積分法">6.2</a><a href="6-5.html" title="定積分的代換">6.5</a><a href="6-6.html" title="兩條曲線之間的面積">6.6</a><a href="6-7.html" title="積分在經濟上的應用">6.7</a><span class="gap"></span><a href="7-1.html" title="分部積分法">7.1</a><a href="7-4.html" title="瑕積分">7.4</a><span class="gap"></span><a href="8-3.html" title="兩個變數的極大與極小">8.3</a><a href="8-5.html" title="拉格朗日乘數法">8.5</a><a href="8-6.html" title="二重積分">8.6</a><span class="gap"></span><a class="zh" href="sheet.html">考前一頁</a><a class="zh" href="exam.html">抽七題</a></nav>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">目錄</button>
-</div></header>
-<div class="toc-panel" id="toc"><div class="toc-sheet" role="dialog" aria-label="目錄"><div class="toc-top"><span>微積大典</span><button type="button">關上</button></div><div class="toc-cols"><a href="index.html" aria-current="page">首頁</a><a href="basics.html">從頭講起</a><a href="6-2.html"><b>6.2</b>代換積分</a><a href="6-5.html"><b>6.5</b>定積分</a><a href="6-6.html"><b>6.6</b>兩線之間</a><a href="6-7.html"><b>6.7</b>經濟應用</a><a href="7-1.html"><b>7.1</b>分部積分</a><a href="7-4.html"><b>7.4</b>瑕積分</a><a href="8-3.html"><b>8.3</b>極大極小</a><a href="8-5.html"><b>8.5</b>拉氏乘數</a><a href="8-6.html"><b>8.6</b>二重積分</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></div></div></div>
-<main id="main">
-<section class="dusk">
-<div class="dusk-in"><div><h1>期末考十五題，<br>從頭講到會寫</h1><p class="say">老師公布了 15 題，考 7 題。這裡從最基本的觀念講起，每題都用白話拆開，最後告訴你考卷上該寫哪幾行。</p></div><div class="plaque" aria-hidden="true"><span>微積大典</span></div>
-<div class="acts"><a class="btn" href="basics.html">從頭講起</a><a class="btn dark" href="#doors">直接看題目</a></div></div>
-<div class="rail" aria-hidden="true"></div></section>
-<section class="hall" id="doors"><h2>九扇門，十五題</h2><p>每扇門是課本的一節，照考試範圍排好。讀完一題、自己也寫得出來，就在題目旁邊點燈，那扇門就會亮起來。</p><p class="lit-count" aria-live="polite">已點亮 <b data-lit>0</b> / 15 盞</p>
-<div class="bays"><div class="bay"><div class="bay-t">第六章　積分</div><div class="doors" style="--n:4"><a class="door" href="6-2.html" data-ids="6.2-48 6.2-58"><span class="lat" aria-hidden="true"></span><span class="no">6.2</span><span class="nm"><b>代換積分</b><small>2 題</small></span></a><a class="door" href="6-5.html" data-ids="6.5-34 6.5-47"><span class="lat" aria-hidden="true"></span><span class="no">6.5</span><span class="nm"><b>定積分</b><small>2 題</small></span></a><a class="door" href="6-6.html" data-ids="6.6-8 6.6-42"><span class="lat" aria-hidden="true"></span><span class="no">6.6</span><span class="nm"><b>兩線之間</b><small>2 題</small></span></a><a class="door" href="6-7.html" data-ids="6.7-10 6.7-29"><span class="lat" aria-hidden="true"></span><span class="no">6.7</span><span class="nm"><b>經濟應用</b><small>2 題</small></span></a></div></div><div class="bay"><div class="bay-t">第七章　積分續篇</div><div class="doors" style="--n:2"><a class="door" href="7-1.html" data-ids="7.1-26"><span class="lat" aria-hidden="true"></span><span class="no">7.1</span><span class="nm"><b>分部積分</b><small>1 題</small></span></a><a class="door" href="7-4.html" data-ids="7.4-43 7.4-44"><span class="lat" aria-hidden="true"></span><span class="no">7.4</span><span class="nm"><b>瑕積分</b><small>2 題</small></span></a></div></div><div class="bay"><div class="bay-t">第八章　多變數</div><div class="doors" style="--n:3"><a class="door" href="8-3.html" data-ids="8.3-25 8.3-35"><span class="lat" aria-hidden="true"></span><span class="no">8.3</span><span class="nm"><b>極大極小</b><small>2 題</small></span></a><a class="door" href="8-5.html" data-ids="8.5-18"><span class="lat" aria-hidden="true"></span><span class="no">8.5</span><span class="nm"><b>拉氏乘數</b><small>1 題</small></span></a><a class="door" href="8-6.html" data-ids="8.6-45"><span class="lat" aria-hidden="true"></span><span class="no">8.6</span><span class="nm"><b>二重積分</b><small>1 題</small></span></a></div></div></div></section>
-<section class="side-hall">
-<a class="slip" href="basics.html"><div><span class="v">從頭講起</span><p><b>先把工具備好</b>次方、根號、e 和 ln、導數、積分到底在算什麼。看題目卡住時，也可以回來查。</p></div></a>
-<a class="slip" href="sheet.html"><div><span class="v">考前一頁</span><p><b>公式和十五題的標準寫法</b>進考場前最後看的一頁，可以直接列印。</p></div></a>
-<a class="slip" href="exam.html"><div><span class="v">抽七題</span><p><b>照考試的樣子試一次</b>從 15 題隨機抽 7 題，只給英文題目，寫完再對答案。</p></div></a>
-</section></main>
-<footer class="terrace"><div class="rail" aria-hidden="true"></div><div class="xumi" aria-hidden="true"></div>
-<div class="soil">題目出自 Tan, <span class="en"><i>Applied Calculus</i></span> 第 10 版，題幹為重新改寫，數字與問法相同。<br>數學式與字型需要連網才會正常顯示。</div></footer>
+<body class="p-index">
+<main class="stage">
+  <h1>期末考十五題，<br>從頭講到會寫</h1>
+  <p class="say whole">老師公布了 15 題，考 7 題。這裡從<wbr>最基本的<wbr>觀念講起，每題<wbr>都用白話<wbr>拆開，最後<wbr>告訴你<wbr>考卷上<wbr>該寫哪幾行。</p>
+  <nav class="go" aria-label="開始"><a class="strip painted" href="basics.html">從頭講起</a><a class="strip" href="#key">直接看題目</a></nav>
+
+  <div class="hill" id="hill">
+    <picture>
+      <source media="(max-width: 979px), (max-width: 1379px) and (orientation: portrait)" srcset="assets/img/hillp-w-s.webp 1170w, assets/img/hillp-w.webp 1638w" sizes="100vw" width="390" height="300">
+      <img src="assets/img/hill-w.webp" srcset="assets/img/hill-w-s.webp 1200w, assets/img/hill-w.webp 2160w" sizes="max(66.7vw, 106.7vh, 960px)" width="960" height="960" alt="十五張白紙板疊成的小山，有兩個山頂。一張是一題，會寫的那幾層塗了水粉顏料。">
+    </picture>
+  </div>
+
+  <p class="rule whole" id="rule">一題一層，從山腳往上。讀完一題、自己也<wbr>寫得出來，就塗上一層。</p>
+  <p class="count"><span>已塗 <b class="num" data-lit>0</b>／15 層</span><small>課本題號</small></p>
+  <section class="key whole" id="key" aria-labelledby="rule">
+<div class="ch"><h2><span>第六章</span> <span>積分</span></h2><div>
+<div class="sec"><h3><a href="6-2-48.html"><span>6.2</span>代換積分</a></h3><div class="qs"><a class="q" href="6-2-48.html" data-lamp-of="6.2-48" style="--n:1"><span class="chip"><i></i></span><span class="sr">第</span><b>48</b><span class="sr">題</span><span class="name">分子分母<wbr>都有根號</span></a><a class="q" href="6-2-58.html" data-lamp-of="6.2-58" style="--n:2"><span class="chip"><i></i></span><span class="sr">第</span><b>58</b><span class="sr">題</span><span class="name">從價格的變化率<wbr>找需求函數</span></a></div></div>
+<div class="sec"><h3><a href="6-5-34.html"><span>6.5</span>定積分</a></h3><div class="qs"><a class="q" href="6-5-34.html" data-lamp-of="6.5-34" style="--n:3"><span class="chip"><i></i></span><span class="sr">第</span><b>34</b><span class="sr">題</span><span class="name">曲線底下的<wbr>面積</span></a><a class="q" href="6-5-47.html" data-lamp-of="6.5-47" style="--n:4"><span class="chip"><i></i></span><span class="sr">第</span><b>47</b><span class="sr">題</span><span class="name">第二年<wbr>累積的投資</span></a></div></div>
+<div class="sec"><h3><a href="6-6-8.html"><span>6.6</span>兩線之間</a></h3><div class="qs"><a class="q" href="6-6-8.html" data-lamp-of="6.6-8" style="--n:5"><span class="chip"><i></i></span><span class="sr">第</span><b>8</b><span class="sr">題</span><span class="name">三條線圍出的<wbr>塗色區域</span></a><a class="q" href="6-6-42.html" data-lamp-of="6.6-42" style="--n:6"><span class="chip"><i></i></span><span class="sr">第</span><b>42</b><span class="sr">題</span><span class="name">直線和曲線<wbr>圍出的區域</span></a></div></div>
+<div class="sec"><h3><a href="6-7-10.html"><span>6.7</span>經濟應用</a></h3><div class="qs"><a class="q" href="6-7-10.html" data-lamp-of="6.7-10" style="--n:7"><span class="chip"><i></i></span><span class="sr">第</span><b>10</b><span class="sr">題</span><span class="name">輪胎市場的<wbr>兩種剩餘</span></a><a class="q" href="6-7-29.html" data-lamp-of="6.7-29" style="--n:8"><span class="chip"><i></i></span><span class="sr">第</span><b>29</b><span class="sr">題</span><span class="name">算 Gini Index</span></a></div></div>
+</div></div>
+<div class="ch"><h2><span>第七章</span> <span>積分續篇</span></h2><div>
+<div class="sec"><h3><a href="7-1-26.html"><span>7.1</span>分部積分</a></h3><div class="qs"><a class="q" href="7-1-26.html" data-lamp-of="7.1-26" style="--n:9"><span class="chip"><i></i></span><span class="sr">第</span><b>26</b><span class="sr">題</span><span class="name">先代換，再分部</span></a></div></div>
+<div class="sec"><h3><a href="7-4-43.html"><span>7.4</span>瑕積分</a></h3><div class="qs"><a class="q" href="7-4-43.html" data-lamp-of="7.4-43" style="--n:10"><span class="chip"><i></i></span><span class="sr">第</span><b>43</b><span class="sr">題</span><span class="name">左半邊<wbr>停不下來</span></a><a class="q" href="7-4-44.html" data-lamp-of="7.4-44" style="--n:11"><span class="chip"><i></i></span><span class="sr">第</span><b>44</b><span class="sr">題</span><span class="name">兩半都停得下來，<wbr>才能抵消</span></a></div></div>
+</div></div>
+<div class="ch"><h2><span>第八章</span> <span>多變數</span></h2><div>
+<div class="sec"><h3><a href="8-3-25.html"><span>8.3</span>極大極小</a></h3><div class="qs"><a class="q" href="8-3-25.html" data-lamp-of="8.3-25" style="--n:12"><span class="chip"><i></i></span><span class="sr">第</span><b>25</b><span class="sr">題</span><span class="name">兩種肉<wbr>各賣多少錢</span></a><a class="q" href="8-3-35.html" data-lamp-of="8.3-35" style="--n:13"><span class="chip"><i></i></span><span class="sr">第</span><b>35</b><span class="sr">題</span><span class="name">最省材料的<wbr>隔板盒子</span></a></div></div>
+<div class="sec"><h3><a href="8-5-18.html"><span>8.5</span>拉氏乘數</a></h3><div class="qs"><a class="q" href="8-5-18.html" data-lamp-of="8.5-18" style="--n:14"><span class="chip"><i></i></span><span class="sr">第</span><b>18</b><span class="sr">題</span><span class="name">每天剛好<wbr>印 400 本</span></a></div></div>
+<div class="sec"><h3><a href="8-6-45.html"><span>8.6</span>二重積分</a></h3><div class="qs"><a class="q" href="8-6-45.html" data-lamp-of="8.6-45" style="--n:15"><span class="chip"><i></i></span><span class="sr">第</span><b>45</b><span class="sr">題</span><span class="name">三角形上的<wbr>平均值</span></a></div></div>
+</div></div>
+  </section>
+
+  <nav class="tools whole" aria-label="工具">
+    <a href="sheet.html"><span>考前一頁</span><small>公式和關鍵步驟，可以印出來</small></a>
+    <a href="exam.html"><span>抽七題</span><small>跟考試一樣，寫完再對答案</small></a>
+  </nav>
+  <p class="src-line">題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p>
+</main>
 </body>
 </html>

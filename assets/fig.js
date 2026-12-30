@@ -1,9 +1,10 @@
+/* 圖的引擎。顏色用 window.FIG_THEME 換，字體用 window.FIG_FONT 換（每個外觀在 skin.mjs 設定） */
 /* 互動圖引擎：SVG 座標圖（曲線、面積、直條、等高線）＋ canvas 立體曲面。
    每張圖在 figs.js 用 FIG.def(id, {...}) 定義，頁面上放 <figure data-fig="id">。 */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', defs = {}, uid = 0;
-  var C = { ink: '#1D1815', soft: '#6B6154', grid: '#E3DCC9', axis: '#5A5046', zhu: '#B4281F', qing: '#2459A8', lu: '#1F8A6A', ochre: '#B87708', paper: '#FAF8F0' };
+  var C = Object.assign({ ink: '#1D1815', soft: '#6B6154', grid: '#E3DCC9', axis: '#5A5046', zhu: '#B4281F', qing: '#2459A8', lu: '#1F8A6A', ochre: '#B87708', paper: '#FAF8F0' }, window.FIG_THEME || {});
   var mk = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) if (a[k] != null) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   var h = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
   var num = function (v, d) { if (d == null) d = 2; var s = Math.abs(v).toFixed(d); if (+s >= 10000) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (v < 0 && +s.replace(/,/g, '') !== 0 ? '\u2212' : '') + s; };
@@ -11,7 +12,7 @@
   /* 小型算式排版：單一字母斜體，^{} 上標，_{} 下標 */
   function text(p, x, y, str, o) {
     o = o || {}; var size = o.size || 17;
-    var t = mk('text', { x: x, y: y, 'text-anchor': o.anchor || 'middle', 'font-size': size, fill: o.color || C.ink, 'font-family': '"EB Garamond","Noto Serif TC",serif', 'font-weight': o.bold ? 600 : 500 }, p);
+    var t = mk('text', { x: x, y: y, 'text-anchor': o.anchor || 'middle', 'font-size': size, fill: o.color || C.ink, 'font-family': (window.FIG_FONT || '"EB Garamond","Noto Serif TC",serif'), 'font-weight': o.bold ? 600 : 500 }, p);
     var re = /([\^_])(?:\{([^}]*)\}|(.))|([A-Za-z]+)|([^\^_A-Za-z]+)/g, m, back = 0;
     var put = function (s, sz, dy, it) { s.split(/(\u221A)/).forEach(function (w, i) { if (!w) return; var q = mk('tspan', { 'font-size': sz, dy: dy && !i ? dy.toFixed(2) : null, 'font-style': it ? 'italic' : null, 'font-family': w === '\u221A' ? 'KaTeX_Main, serif' : null }, t); q.textContent = w; }); };
     var words = function (s, sz, dy) { (s.match(/[A-Za-z]+|[^A-Za-z]+/g) || []).forEach(function (w, i) { put(w, sz, i ? 0 : dy, /^[A-Za-z]$/.test(w)); }); };
@@ -115,8 +116,11 @@
   function build(host) {
     var d = defs[host.dataset.fig]; if (!d || host.dataset.ok) return; host.dataset.ok = '1';
     var st = {}, outs = {}, ins = {}, playing = null, bare = host.classList.contains('bare');
-    if (d.title && !bare) h('figcaption', '', host).textContent = d.title;
-    if (d.hint && !bare) h('p', 'hint', host).textContent = d.hint;
+    var nb = function (s) { return s.replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0').replace(/ ([=×−+]) /g, '\u00a0$1\u00a0'); };      // 「400 本」「x = 0」不拆成兩行
+    var soft = function (s) { return window.softWords ? s.split(/(<[^>]*>|&\w+;)/).map(function (t, i) { return i % 2 ? t : window.softWords(t); }).join('') : s; };      // 只在詞和詞之間換行（words.js）
+    if (window.softWords) host.classList.add('soft');
+    if (d.title && !bare) h('figcaption', '', host).innerHTML = soft(nb(d.title));
+    if (d.hint && !bare) h('p', 'hint', host).innerHTML = soft(nb(d.hint));
     var stage = h('div', 'stage', host), svg = mk('svg', { role: 'img', 'aria-label': d.alt || d.title || '' }, stage), cans = [], W = 0;
     if (d.drag2) stage.style.touchAction = 'none';
     var ctl = null, read = null;
@@ -139,7 +143,7 @@
       ctx.w = w; ctx.narrow = w < 600; ctx.h = Math.round(typeof d.h === 'function' ? d.h(w, ctx.narrow) : (d.h || (ctx.narrow ? w * 0.86 : Math.min(400, w * 0.5))));
       svg.setAttribute('viewBox', '0 0 ' + ctx.w + ' ' + ctx.h); svg.style.height = ctx.h + 'px'; while (svg.firstChild) svg.removeChild(svg.firstChild);
       ctx.plots = []; ctx.ci = 0; d.draw(ctx, st);
-      if (read) read.innerHTML = d.read(st, ctx);
+      if (read) read.innerHTML = soft(d.read(st, ctx));
     };
     var sync = function () { for (var k in ins) { if (ins[k].r) { ins[k].r.value = st[k]; outs[k].textContent = ins[k].c.fmt ? ins[k].c.fmt(st[k], st) : num(st[k], 2); } else ins[k].b.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(st[k]))); }); } };
     var stop = function () { if (playing) { cancelAnimationFrame(playing.f); playing.b.textContent = '播放'; playing = null; } };

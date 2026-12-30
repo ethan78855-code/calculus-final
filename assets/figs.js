@@ -31,7 +31,7 @@
     read: function (s) { var k = s.k, v = 8 * k * (k + 1) * (2 * k + 1) / (6 * k * k * k); return '切成 ' + n(k, 0) + ' 條，每條寬 dx = ' + n(2 / k, 3) + '，加起來 = ' + n(v, 3) + '。真正的面積是 8/3 = ' + n(8 / 3, 3) + '，還差 ' + n(v - 8 / 3, 3) + '。'; }
   });
   F.def('ftc', {
-    title: '反導數記錄的就是「累積了多少面積」', hint: '拖動 x。一張圖的塗色面積，永遠等於另一張圖上那個點的高度。', alt: '左圖是 y = t² 底下的面積，右圖是 x³/3',
+    title: '塗了多少面積，那條線就走到多高', hint: '拖動 x。一張圖的塗色面積，永遠等於另一張圖上那個點的高度。', alt: '第一張圖是 y = t² 底下的面積，第二張圖是 x³/3',
     ctl: [{ id: 'x', label: '<i class="en">x</i>', min: 0, max: 2.2, step: 0.02, value: 1.6, play: true }],
     drag: function (px, py, c, s) { s.x = c.plots[(c.narrow ? py > c.h / 2 : px > c.w / 2) ? 1 : 0].ix(px); },
     h: function (w, nr) { return nr ? w * 1.35 : Math.min(330, w * 0.42); },
@@ -41,7 +41,7 @@
       a.area(g, zero, 0, s.x, { color: C.zhu, op: 0.28 }); a.fn(g, { a: 0, color: C.zhu }); a.text(1.75, 3.06, 'y = t^2', { color: C.zhu, anchor: 'end', dx: -12, dy: -6 });
       b.fn(G, { a: 0, color: C.qing }); b.line([[s.x, 0], [s.x, G(s.x)]], { color: C.qing, w: 3, op: 0.55 }); b.dot(s.x, G(s.x), { color: C.qing }); b.text(1.95, 2.47, 'F(x) = x^3/3', { color: C.qing, anchor: 'end', dx: -14, dy: -12 });
     },
-    read: function (s) { return key(C.zhu) + '塗色面積 = ' + n(s.x * s.x * s.x / 3, 3) + '，' + key(C.qing) + '點的高度 F(x) = x³/3 = ' + n(s.x * s.x * s.x / 3, 3) + '。所以算面積只要把反導數的兩個高度相減。'; }
+    read: function (s) { return key(C.zhu) + '塗色面積 = ' + n(s.x * s.x * s.x / 3, 3) + '，' + key(C.qing) + '點的高度 F(x) = x³/3 = ' + n(s.x * s.x * s.x / 3, 3) + '。所以要算一段的面積，只要把 F 的兩個高度相減。'; }
   });
 
   /* ===== 6.2 ===== */
@@ -63,7 +63,7 @@
   });
   var F48 = function (x) { return -x - 4 * sq(x) - 4 * ln(1 - sq(x)); }, f48 = function (x) { return (1 + sq(x)) / (1 - sq(x)); };
   F.def('check48', {
-    title: '答案對不對，看斜率就知道', hint: '左邊是我們算出來的答案 F，右邊是題目原來的函數 f。拖動 x，比較左邊切線的斜率和右邊點的高度。', alt: '反導數 F 的切線斜率等於 f 的高度',
+    title: '答案對不對，看斜率就知道', hint: '第一張圖是我們算出來的答案 F，第二張圖是題目原來的函數 f。拖動 x，比較第一張圖切線的斜率，和第二張圖那一點的高度。', alt: '答案 F 的切線斜率等於 f 的高度',
     ctl: [{ id: 'x', label: '<i class="en">x</i>', min: 0.04, max: 0.6, step: 0.01, value: 0.36 }],
     drag: function (px, py, c, s) { s.x = c.plots[(c.narrow ? py > c.h / 2 : px > c.w / 2) ? 1 : 0].ix(px); },
     h: function (w, nr) { return nr ? w * 1.4 : Math.min(330, w * 0.42); },
@@ -72,7 +72,7 @@
       a.fn(F48, { a: 0, b: 0.71, color: C.qing }); a.line([[t - 0.17, F48(t) - 0.17 * m], [t + 0.17, F48(t) + 0.17 * m]], { color: C.zhu, w: 2.4 }); a.dot(t, F48(t), { color: C.zhu }); a.text(0.02, 3, 'F（我們的答案）', { color: C.qing, anchor: 'start', dx: 4 });
       b.fn(f48, { a: 0, b: 0.71, color: C.ochre }); b.line([[t, 0], [t, m]], { color: C.zhu, w: 3, op: 0.6 }); b.dot(t, m, { color: C.zhu }); b.text(0.02, 11, 'f（題目）', { color: C.ochre, anchor: 'start', dx: 4 });
     },
-    read: function (s) { var d = 1e-5, m = (F48(s.x + d) - F48(s.x - d)) / (2 * d); return 'x = ' + n(s.x) + '：左邊切線斜率 = ' + n(m, 3) + '，右邊高度 = ' + n(f48(s.x), 3) + '。每個地方都一樣，表示 F 微分回去就是 f，答案是對的。'; }
+    read: function (s) { var d = 1e-5, m = (F48(s.x + d) - F48(s.x - d)) / (2 * d); return 'x = ' + n(s.x) + '：第一張圖的切線斜率 = ' + n(m, 3) + '，第二張圖的高度 = ' + n(f48(s.x), 3) + '。每個地方都一樣，表示 F 微分回去就是 f，答案是對的。'; }
   });
   F.def('boots', {
     title: '+C 就是把整條曲線上下搬', hint: '積分只決定曲線的形狀，高度還不知道。拖動 C，讓曲線通過題目給的那個點 (3, 50)。', alt: '需求曲線 p = 250/√(16+x²) + C',
@@ -88,7 +88,7 @@
 
   /* ===== 6.5 ===== */
   F.def('same47', {
-    title: '變數換了，面積沒有變', hint: '左邊用 t 量，右邊改用 u = ½t² + 1 量。拖動 t 的終點，兩塊面積會一起長大，而且永遠一樣大。', alt: '換變數前後兩塊面積相等',
+    title: '變數換了，面積沒有變', hint: '第一張圖用 t 量，第二張圖改用 u = ½t² + 1 量。拖動 t 的終點，兩塊面積會一起長大，而且永遠一樣大。', alt: '換變數前後兩塊面積相等',
     ctl: [{ id: 'b', label: '<i class="en">t</i> 的終點', min: 1, max: 2, step: 0.01, value: 2, play: 3600 }],
     drag: function (px, py, c, s) { var k = c.narrow ? py > c.h / 2 : px > c.w / 2, v = c.plots[k ? 1 : 0].ix(px); s.b = k ? sq(Math.max(0, 2 * (v - 1))) : v; },
     h: function (w, nr) { return nr ? w * 1.5 : Math.min(340, w * 0.42); },
@@ -99,10 +99,10 @@
       a.area(g, zero, 1, s.b, { color: C.zhu, op: 0.3 }); a.fn(g, { a: 0, color: C.zhu }); a.text(2.05, 3.35, 't√(½t^2 + 1)', { color: C.zhu, anchor: 'start', dx: 4 });
       b.area(sq, zero, 1.5, u, { color: C.lu, op: 0.3 }); b.fn(sq, { a: 0, color: C.lu, n: 300 }); b.text(3.3, 1.82, '√u', { color: C.lu, dy: -14 });
     },
-    read: function (s) { var u = s.b * s.b / 2 + 1, v = 2 / 3 * (Math.pow(u, 1.5) - Math.pow(1.5, 1.5)); return key(C.zhu) + 't 從 1 到 ' + n(s.b) + '，面積 ' + n(v, 3) + '　' + key(C.lu) + 'u 從 1.5 到 ' + n(u) + '，面積 ' + n(v, 3) + '。<br>右邊的門牌號碼（上下限）要改成 u 的值，面積才會一樣。'; }
+    read: function (s) { var u = s.b * s.b / 2 + 1, v = 2 / 3 * (Math.pow(u, 1.5) - Math.pow(1.5, 1.5)); return key(C.zhu) + 't 從 1 到 ' + n(s.b) + '，面積 ' + n(v, 3) + '　' + key(C.lu) + 'u 從 1.5 到 ' + n(u) + '，面積 ' + n(v, 3) + '。<br>第二張圖的上下限要改成 u 的值，面積才會一樣。'; }
   });
   F.def('tri34', {
-    title: '換成 u 之後，彎的面積變成三角形', hint: '左邊是題目要的面積。設 u = ln x 之後，右邊只是一條斜直線底下的三角形。', alt: 'ln x/(4x) 底下的面積等於 u/4 底下的三角形面積',
+    title: '換成 u 之後，彎的面積變成三角形', hint: '第一張圖是題目要的面積。設 u = ln x 之後，第二張圖只是一條斜直線底下的三角形。', alt: 'ln x/(4x) 底下的面積等於 u/4 底下的三角形面積',
     ctl: [{ id: 'b', label: '<i class="en">x</i> 的終點', min: 1, max: 2, step: 0.01, value: 2, play: 3600 }],
     drag: function (px, py, c, s) { var k = c.narrow ? py > c.h / 2 : px > c.w / 2, v = c.plots[k ? 1 : 0].ix(px); s.b = k ? exp(v) : v; },
     h: function (w, nr) { return nr ? w * 1.4 : Math.min(320, w * 0.4); },
@@ -113,7 +113,7 @@
       b.poly([[0, 0], [u, 0], [u, u / 4]], { fill: C.lu, op: 0.32 }); b.fn(function (x) { return x / 4; }, { a: 0, b: 0.9, color: C.lu }); b.text(0.45, 0.1125, 'y = u/4', { color: C.lu, anchor: 'end', dx: -9, dy: -6 });
       b.text(u / 2, 0, '底 ' + num(u, 3), { size: 15, dy: 34, color: C.lu, halo: false }); if (u > 0.3) b.text(u, u / 8, '高 ' + num(u / 4, 3), { size: 15, anchor: 'start', dx: 8, color: C.lu });
     },
-    read: function (s) { var u = ln(s.b), v = u * u / 8; return '三角形 = ½ × ' + n(u, 3) + ' × ' + n(u / 4, 3) + ' = ' + n(v, 4) + '，左邊彎曲的面積也是 ' + n(v, 4) + '。' + (s.b > 1.995 ? '這就是答案 (ln 2)²/8。' : ''); }
+    read: function (s) { var u = ln(s.b), v = u * u / 8; return '三角形 = ½ × ' + n(u, 3) + ' × ' + n(u / 4, 3) + ' = ' + n(v, 4) + '，第一張圖彎彎的那塊也是 ' + n(v, 4) + '。' + (s.b > 1.995 ? '這就是答案 (ln 2)²/8。' : ''); }
   });
 
   /* ===== 6.6 ===== */
@@ -132,7 +132,7 @@
   var L8 = { top: function (x) { return x + 6; }, l: function (x) { return -x / 2; }, r: function (x) { return x * x * x; } };
   var base8 = function (p, bw) {
     var k = bw ? C.ink : C.zhu;
-    p.area(L8.top, L8.l, -4, 0, { color: bw ? '#8C8474' : C.qing, op: bw ? 0.38 : 0.2 }); p.area(L8.top, L8.r, 0, 2, { color: bw ? '#8C8474' : C.lu, op: bw ? 0.38 : 0.24 });
+    p.area(L8.top, L8.l, -4, 0, { color: bw ? (C.region || '#8C8474') : C.qing, op: bw ? 0.38 : 0.2 }); p.area(L8.top, L8.r, 0, 2, { color: bw ? (C.region || '#8C8474') : C.lu, op: bw ? 0.38 : 0.24 });
     p.fn(L8.top, { color: k }); p.fn(L8.l, { color: bw ? C.ink : C.qing }); p.fn(L8.r, { color: bw ? C.ink : C.lu });
   };
   F.def('stmt8', {
@@ -274,7 +274,7 @@
     read: function (s) { return { max: key(C.zhu) + key(C.ink) + '兩條線都往下彎：f<sub>xx</sub> &lt; 0、f<sub>yy</sub> &lt; 0，而且 D &gt; 0。中間是<b>極大</b>。', min: key(C.zhu) + key(C.ink) + '兩條線都往上彎：f<sub>xx</sub> &gt; 0、f<sub>yy</sub> &gt; 0，而且 D &gt; 0。中間是<b>極小</b>。', sad: key(C.zhu) + 'x 方向往上彎、' + key(C.ink) + 'y 方向往下彎，兩個方向意見不合：D &lt; 0。是<b>馬鞍點</b>，不是極大也不是極小。' }[s.m]; }
   });
   F.def('revenue', {
-    title: '在「價格地圖」上找收益最高的地方', hint: '橫軸是沙朗的價格 p，縱軸是絞肉的價格 q。拖動圓點往箭頭的方向走，箭頭消失的地方就是山頂。', alt: '收益函數的等高線圖', drag2: true,
+    title: '在「價格地圖」上找收益最高的地方', hint: '橫軸是沙朗絞肉的價格 p，縱軸是牛絞肉的價格 q。拖動圓點往箭頭的方向走，箭頭消失的地方就是山頂。', alt: '收益函數的等高線圖', drag2: true,
     ctl: [{ id: 'p', label: '<i class="en">p</i>（元）', min: 0, max: 12, step: 0.1, value: 3 }, { id: 'q', label: '<i class="en">q</i>（元）', min: 0, max: 10, step: 0.1, value: 7 }],
     drag: function (px, py, c, s) { var g = c.plots[0]; s.p = g.ix(px); s.q = g.iy(py); },
     h: function (w, nr) { return nr ? w * 0.92 : Math.min(460, w * 0.6); },
@@ -285,7 +285,7 @@
       g.dot(6, 4, { color: '#F3D79A', r: 6 }); g.text(6, 4, '(6, 4)', { color: '#FFF6E2', halo: false, dy: 24 });
       var a = 6400 - 800 * s.p - 400 * s.q, b = 5600 - 400 * s.p - 800 * s.q, L = Math.hypot(a, b), k = (14 + Math.min(32, L / 60)) / (Math.hypot(a * (g.X(1) - g.X(0)), b * (g.Y(0) - g.Y(1))) || 1); if (L > 60) g.arrow(s.p, s.q, s.p + a * k, s.q + b * k, { color: C.qing, w: 3.2, head: 11 }); g.dot(s.p, s.q, { color: C.zhu, r: 8 });
     },
-    read: function (s) { var x = 6400 - 400 * s.p - 200 * s.q, y = 5600 - 200 * s.p - 400 * s.q, R = s.p * x + s.q * y, a = 6400 - 800 * s.p - 400 * s.q, b = 5600 - 400 * s.p - 800 * s.q; if (x < 0 || y < 0) return '這組價格太高，算出來的需求量變成負的，實際上不會這樣定價。'; return '沙朗賣 ' + n(x, 0) + ' 磅、絞肉賣 ' + n(y, 0) + ' 磅，收益 R = $' + n(R, 0) + '。<br>兩個方向的坡度 R<sub>p</sub> = ' + n(a, 0) + '，R<sub>q</sub> = ' + n(b, 0) + (Math.abs(a) < 1 && Math.abs(b) < 1 ? '，都是 0，<b>這裡就是山頂</b>。' : '。'); }
+    read: function (s) { var x = 6400 - 400 * s.p - 200 * s.q, y = 5600 - 200 * s.p - 400 * s.q, R = s.p * x + s.q * y, a = 6400 - 800 * s.p - 400 * s.q, b = 5600 - 400 * s.p - 800 * s.q; if (x < 0 || y < 0) return '這組價格太高，算出來的需求量變成負的，實際上不會這樣定價。'; return '沙朗絞肉賣 ' + n(x, 0) + ' 磅、牛絞肉賣 ' + n(y, 0) + ' 磅，收益 R = $' + n(R, 0) + '。<br>兩個方向的坡度 R<sub>p</sub> = ' + n(a, 0) + '，R<sub>q</sub> = ' + n(b, 0) + (Math.abs(a) < 1 && Math.abs(b) < 1 ? '，都是 0，<b>這裡就是山頂</b>。' : '。'); }
   });
   var box = function (c, x, y, z, u, ox, oy, lab, plain) {
     var kx = 0.62 * Math.cos(0.62), ky = 0.62 * Math.sin(0.62), P = function (a, b, h) { return [ox + (a + b * kx) * u, oy - (h + b * ky) * u]; }, face = function (pts, col, op, w) { c.mk('path', { d: 'M' + pts.map(function (q) { return P(q[0], q[1], q[2]).map(function (v) { return v.toFixed(1); }).join(','); }).join('L') + 'Z', fill: col, 'fill-opacity': op, stroke: C.ink, 'stroke-width': w || 1.6, 'stroke-linejoin': 'round' }); };
@@ -316,7 +316,7 @@
     read: function (s) { var v = s.x * (10 - s.x); return '走到 (' + n(s.x, 1) + ', ' + n(10 - s.x, 1) + ')，xy = ' + n(v) + '。' + (v > 24.995 ? '<b>最高點。這裡步道剛好貼著（切到）等高線 25，不會再穿過去。</b>' : '步道還在穿過等高線，表示往其中一邊走還能更高。'); }
   });
   F.def('weston', {
-    title: '每天只能印 400 本，怎麼分配賺最多？', hint: '左圖的紅線是 x + y = 400，彎線是利潤的等高線。拖動 x，右圖是沿著紅線走的利潤。', alt: '利潤等高線與總量 400 本的限制線',
+    title: '每天只能印 400 本，怎麼分配賺最多？', hint: '第一張圖的紅線是 x + y = 400，彎線是利潤的等高線。拖動 x，第二張圖是沿著紅線走的利潤。', alt: '利潤等高線與總量 400 本的限制線',
     ctl: [{ id: 'x', label: '精裝版 <i class="en">x</i>', min: 0, max: 400, step: 5, value: 120, fmt: f0 }],
     drag: function (px, py, c, s) { s.x = c.plots[(c.narrow ? py > c.h / 2 : px > c.w / 2) ? 1 : 0].ix(px); },
     h: function (w, nr) { return nr ? w * 1.62 : Math.min(400, w * 0.48); },
@@ -326,12 +326,12 @@
       a.line([[0, 400], [400, 0]], { color: C.zhu, w: 3 }); a.dot(s.x, 400 - s.x, { color: C.zhu, r: 7.5 }); a.text(95, 305, 'x + y = 400', { color: C.zhu, anchor: 'start', dx: 14, dy: -6 }); a.text(330, 88, '4660', { size: 15, color: C.lu, anchor: 'start', dx: 6, dy: -4 });
       var g = c.plot({ rect: r[1], x: [0, 430], y: [4080, 4710], xt: [100, 200, 300, 400], yt: [4200, 4400, 4600], xl: 'x', yl: '利潤 P', pad: { l: 50 } }), h = function (x) { return P(x, 400 - x); }; g.fn(h, { b: 400, color: C.qing, w: 2.8 }); g.line([[300, 4080], [300, 4660]], { color: C.lu, w: 1.4, dash: '4 4' }); g.dot(s.x, h(s.x), { color: C.zhu, r: 7 });
     },
-    read: function (s) { var x = s.x, y = 400 - x, P = -0.005 * x * x - 0.003 * y * y - 0.002 * x * y + 14 * x + 12 * y - 200; return '精裝 ' + n(x, 0) + ' 本、一般 ' + n(y, 0) + ' 本，每天利潤 $' + n(P, 0) + '。' + (x === 300 ? '<b>最多就是這裡，紅線剛好切到等高線 4660。</b>' : '跟最好的 $4660 比，少賺 $' + n(4660 - P, 0) + '。'); }
+    read: function (s) { var x = s.x, y = 400 - x, P = -0.005 * x * x - 0.003 * y * y - 0.002 * x * y + 14 * x + 12 * y - 200; return '精裝 ' + n(x, 0) + ' 本、一般 ' + n(y, 0) + ' 本，每天利潤 $' + n(P, 0) + '。' + (x === 300 ? '<b>最多就是這裡，紅線剛好貼著等高線 4660。</b>' : '跟最好的 $4660 比，少賺 $' + n(4660 - P, 0) + '。'); }
   });
 
   /* ===== 8.6 ===== */
   F.def('tri45', {
-    title: '切的方向選對，才積得出來', hint: '先選切的方向，再拖動位置。右圖是那一刀切下來的斷面，內層積分就是在算斷面的面積。', alt: '三角形區域的兩種切法與斷面',
+    title: '切的方向選對，才積得出來', hint: '先選切的方向，再拖動位置。第二張圖是那一刀切下來的那一片，裡面那一層積分就是在算它的面積。', alt: '三角形區域的兩種切法，和切下來的那一片',
     ctl: [{ id: 'm', type: 'seg', label: '切的方向', value: 'dy', options: [['dy', '先 dy（直著切）'], ['dx', '先 dx（橫著切）']] }, { id: 't', label: '切在', min: 0.02, max: 0.98, step: 0.02, value: 0.6 }],
     drag: function (px, py, c, s) { if (c.narrow ? py > c.h / 2 : px > c.w / 2) return false; s.t = s.m === 'dy' ? c.plots[0].ix(px) : c.plots[0].iy(py); },
     h: function (w, nr) { return nr ? w * 1.5 : Math.min(360, w * 0.45); },
@@ -343,7 +343,7 @@
       if (V) { g.poly([[0, 0], [t, 0], [t, e(t)], [0, e(t)]], { fill: C.zhu, op: 0.3, color: C.zhu }); g.text(t / 2, e(t), '高 e^{−x^2}'.replace('^2', '²'), { dy: -10, color: C.zhu, anchor: t < 0.4 ? 'start' : 'middle' }); }
       else { g.area(e, zero, t, 1, { color: C.zhu, op: 0.3 }); g.fn(e, { a: 0, b: 1.15, color: C.zhu }); }
     },
-    read: function (s) { var t = s.t, e = exp(-t * t); return s.m === 'dy' ? '沿著 y 走，高度 e<sup>−x²</sup> 一直是 ' + n(e, 3) + '，斷面是<b>長方形</b>：寬 x = ' + n(t) + '，面積 = x·e<sup>−x²</sup> = ' + n(t * e, 3) + '。這個寫得出來。' : '沿著 x 走，高度一路在變，斷面上緣是<b>彎的</b>，要算 ∫e<sup>−x²</sup> dx。這個函數沒有寫得出來的反導數，所以這個方向走不通。'; }
+    read: function (s) { var t = s.t, e = exp(-t * t); return s.m === 'dy' ? '沿著 y 走，高度 e<sup>−x²</sup> 一直是 ' + n(e, 3) + '，切下來的那一片是<b>長方形</b>：寬 x = ' + n(t) + '，面積 = x·e<sup>−x²</sup> = ' + n(t * e, 3) + '。這個寫得出來。' : '沿著 x 走，高度一路在變，上面的邊是<b>彎的</b>，要算 ∫e<sup>−x²</sup> dx。沒有一個寫得出來的函數，微分之後會變成它，所以這個方向走不通。'; }
   });
   F.def('avg', {
     title: '平均值：把山剷平之後的高度', hint: '拖動「剷平」。體積不變，推成一塊平的，那個高度就是平均值。拖曳可以轉動。', alt: 'e^{-x²} 在三角形上的曲面與平均高度',

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4 第 44 題　兩半都停得下來，才能抵消｜微積分期末考 15 題</title>
+<meta name="description" content="學會兩邊都走到無窮遠的積分：先確認兩半都停得下來，才可以相加。">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&amp;family=Chiron+Hei+HK:wght@400;500&amp;family=Chocolate+Classical+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;text=0123456789&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&amp;text=%E7%9C%9F%E7%82%BA%E5%80%BC%E6%9F%A5&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.FIG_THEME={"ink":"#1D2B2A","soft":"#5B6166","grid":"#E1E0DA","axis":"#4F5558","zhu":"#B5452E","qing":"#3F6A8A","lu":"#3E6E62","ochre":"#8F7012","paper":"#F4F3EF","region":"#C9D5DD"};window.FIG_FONT="\"IBM Plex Sans\",\"Albert Sans\",\"Chiron Hei HK\",\"Noto Sans TC\",sans-serif";</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
+<script defer src="assets/words.js"></script>
+<script defer src="assets/fig.js"></script>
+<script defer src="assets/figs.js"></script>
+<script defer src="assets/kit.js"></script>
+<script defer src="assets/layers-m.js"></script>
+<script defer src="assets/ridge.js"></script>
+</head>
+<body class="p-prob p-7-4-44">
+<header class="bar"><a class="back" href="index.html">回紙山</a></header>
+<main class="page ch7">
+<div class="duo first">
+<div class="t">
+<div class="top"><p class="kick"><span class="no">7.4</span>瑕積分</p>
+<h1><span class="nb">第 44 題</span> <span class="nm">兩半都停得下來，<wbr>才能抵消</span></h1><p class="lead">學會<wbr>兩邊<wbr>都走到<wbr>無窮遠的<wbr>積分：先確認<wbr>兩半<wbr>都停得下來，才可以相加。</p>
+<nav class="jump" aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></nav></div>
+<section id="ask"><h2 class="sr">題目</h2><div class="ask"><div class="stmt" lang="en"><p>Evaluate the improper integral whenever it is convergent.</p>\[\int_{-\infty}^{\infty}\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx\]</div><p class="src">課本第 540 頁</p></div><div class="zh">這個瑕積分<wbr>如果<wbr>收斂，求出它的值。</div></section>
+</div>
+<div class="s">
+<a class="where" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt=""></span><span class="say">這一題是第 11 層</span></a>
+<aside class="vocab" aria-label="題目裡的英文"><dl class="terms"><div><dt lang="en">evaluate</dt><dd>算出它的值</dd></div><div><dt lang="en">improper integral</dt><dd>瑕積分，範圍沒有盡頭的積分</dd></div><div><dt lang="en">convergent</dt><dd>收斂，加到最後會停在一個數</dd></div></dl></aside>
+</div></div>
+<section id="look" class="t"><h2>先看懂題目</h2><div class="look"><p>\(\int\) 這個<wbr>拉長的 S 是<strong>積分符號</strong>。它旁邊<wbr>有上下<wbr>兩個<wbr>數字的時候，是在<wbr>算曲線<wbr>底下的<wbr>面積：從下面<wbr>那個數，一直<wbr>加到<wbr>上面<wbr>那個數。</p>
+<p>這一題的<wbr>兩個<wbr>數字是 \(-\infty\) 和 \(\infty\)。\(\infty\) 是「無限大」，所以<wbr>是從左邊<wbr>無窮遠，一直<wbr>加到<wbr>右邊<wbr>無窮遠。只要有<wbr>一邊<wbr>是無窮遠，就叫<strong>瑕積分</strong>。</p>
+<p>題目說 whenever it is convergent，意思<wbr>是要先判斷：</p>
+<ul><li>面積<wbr>加到<wbr>最後會<strong>停在<wbr>一個數</strong>，叫收斂，把那個數算出來。</li><li>如果<strong>停不下來</strong>，叫發散，就沒有答案。</li></ul>
+<p>它和第 43 題長得<wbr>很像，差在兩個<wbr>地方：次方從 \(-x\) 變成 \(-x^2\)，分子<wbr>多了一個 \(x\)。這兩個小地方，會讓結果<wbr>完全<wbr>不一樣。</p></div></section>
+<section id="base" class="t"><h2>從最基本開始</h2><p class="hint-line">分成 5 課，一課只講<wbr>一件事。看懂了<wbr>再往下，卡住<wbr>就先停在<wbr>那一課。</p>
+<ol class="lessons"><li class="les" id="l1"><h3 class="les-t"><span class="i">第 1 課</span><span>次方是 −x² 的時候，兩邊<wbr>都會<wbr>變成 0</span></h3><div class="les-b">
+<p>\(e\) 是一個<wbr>固定的數，大約 2.718。\(e^{-x^2}\) 要<strong>先把 \(x\) 平方，再加上負號</strong>：</p>
+<div class="tbl"><table><tr><th>\(x\)</th><th>\(x^2\)</th><th>次方 \(-x^2\)</th><th>\(e^{-x^2}\)</th></tr>
+<tr><td>\(3\)</td><td>\(9\)</td><td>\(-9\)</td><td>約 0.0001</td></tr>
+<tr><td>\(1\)</td><td>\(1\)</td><td>\(-1\)</td><td>約 0.37</td></tr>
+<tr><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>1</td></tr>
+<tr><td>\(-1\)</td><td>\(1\)</td><td>\(-1\)</td><td>約 0.37</td></tr>
+<tr><td>\(-3\)</td><td>\(9\)</td><td>\(-9\)</td><td>約 0.0001</td></tr></table></div>
+<p>不管 \(x\) 是正的<wbr>還是負的，平方之後<wbr>都是正的，再加負號，次方就一定是負的。所以<strong>往左走、往右走，\(e^{-x^2}\) 都會<wbr>靠近 0</strong>。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x=-10\) 的時候，\(e^{-x^2}\) 很大<wbr>還是很小？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(-x^2=-(100)=-100\)，是 \(e^{-100}\)，幾乎是 0。不是 \(e^{100}\)。</div></details></div></li><li class="les" id="l2"><h3 class="les-t"><span class="i">第 2 課</span><span>ln 裡面<wbr>靠近 1，結果就靠近 0</span></h3><div class="les-b">
+<p>\(\ln x\) 問的是：<span class="dot">\(e\) 的<wbr>幾次方會等於 \(x\)？</span>\(e^0=1\)，所以 \(\ln1=0\)。</p>
+<p>很遠的地方，\(e^{-x^2}\) 幾乎是 0，所以 \(1+e^{-x^2}\) 幾乎是 1，\(\ln(1+e^{-x^2})\) 就會靠近 \(\ln1=0\)。</p>
+<p>還要記得：\(\ln u\) 微分之後是 \(\dfrac1u\)。倒過來就是：</p>
+\[\int\frac1u\,du=\ln|u|+C\]
+<p>\(|u|\) 的<wbr>兩條直線<wbr>是絕對值，負的<wbr>會變成正的，因為 \(\ln\) 裡面<wbr>只能<wbr>放正數。\(+C\) 是「可能<wbr>還差一個<wbr>常數」，等一下<wbr>代兩個<wbr>數字相減，它會自己抵掉。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">\(x=0\) 的時候，\(\ln(1+e^{-x^2})\) 是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(e^0=1\)，所以是 \(\ln(1+1)=\ln2\)，大約 0.693。</div></details></div></li><li class="les" id="l3"><h3 class="les-t"><span class="i">第 3 課</span><span>走到<wbr>無窮遠，要用<wbr>極限</span></h3><div class="les-b">
+<p>平常<wbr>從 0 算到 \(b\)，是找一個<wbr>微分之後<wbr>等於<wbr>它的<wbr>函數，代 \(b\) 算一次，再減掉<wbr>代 0。中括號 \(\bigl[\;\bigr]_0^b\) 就是<wbr>這個意思。</p>
+<p>可是 \(\infty\) 不是<wbr>一個數，不能<wbr>代進去。所以分兩步：</p>
+<ol><li>先走到<wbr>一個<wbr>普通的數 \(b\)，照平常的<wbr>方法算。</li><li>再讓 \(b\) 一直<wbr>變大，看結果<wbr>會靠近<wbr>哪個數。</li></ol>
+<p>第二步寫成 \(\displaystyle\lim_{b\to\infty}\)。\(\lim\) 是 limit（極限），意思<wbr>是「看結果<wbr>會靠近<wbr>哪個數」。往左<wbr>走也一樣，寫成 \(\displaystyle\lim_{a\to-\infty}\)。</p>
+<div class="eg"><b>陪你做一個：\(\displaystyle\int_0^\infty e^{-x}\,dx\)</b>
+<p>1. \(-e^{-x}\) 微分之後是 \(e^{-x}\)，就用它。</p>
+<p>2. 先走到 \(b\)。代 \(b\) 是 \(-e^{-b}\)，代 0 是 \(-e^0=-1\)。減掉 \(-1\)，就是<wbr>加 1：</p>
+\[\Bigl[-e^{-x}\Bigr]_0^b=-e^{-b}-(-1)=-e^{-b}+1\]
+<p>3. 讓 \(b\) 一直變大，\(e^{-b}\) 會靠近 0：</p>
+\[\lim_{b\to\infty}\bigl(-e^{-b}+1\bigr)=0+1=1\]
+<p>停在 1，所以收斂。</p></div><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">上面的 \(-e^{-b}\)，為什麼<wbr>會變成 0？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">\(e^{-b}=\dfrac{1}{e^b}\)。\(b\) 很大的時候，分母<wbr>很大，整個<wbr>就幾乎是 0。</div></details></div></li><li class="les" id="l4"><h3 class="les-t"><span class="i">第 4 課</span><span>切成<wbr>兩半，兩半<wbr>都要<wbr>停得下來</span></h3><div class="les-b">
+<p>左右<wbr>都走不完，就在 0 切一刀，左半邊<wbr>和右半邊<wbr>各取各的極限。<strong>兩半<wbr>都收斂，整題才收斂</strong>，答案<wbr>是兩個<wbr>相加。有一半<wbr>發散，整題就發散。</p>
+<p>還要<wbr>知道<wbr>一件事：曲線在 \(x\) 軸<strong>下面</strong>的<wbr>那一段，積分<wbr>算出來是<strong>負的</strong>。這一題左半邊的 \(x\) 是負的，所以<wbr>曲線<wbr>在下面；右半邊<wbr>在上面。</p>
+<p>這裡<wbr>有一個<wbr>很多人會犯的錯：看到<wbr>左邊<wbr>是負的、右邊<wbr>是正的、形狀<wbr>一樣，就直接說「抵消，等於 0」。</p>
+<p>看 \(\displaystyle\int_{-\infty}^{\infty}x\,dx\)。左右<wbr>也是<wbr>一負一正，形狀<wbr>也一樣。可是右半邊的<wbr>面積<wbr>一直<wbr>變大，停不下來，所以它是<strong>發散</strong>，不是 0。</p>
+<p>所以<wbr>順序<wbr>很重要：<span class="dot">先確定<wbr>兩半<wbr>都停得下來，才可以抵消</span>。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">左半邊停在 \(-4\)，右半邊<wbr>停在 4。整題是多少？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">兩半<wbr>都收斂，所以<wbr>可以加：\(-4+4=0\)。</div></details></div></li><li class="les" id="l5"><h3 class="les-t"><span class="i">第 5 課</span><span>分母是一坨，分子差一個數字</span></h3><div class="les-b">
+<p>把分母 \(1+e^{-x^2}\) 微分<wbr>看看。1 變成 0。\(e^{-x^2}\) 微分<wbr>還是<wbr>自己，再乘上次方 \(-x^2\) 的微分 \(-2x\)（次方 2 搬到<wbr>前面，次方再減 1）：</p>
+\[1+e^{-x^2}\ \xrightarrow{\text{微分}}\ -2x\,e^{-x^2}\]
+<p>題目的<wbr>分子是 \(x\,e^{-x^2}\)，和它只差一個 \(-2\)。所以<wbr>把分母叫做 \(u\)。</p>
+<p>\(dx\) 是 \(x\) 走的<wbr>一小步，\(du\) 是 \(u\) 走的<wbr>一小步，差幾倍<wbr>就看微分<wbr>是多少，所以：</p>
+\[u=1+e^{-x^2},\qquad du=-2x\,e^{-x^2}\,dx\]
+<p>兩邊<wbr>都除以 \(-2\)，就能把分子<wbr>整塊換掉：</p>
+\[x\,e^{-x^2}\,dx=-\tfrac12\,du\]
+<p>這叫<strong>代換積分</strong>。</p><details class="think"><summary><span class="think-h">先自己想一下</span><span class="think-q">如果<wbr>分子<wbr>沒有那個 \(x\)，還能<wbr>這樣換嗎？</span><span class="think-f"><span class="a">想好了，掀開看答案</span><span class="b">摺回去</span></span></summary><div class="think-a">不行。\(du\) 裡面有 \(x\)，分子沒有 \(x\) 就湊不出來。只差<wbr>一個<wbr>數字<wbr>可以補，差一個 \(x\) 不能補。</div></details></div></li></ol></section>
+<section id="steps"><div class="duo">
+<div class="t"><div class="h-row"><h2>一步一步做</h2><button type="button" class="quiet" data-walk-one hidden>改成一次一步</button></div>
+<p class="hint-line">一共 7 步。看下一步之前，先自己<wbr>想想<wbr>要做什麼。</p>
+<ol class="steps" data-walk><li class="step" id="s1"><h3><span class="i">1</span><span>先不管上下限，把積分<wbr>找出來</span></h3><div class="step-b"><p>設 \(u=1+e^{-x^2}\)，所以 \(x\,e^{-x^2}\,dx=-\frac12\,du\)：</p>\[\int\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=-\tfrac12\int\frac1u\,du=-\tfrac12\ln|u|+C\]<p>換回 \(x\)。\(1+e^{-x^2}\) 一定是正的，絕對值<wbr>可以拿掉：</p>\[=-\tfrac12\ln(1+e^{-x^2})+C\]</div></li><li class="step" id="s2"><h3><span class="i">2</span><span>從 0 切成<wbr>兩半</span></h3><div class="step-b"><p>左半邊<wbr>先走到 \(a\)，右半邊<wbr>先走到 \(b\)，再各自<wbr>取極限：</p>\[\lim_{a\to-\infty}\int_a^0\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx+\lim_{b\to\infty}\int_0^b\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx\]</div></li><li class="step" id="s3"><h3><span class="i">3</span><span>右半邊：先算到 b</span></h3><div class="step-b">\[\Bigl[-\tfrac12\ln(1+e^{-x^2})\Bigr]_0^b\]<p>代 \(b\)：\(-\frac12\ln(1+e^{-b^2})\)。代 0：\(e^0=1\)，是 \(-\frac12\ln2\)。相減，減掉負的<wbr>變成加：</p>\[=-\tfrac12\ln(1+e^{-b^2})+\tfrac12\ln2\]</div></li><li class="step" id="s4"><h3><span class="i">4</span><span>右半邊：讓 b 一直<wbr>變大</span></h3><div class="step-b"><p>\(e^{-b^2}\) 靠近 0，所以 \(\ln(1+e^{-b^2})\) 靠近 \(\ln1=0\)，第一項不見了：</p>\[\lim_{b\to\infty}\Bigl[-\tfrac12\ln(1+e^{-b^2})+\tfrac12\ln2\Bigr]=\tfrac12\ln2\]<p>停在<wbr>一個數，右半邊收斂。</p></div></li><li class="step" id="s5"><h3><span class="i">5</span><span>左半邊：先算到 a</span></h3><div class="step-b">\[\Bigl[-\tfrac12\ln(1+e^{-x^2})\Bigr]_a^0\]<p>這次<wbr>是代 0，減掉代 \(a\)：</p>\[=-\tfrac12\ln2+\tfrac12\ln(1+e^{-a^2})\]</div></li><li class="step" id="s6"><h3><span class="i">6</span><span>左半邊：讓 a 一直<wbr>往左走</span></h3><div class="step-b"><p>\(a\) 往左<wbr>走得很遠，例如 \(-100\)，平方之後<wbr>是 10000，前面<wbr>再加負號。所以 \(e^{-a^2}\) 還是<wbr>靠近 0，第二項不見了：</p>\[\lim_{a\to-\infty}\Bigl[-\tfrac12\ln2+\tfrac12\ln(1+e^{-a^2})\Bigr]=-\tfrac12\ln2\]<p>也停在<wbr>一個數，左半邊收斂。</p></div></li><li class="step" id="s7"><h3><span class="i">7</span><span>兩半都收斂，可以<wbr>相加</span></h3><div class="step-b">\[-\tfrac12\ln2+\tfrac12\ln2=0\]<p>答案<wbr>是 0。從圖上看，兩邊的<wbr>面積<wbr>各自<wbr>停在<wbr>一個數，一負一正，剛好抵消。</p><p>（圖為了<wbr>方便，讓兩邊<wbr>一起<wbr>往外拉。真的<wbr>在算的時候，左邊用 \(a\)、右邊用 \(b\)，各走各的。）</p><figure class="fig" data-fig="odd44"></figure></div></li></ol></div>
+<aside class="s trap"><div class="leaf"><h3>容易錯的地方</h3><ul class="traps"><li>直接<wbr>寫「左右<wbr>對稱，所以<wbr>是 0」。沒有<wbr>先說明<wbr>兩半<wbr>都收斂，理由<wbr>就不完整。</li><li>把 \(e^{-a^2}\) 當成<wbr>會變<wbr>很大。先平方<wbr>再加負號，所以<wbr>是靠近 0。</li><li>漏掉 \(\tfrac12\)。\(du\) 裡面有 \(-2x\)，題目只有 \(x\)。</li></ul></div></aside>
+</div></section>
+<section id="write" class="ans"><div class="ans-h"><h2>考卷上這樣寫</h2><button type="button" class="notes-btn" data-notes="#exam44" aria-pressed="false"><span class="a">抽掉描圖紙</span><span class="b">蓋回描圖紙</span></button></div>
+<p class="ans-say">白紙上<wbr>是要寫的，紅字<wbr>是說明，寫在<wbr>描圖紙上。抽掉它，自己<wbr>寫一次。</p>
+<div class="exam" id="exam44" lang="en"><div class="line"><div class="write">Let \(u=1+e^{-x^2}\), \(\;du=-2xe^{-x^2}\,dx\). \(\;\displaystyle\int\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=-\tfrac12\ln(1+e^{-x^2})+C\).</div><small class="note" lang="zh-Hant">先不管上下限，把積分<wbr>找出來。</small></div><div class="line"><div class="write">\[\int_{-\infty}^{\infty}\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=\lim_{a\to-\infty}\int_a^0\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx+\lim_{b\to\infty}\int_0^b\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx\]</div><small class="note" lang="zh-Hant">一定<wbr>要寫 lim，而且分兩半。</small></div><div class="line"><div class="write">\[\lim_{b\to\infty}\int_0^b\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=\lim_{b\to\infty}\Bigl[-\tfrac12\ln(1+e^{-b^2})+\tfrac12\ln2\Bigr]=\tfrac12\ln2\]</div><small class="note" lang="zh-Hant">右半邊收斂。</small></div><div class="line"><div class="write">\[\lim_{a\to-\infty}\int_a^0\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=\lim_{a\to-\infty}\Bigl[-\tfrac12\ln2+\tfrac12\ln(1+e^{-a^2})\Bigr]=-\tfrac12\ln2\]</div><small class="note" lang="zh-Hant">左半邊<wbr>也收斂。</small></div><div class="line"><div class="write">Both integrals converge, so</div><small class="note" lang="zh-Hant">這句話<wbr>要寫，它是<wbr>可以<wbr>相加的理由。</small></div><div class="line final"><div class="write">\[\int_{-\infty}^\infty\frac{xe^{-x^2}}{1+e^{-x^2}}\,dx=-\tfrac12\ln2+\tfrac12\ln2=0\]</div></div><i class="film"></i></div></section>
+<section id="check" class="t"><h2>怎麼確定自己對了</h2><div class="check"><p>把 \(x\) 換成 \(-x\) 試試看：\(x^2\) 不變，只有<wbr>分子的 \(x\) 變號，所以<wbr>整個<wbr>函數<wbr>剛好<wbr>變成負的。這表示左半邊<wbr>和右半邊<wbr>大小<wbr>一樣、一負一正。</p>
+<p>算出來一個是 \(\frac12\ln2\)，一個是 \(-\frac12\ln2\)，符合。</p></div></section>
+<section id="quiz" class="test"><h2>換你試試看</h2><div class="quiz" data-quiz="1"><p class="q">\(\displaystyle\int_{-\infty}^{\infty}x^3\,dx\) 左右<wbr>一負一正，形狀<wbr>一樣。答案是？</p><div class="ops"><button type="button" data-i="0">0</button><button type="button" data-i="1">發散</button><button type="button" data-i="2">1</button></div><p class="why">右半邊的<wbr>面積<wbr>一直<wbr>變大，停不下來。有一半<wbr>發散，整題就發散，不能抵消。</p></div><div class="quiz" data-quiz="1"><p class="q">\(a\to-\infty\) 的時候，哪一個<wbr>會大到沒有上限？</p><div class="ops"><button type="button" data-i="0">\(e^{a}\)</button><button type="button" data-i="1">\(e^{-a}\)</button><button type="button" data-i="2">\(e^{-a^2}\)</button></div><p class="why">代 \(a=-10\) 看看：\(e^{a}=e^{-10}\) 很小，\(e^{-a}=e^{10}\) 很大，\(e^{-a^2}=e^{-100}\) 很小。</p></div></section>
+<div class="t end"><button type="button" class="lamp" data-lamp="7.4-44" aria-pressed="false"><i class="chip" style="--n:11"></i><span class="a">這題我會寫了，替這一層上色</span><span class="b">第 11 層塗好了</span></button><a class="where end-hill" href="index.html" aria-label="回紙山"><span class="pic"><img src="assets/img/hillm-w.webp" width="720" height="720" alt="" loading="lazy"></span><span class="say">已塗 <b class="num" data-lit>0</b>／15 層</span></a></div>
+<nav class="turn" aria-label="上一頁與下一頁"><a class="prev" href="7-4-43.html"><small>上一頁 <b>7.4 第 43 題</b></small><span>左半邊<wbr>停不下來</span></a><a class="next" href="8-3-25.html"><small>下一頁 <b>8.3 第 25 題</b></small><span>兩種肉<wbr>各賣多少錢</span></a></nav><footer class="foot"><p>題目出自 Tan, <i lang="en">Applied Calculus</i> 第 10 版，題幹為重新改寫，數字與問法相同。</p></footer></main>
+<nav class="ridge" aria-label="十五題">
+<button type="button" class="ridge-open" aria-expanded="false" aria-controls="ridge-box"><span class="sr">打開十五題的目錄</span></button>
+<div class="ridge-box" id="ridge-box">
+<div class="ridge-top"><a href="index.html">回紙山</a><span class="more"><a href="basics.html">從頭講起</a><a href="sheet.html">考前一頁</a><a href="exam.html">抽七題</a></span><button type="button" class="ridge-shut">關上</button></div>
+<ol class="rows"><li class="row first lab" data-row="6.2-48" style="--n:1;--x:0"><a href="6-2-48.html" data-lamp-of="6.2-48"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 48 題</b><span>分子分母<wbr>都有根號</span></span></a></li><li class="row" data-row="6.2-58" style="--n:2;--x:0.15"><a href="6-2-58.html" data-lamp-of="6.2-58"><span class="sec">6.2</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 58 題</b><span>從價格的變化率<wbr>找需求函數</span></span></a></li><li class="row first lab" data-row="6.5-34" style="--n:3;--x:0.25"><a href="6-5-34.html" data-lamp-of="6.5-34"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 34 題</b><span>曲線底下的<wbr>面積</span></span></a></li><li class="row" data-row="6.5-47" style="--n:4;--x:0.335"><a href="6-5-47.html" data-lamp-of="6.5-47"><span class="sec">6.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 47 題</b><span>第二年<wbr>累積的投資</span></span></a></li><li class="row first lab" data-row="6.6-8" style="--n:5;--x:0.415"><a href="6-6-8.html" data-lamp-of="6.6-8"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 8 題</b><span>三條線圍出的<wbr>塗色區域</span></span></a></li><li class="row" data-row="6.6-42" style="--n:6;--x:0.485"><a href="6-6-42.html" data-lamp-of="6.6-42"><span class="sec">6.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 42 題</b><span>直線和曲線<wbr>圍出的區域</span></span></a></li><li class="row first lab" data-row="6.7-10" style="--n:7;--x:0.55"><a href="6-7-10.html" data-lamp-of="6.7-10"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 10 題</b><span>輪胎市場的<wbr>兩種剩餘</span></span></a></li><li class="row" data-row="6.7-29" style="--n:8;--x:0.61"><a href="6-7-29.html" data-lamp-of="6.7-29"><span class="sec">6.7</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 29 題</b><span>算 Gini Index</span></span></a></li><li class="row first lab" data-row="7.1-26" style="--n:9;--x:0.67"><a href="7-1-26.html" data-lamp-of="7.1-26"><span class="sec">7.1</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 26 題</b><span>先代換，再分部</span></span></a></li><li class="row first mine" data-row="7.4-43" style="--n:10;--x:0.725"><a href="7-4-43.html" data-lamp-of="7.4-43"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 43 題</b><span>左半邊<wbr>停不下來</span></span></a></li><li class="row lab here mine" data-row="7.4-44" style="--n:11;--x:0.775"><a href="7-4-44.html" aria-current="page" data-lamp-of="7.4-44"><span class="sec">7.4</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 44 題</b><span>兩半都停得下來，<wbr>才能抵消</span></span></a></li><li class="row first lab" data-row="8.3-25" style="--n:12;--x:0.83"><a href="8-3-25.html" data-lamp-of="8.3-25"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 25 題</b><span>兩種肉<wbr>各賣多少錢</span></span></a></li><li class="row" data-row="8.3-35" style="--n:13;--x:0.885"><a href="8-3-35.html" data-lamp-of="8.3-35"><span class="sec">8.3</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 35 題</b><span>最省材料的<wbr>隔板盒子</span></span></a></li><li class="row first lab" data-row="8.5-18" style="--n:14;--x:0.94"><a href="8-5-18.html" data-lamp-of="8.5-18"><span class="sec">8.5</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 18 題</b><span>每天剛好<wbr>印 400 本</span></span></a></li><li class="row first lab" data-row="8.6-45" style="--n:15;--x:1"><a href="8-6-45.html" data-lamp-of="8.6-45"><span class="sec">8.6</span><i class="w"></i><i class="c"></i><span class="tag"><b>第 45 題</b><span>三角形上的<wbr>平均值</span></span></a></li></ol>
+<div class="here-nav" data-spy aria-label="這一頁"><a href="#ask">題目</a><a href="#base">從最基本開始</a><a href="#steps">一步一步做</a><a href="#write">考卷上這樣寫</a><a href="#quiz">換你試試看</a></div>
+</div></nav>
+</body>
+</html>

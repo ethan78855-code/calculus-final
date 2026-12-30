@@ -1,0 +1,16 @@
+/* 結構用的最少 CSS。顏色、字體用變數；想要別的樣子就在自己的 CSS 蓋掉。 */
+.katex { font-size: 1.06em; } .katex-display { margin: .7em 0; padding: .15em 0; overflow-x: auto; overflow-y: hidden; } @media screen and (max-resolution: 1.2dppx) { .katex .neg { -webkit-text-stroke: .7px; } }
+.katex-display > .katex { white-space: normal; } .katex-display .base { margin: .14em 0; }
+.katex .cjk_fallback, .katex .pn { font-family: inherit; } .katex .pn { font-size: .9434em; line-height: 1; } .katex .grp { display: inline-block; max-width: 100%; }
+@media (max-width: 759px) { .katex-display, .katex-display > .katex { text-align: left; } .katex-display { padding-right: 3px; } }
+.fig figcaption { font-weight: 700; } .fig .stage { position: relative; touch-action: pan-y; } .fig .stage svg { display: block; width: 100%; user-select: none; -webkit-user-select: none; }
+.fig .stage canvas { position: absolute; } .fig .rng { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.fig .rng output { min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums lining-nums; } .fig .rng .play { grid-column: 1; }
+.fig input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.fig input[type=range]::-webkit-slider-runnable-track { height: var(--fig-track-h, 4px); background: var(--fig-track, currentColor); } .fig input[type=range]::-moz-range-track { height: var(--fig-track-h, 4px); background: var(--fig-track, currentColor); }
+.fig input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: calc((var(--fig-track-h, 4px) - 26px) / 2); border-radius: 50%; background: var(--fig-thumb, currentColor); }
+.fig input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--fig-thumb, currentColor); }
+.fig .read .k { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -1px; } .fig .read { min-height: 3.6em; }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media print { .notes-btn, .lamp { display: none !important; } }

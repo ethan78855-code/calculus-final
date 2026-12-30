@@ -1,34 +1,21 @@
-// 把 src/content 裡的內容套上版型，產生網站的每一頁。用法：node src/build.mjs
+// 產生整個網站：node src/build.mjs
+// 內容在 src/content，版型在 src/theme.mjs，樣式、程式、圖在 assets/（改 assets/ 裡的東西不用重跑）。
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, plaqueChars } from './shell.mjs';
-import * as T from './parts.mjs';
-import basics from './content/basics.mjs';
-import s62 from './content/s62.mjs';
-import s65 from './content/s65.mjs';
-import s66 from './content/s66.mjs';
-import s67 from './content/s67.mjs';
-import s71 from './content/s71.mjs';
-import s74 from './content/s74.mjs';
-import s83 from './content/s83.mjs';
-import s85 from './content/s85.mjs';
-import s86 from './content/s86.mjs';
-import sheet from './content/sheet.mjs';
+import { page, moved } from './lib/page.mjs';
+import { ctx } from './lib/data.mjs';
+import theme from './theme.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const secs = [s62, s65, s66, s67, s71, s74, s83, s85, s86];
-let n = 0;
-for (const s of secs) for (const p of s.problems) { p.no = ++n; p.slug = s.slug; p.sec = s.sec; }
-const probs = secs.flatMap(s => s.problems);
-const ctx = { secs, probs, basics };
-const order = [basics, ...secs, { slug: 'sheet', short: '考前一頁' }, { slug: 'exam', short: '抽七題' }];
+const root = join(dirname(fileURLToPath(import.meta.url)), '..'), T = '微積分期末考 15 題';
+const out = (slug, o) => writeFileSync(join(root, slug + '.html'), page(theme, { cls: 'p-' + slug, ...o }));
 
-const write = (name, html) => { writeFileSync(join(root, name), html); };
-write('index.html', page({ slug: 'index', title: '微積大典｜微積分期末考 15 題，從頭講到會寫', desc: '微積分期末考指定的 15 題：從最基本的觀念講起，一步一步白話解題，附考卷上該怎麼寫。', body: T.home(ctx), ctx }));
-write('basics.html', page({ slug: 'basics', title: '從頭講起｜微積大典', desc: basics.lead0, body: T.chapter(basics, ctx, order), ctx }));
-for (const s of secs) write(s.slug + '.html', page({ slug: s.slug, title: `${s.sec} ${s.zh}｜微積大典`, desc: s.lead0, body: T.chapter(s, ctx, order), ctx }));
-write('sheet.html', page({ slug: 'sheet', title: '考前一頁｜微積大典', desc: '公式、判斷流程，和 15 題考卷上的標準寫法。', body: T.sheet(sheet, ctx, order), ctx }));
-write('exam.html', page({ slug: 'exam', title: '抽七題｜微積大典', desc: '從 15 題隨機抽 7 題，自己寫一遍再對答案。', body: T.exam(ctx, order), ctx }));
-write('404.html', page({ slug: '404', title: '找不到這一頁｜微積大典', desc: '找不到這一頁', body: T.lost(), ctx, abs: true }));
-console.log(`built ${secs.length + 5} pages, ${probs.length} problems; plaque chars: ${plaqueChars}`);
+out('index', { title: `${T}，從頭講到會寫`, desc: '微積分期末考指定的 15 題，一題一頁：從最基本的觀念講起，一步一步白話解題，附考卷寫法。', body: theme.home(ctx), css: ['home.css'], js: ['layers.js', 'home.js'] });
+out('basics', { title: `從頭講起｜${T}`, desc: ctx.basics.lead0, body: theme.basics(ctx.basics, ctx), js: ['layers-m.js', 'ridge.js'] });
+for (const p of ctx.probs) out(p.slug, { title: `${p.sec} 第 ${p.ex} 題　${p.name}｜${T}`, desc: p.lead, cls: `p-prob p-${p.slug}`, body: theme.problem(p, ctx.secOf(p), ctx), js: ['layers-m.js', 'ridge.js'] });
+out('sheet', { title: `考前一頁｜${T}`, desc: '公式、判斷流程，和 15 題考卷上的標準寫法。', body: theme.sheet(ctx.sheet, ctx), js: ['ridge.js'] });
+out('exam', { title: `抽七題｜${T}`, desc: '從 15 題隨機抽 7 題，自己寫一遍再對答案。', body: theme.exam(ctx), js: ['exam.js', 'ridge.js'] });
+out('404', { title: `找不到這一頁｜${T}`, desc: '找不到這一頁', cls: 'p-lost', body: theme.lost(ctx), css: ['home.css'], base: '/calculus-final/' });
+for (const s of ctx.secs) writeFileSync(join(root, s.slug + '.html'), moved(s));
+
+console.log(`${5 + ctx.probs.length} 頁，${ctx.secs.length} 個舊網址轉址頁`);
