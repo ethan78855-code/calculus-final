@@ -21,7 +21,7 @@
     res = {}; sum();
     qs.forEach(function (q) { q.classList.remove('pick', 'show'); $$('[data-ok]', q).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); });
     pick.forEach(function (q, n) { q.classList.add('pick'); var h = $('.qn', q); if (h) h.textContent = '第' + CN[n] + '題'; });
-    document.documentElement.classList.add('drawn'); btn.textContent = '再考一次';
+    document.documentElement.classList.add('drawn'); $('span', btn).textContent = '再考一次';
     if (msg) msg.textContent = '七題都在下面。每寫完一題，就按「' + $('[data-show]', pick[0]).textContent.trim() + '」。';
     dispatchEvent(new Event('resize'));
     document.dispatchEvent(new CustomEvent('draw', { detail: pick.map(function (q) { return { id: q.dataset.id }; }) }));

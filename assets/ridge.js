@@ -35,7 +35,7 @@
     var pic = $('img', box), cv = document.createElement('canvas'), dye = null, on = had, wet = -1, t0 = 0, R = M.r.map(function (p) { return new Path2D(p); }), E = M.e.map(function (p) { return new Path2D(p); }), g = cv.getContext('2d');
     var hill = function () {
       var w = Math.round(Math.min(pic.naturalWidth, box.clientWidth * (devicePixelRatio || 1))), k = w / M.w, cur = 0, q = wet < 0 ? 1 : Math.min(1, (performance.now() - t0) / 900); if (!w) return;
-      if (cv.width !== w) cv.width = cv.height = w; g.imageSmoothingQuality = 'high'; g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(pic, 0, 0, M.w, M.h);
+      if (cv.height !== w) cv.width = cv.height = w; g.imageSmoothingQuality = 'high'; g.setTransform(k, 0, 0, k, 0, 0); g.drawImage(pic, 0, 0, M.w, M.h);
       if (dye && dye.complete && dye.naturalWidth) rows.forEach(function (r, i) {
         var v = on[r.dataset.row] ? 1 : 0; if (v === cur && i !== wet) return; cur = v;
         /* 剛塗的那一層：從左邊刷到右邊 */

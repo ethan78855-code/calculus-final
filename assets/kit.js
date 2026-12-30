@@ -8,7 +8,7 @@
    想一想、提示、換數字練習的答案：<details class="think">、<details class="sol"> 瀏覽器自己會開合，這裡只管列印的時候全部打開。 */
 (function () {
   'use strict';
-  var KEY = 'calculus-final-lit', WALK = 'calculus-final-steps', slice = Array.prototype.slice, $$ = function (s, r) { return slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'calculus-final-lit', WALK = 'calculus-final-steps', slice = Array.prototype.slice, $$ = function (s, r) { return slice.call((r || document).querySelectorAll(s)); }, $ = function (s, r) { return r.querySelector(s); };
   var read = function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }, mem = {};
   var save = function (o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* 存不了就只留在這一頁 */ } };
   var paint = function () {
@@ -34,13 +34,13 @@
     if (N < 2) return;
     /* 按鈕是一疊紙：最上面那張寫著下一步，底下的白紙是再後面的幾步，看一步少一張 */
     var pile = ''; for (var k = Math.min(N - 2, 6); k > 0; k--) pile += '<i style="--k:' + k + '"></i>';
-    box.className = 'walk'; box.innerHTML = '<button type="button" class="walk-next">' + pile + '<span></span></button><button type="button" class="quiet">全部打開</button>';
+    box.className = 'walk'; box.innerHTML = '<button type="button" class="walk-next">' + pile + '<span class="face"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v14M6 12.8l6 6 6-6"/></svg><b></b></span></button><button type="button" class="btn quiet">全部打開</button>';
     next = box.firstChild; all = box.lastChild; ol.parentNode.insertBefore(box, ol.nextSibling);
     var show = function (n) {      // 露出前 n 步
       var rest = Math.max(0, Math.min(N - n - 1, 6));
       at = n; li.forEach(function (x, i) { if (i < n) x.removeAttribute('hidden'); else x.setAttribute('hidden', 'until-found'); });
       box.hidden = n >= N; box.style.setProperty('--rest', rest); $$('i', next).forEach(function (e) { e.hidden = +e.style.getPropertyValue('--k') > rest; });
-      next.lastChild.textContent = '懂了，看第 ' + (n + 1) + ' 步'; if (one) one.hidden = !opened();
+      $('b', next).textContent = '懂了，看第 ' + (n + 1) + ' 步'; if (one) one.hidden = !opened();
     };
     /* 新的一步就從剛剛那顆按鈕的位置開始，畫面不動 */
     var land = function (x, y) {
